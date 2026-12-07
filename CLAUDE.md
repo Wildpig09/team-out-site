@@ -9,6 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Avant toute modification importante, propose-moi un plan et attends mon accord.
 - Après chaque étape qui fonctionne, propose-moi de faire un commit avec un message clair.
 - Ne mets jamais de mot de passe, de clé API ou de donnée sensible dans le code.
+- Chaque fois que tu crées ou mets à jour un cahier des charges (`.scratch/<feature>/spec.md`), génère aussi sa version PDF aux couleurs de Team Out avec `node outils/spec-en-pdf.js <chemin du spec.md>`, vérifie le rendu, et donne-moi le chemin du PDF.
 
 ## Agent skills
 
