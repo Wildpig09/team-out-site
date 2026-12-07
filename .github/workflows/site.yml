@@ -20,6 +20,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # PHP (déjà présent sur les serveurs GitHub) sert à tester le script du formulaire de devis.
+      - run: php -v
       - run: npm test
       # Aperçu GitHub Pages : le site est publié dans un sous-dossier (/team-out-site/).
       - name: Fabriquer l'aperçu

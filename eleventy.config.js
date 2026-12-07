@@ -61,6 +61,22 @@ export default function (config) {
     });
   });
 
+  // Textes du formulaire de devis, dans les trois langues, pour le script PHP qui reçoit les demandes.
+  config.addFilter('textesFormulaire', (textes, contact) => {
+    const remplir = (x) => x.replace('{email}', contact.email).replace('{telephone}', contact.telephone.affichage);
+    const resultat = {};
+    for (const [langue, t] of Object.entries(textes)) {
+      const c = t.devis.champs;
+      resultat[langue] = {
+        messages: Object.fromEntries(Object.entries(t.devis.messages).map(([k, v]) => [k, remplir(v)])),
+        libelles: { contact: c.contact, organisation: c.organisation, email: c.email, telephone: c.telephone, participants: c.participants, periode: c.periode, region: c.region, projet: c.projet, accord: c.accord },
+        choix: c.participants_choix
+      };
+    }
+    // Une seule ligne, sans risque de fermer le bloc <<<'JSON' du script PHP.
+    return JSON.stringify(resultat);
+  });
+
   // Données structurées (JSON-LD) : décrivent Team Out, son offre et sa FAQ aux moteurs de recherche et aux IA.
   // Tout vient des mêmes fichiers que la page visible : la FAQ structurée est donc toujours identique à la FAQ affichée.
   config.addFilter('donneesStructurees', (t, langue, site, contact, lieux) => {

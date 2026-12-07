@@ -3,7 +3,7 @@
  *  - menu burger (téléphone) ;
  *  - sélecteur de langue qui garde la section affichée ;
  *  - carte des lieux (les lieux viennent de src/_data/lieux.yaml, insérés dans la page) ;
- *  - formulaire de devis (provisoire : pas encore relié à l'envoi d'e-mail).
+ *  - formulaire de devis : envoi sans recharger la page (sans JavaScript, le formulaire s'envoie normalement).
  */
 (function () {
   document.addEventListener('DOMContentLoaded', function () {
@@ -54,9 +54,37 @@
       }
     }
 
-    /* Formulaire : provisoire */
+    /* Formulaire de devis : envoi en arrière-plan, message dans la langue de la page, saisie conservée en cas de souci. */
     document.querySelectorAll('form[data-devis]').forEach(function (f) {
-      f.addEventListener('submit', function (e) { e.preventDefault(); alert(f.getAttribute('data-message')); });
+      var debut = Date.now(); // le serveur ignore les formulaires remplis en quelques millisecondes (robots)
+      var statut = f.querySelector('[data-statut]');
+      var bouton = f.querySelector('button');
+      var afficher = function (classe, texte) {
+        statut.className = 'devis-statut plein ' + classe;
+        statut.textContent = texte;
+        statut.hidden = false;
+      };
+      f.addEventListener('submit', function (e) {
+        if (!window.fetch || !window.FormData) return;
+        e.preventDefault();
+        var donnees = new FormData(f);
+        donnees.set('duree', String(Date.now() - debut));
+        bouton.disabled = true;
+        afficher('attente', f.getAttribute('data-envoi'));
+        fetch(f.action, { method: 'POST', body: donnees, headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json(); })
+          .then(function (reponse) {
+            f.querySelectorAll('[aria-invalid]').forEach(function (c) { c.removeAttribute('aria-invalid'); });
+            (reponse.champs || []).forEach(function (nom) {
+              if (f.elements[nom]) f.elements[nom].setAttribute('aria-invalid', 'true');
+            });
+            afficher(reponse.statut === 'ok' ? 'ok' : 'erreur', reponse.message);
+            if (reponse.statut === 'ok') { f.reset(); debut = Date.now(); }
+            else if (reponse.champs && reponse.champs.length && f.elements[reponse.champs[0]]) f.elements[reponse.champs[0]].focus();
+          })
+          .catch(function () { afficher('erreur', f.getAttribute('data-erreur')); })
+          .then(function () { bouton.disabled = false; });
+      });
     });
   });
 

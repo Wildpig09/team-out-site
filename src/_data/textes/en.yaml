@@ -161,7 +161,15 @@ devis:
     accord: "I agree that Team Out may use this information to respond to my request"
     accord_lien: "see the privacy policy"
   envoyer: "Send my request"
-  message_provisoire: "The form is not connected yet: write to us at info@team-out.be."
+  messages:   # {email} and {telephone} are replaced with the details from contact.yaml
+    envoi: "Sending…"
+    ok: "Thank you! Your request has been sent. We'll get back to you very soon."
+    invalide: "Please check:"
+    trop: "You have already sent several requests. Please try again in an hour, or write to us at {email}."
+    erreur: "Sending failed. Write to us at {email} or call {telephone}."
+    apercu: "Work-in-progress preview: this form sends nothing here. Write to us at {email}."
+    retour: "← Back to the website"
+    retour_navigateur: "Use your browser's back button to make corrections: what you wrote has been kept."
 
 pied:
   mentions: "Legal notice and privacy"

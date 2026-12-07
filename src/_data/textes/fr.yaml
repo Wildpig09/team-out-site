@@ -162,7 +162,15 @@ devis:
     accord: "J'accepte que Team Out utilise ces informations pour répondre à ma demande"
     accord_lien: "voir la politique de vie privée"
   envoyer: "Envoyer ma demande"
-  message_provisoire: "Le formulaire n'est pas encore relié : écrivez-nous à info@team-out.be."
+  messages:   # {email} et {telephone} sont remplacés par les coordonnées de contact.yaml
+    envoi: "Envoi en cours…"
+    ok: "Merci ! Votre demande est bien partie. Nous revenons vers vous très vite."
+    invalide: "Merci de vérifier :"
+    trop: "Vous avez déjà envoyé plusieurs demandes. Réessayez dans une heure, ou écrivez-nous à {email}."
+    erreur: "L'envoi n'a pas fonctionné. Écrivez-nous à {email} ou appelez le {telephone}."
+    apercu: "Aperçu de travail : ce formulaire n'envoie rien ici. Écrivez-nous à {email}."
+    retour: "← Retour au site"
+    retour_navigateur: "Revenez en arrière avec le bouton de votre navigateur pour corriger : ce que vous avez écrit est conservé."
 
 pied:
   mentions: "Mentions légales et vie privée"

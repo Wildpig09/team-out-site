@@ -1,0 +1,210 @@
+---
+permalink: /devis.php
+eleventyExcludeFromCollections: true
+---
+<?php
+/*
+ * Reçoit les demandes de devis du site Team Out et les envoie par e-mail.
+ *
+ * Fabriqué par Eleventy à partir de src/devis.njk (les messages traduits viennent de src/_data/textes/*.yaml) :
+ * modifier src/devis.njk, jamais _site/devis.php.
+ *
+ * Réglages (adresse de destination, adresse d'expédition…) : fichier team-out-config.php placé chez OVH
+ * UN DOSSIER AU-DESSUS du site (hors de www/), donc jamais visible sur Internet ni dans le dépôt GitHub.
+ * Modèle : serveur/team-out-config.exemple.php.
+ *
+ * Protections :
+ *  - champ piège invisible et délai minimal de remplissage (les robots sont ignorés sans le leur dire) ;
+ *  - limite d'envois par adresse IP (seule une empreinte de l'adresse est gardée, une heure) ;
+ *  - aucun saut de ligne accepté dans les champs d'une ligne (empêche d'ajouter des destinataires cachés) ;
+ *  - envoi uniquement à l'adresse fixée dans les réglages, jamais à une adresse donnée par le visiteur ;
+ *  - aucune demande n'est enregistrée sur le serveur.
+ */
+declare(strict_types=1);
+
+$TEXTES = json_decode(<<<'JSON'
+{{ textes | textesFormulaire(contact) | safe }}
+JSON, true);
+
+// Champs d'une ligne et longueur maximale ; « projet » peut faire plusieurs lignes.
+const CHAMPS_LIGNE = ['contact' => 200, 'organisation' => 200, 'email' => 254, 'telephone' => 40, 'participants' => 40, 'periode' => 200, 'region' => 200];
+const LONGUEUR_PROJET = 5000;
+const OBLIGATOIRES = ['contact', 'organisation', 'email', 'participants', 'accord'];
+
+function reglages(): array
+{
+    $fichier = getenv('TEAM_OUT_CONFIG') ?: dirname(__DIR__) . '/team-out-config.php';
+    $r = [];
+    if (is_file($fichier)) {
+        $r = require $fichier;
+    }
+    return (is_array($r) ? $r : []) + ['limite_par_heure' => 5, 'delai_minimum' => 3];
+}
+
+$langue = is_string($_POST['langue'] ?? null) && isset($TEXTES[$_POST['langue']]) ? $_POST['langue'] : 'fr';
+$T = $TEXTES[$langue];
+$enJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
+
+/** Répond au visiteur (JSON pour la page, ou petite page HTML si JavaScript est désactivé) et s'arrête. */
+function repondre(int $code, string $statut, array $champs = []): never
+{
+    global $T, $langue, $enJson;
+    $message = $T['messages'][$statut];
+    if ($champs) {
+        $message .= ' ' . implode(', ', array_map(fn ($c) => $T['libelles'][$c], $champs)) . '.';
+    }
+    http_response_code($code);
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    if ($enJson) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['statut' => $statut, 'message' => $message, 'champs' => $champs], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    header('Content-Type: text/html; charset=utf-8');
+    $h = fn ($x) => htmlspecialchars($x, ENT_QUOTES, 'UTF-8');
+    $aide = $statut === 'invalide' ? '<p>' . $h($T['messages']['retour_navigateur']) . '</p>' : '';
+    echo '<!doctype html><html lang="' . $h($langue) . '"><head><meta charset="utf-8">'
+        . '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
+        . '<title>Team Out</title><link rel="stylesheet" href="/assets/css/site.css"></head>'
+        . '<body><main><section class="legal"><div class="conteneur">'
+        . '<p class="devis-statut ' . ($statut === 'ok' ? 'ok' : 'erreur') . '">' . $h($message) . '</p>' . $aide
+        . '<p><a class="btn btn-sombre" href="/' . $h($langue) . '/">' . $h($T['messages']['retour']) . '</a></p>'
+        . '</div></section></main></body></html>';
+    exit;
+}
+
+/** Limite d'envois : garde, pour une heure, les heures d'envoi associées à une empreinte de l'adresse IP. */
+function tropDEnvois(array $r): bool
+{
+    $dossier = $r['dossier_limites'] ?? sys_get_temp_dir() . '/team-out-devis';
+    if (!is_dir($dossier) && !@mkdir($dossier, 0700, true)) {
+        return false; // en cas de souci technique, on ne bloque pas un vrai visiteur
+    }
+    $fichier = $dossier . '/' . hash('sha256', ($r['sel'] ?? __FILE__) . ($_SERVER['REMOTE_ADDR'] ?? ''));
+    $f = fopen($fichier, 'c+');
+    if (!$f) {
+        return false;
+    }
+    flock($f, LOCK_EX);
+    $maintenant = time();
+    $envois = array_filter(json_decode(stream_get_contents($f) ?: '[]', true) ?: [], fn ($t) => $t > $maintenant - 3600);
+    $trop = count($envois) >= (int) $r['limite_par_heure'];
+    if (!$trop) {
+        $envois[] = $maintenant;
+        ftruncate($f, 0);
+        rewind($f);
+        fwrite($f, json_encode(array_values($envois)));
+    }
+    flock($f, LOCK_UN);
+    fclose($f);
+    return $trop;
+}
+
+/** Nombre de caractères (accents comptés pour un). */
+function longueur(string $texte): int
+{
+    return function_exists('mb_strlen') ? mb_strlen($texte, 'UTF-8') : (int) preg_match_all('/./us', $texte);
+}
+
+/** En-tête d'e-mail en UTF-8 (accents dans le sujet). */
+function enTete(string $texte): string
+{
+    return '=?UTF-8?B?' . base64_encode($texte) . '?=';
+}
+
+// ---------- 1. Seulement des envois de formulaire ----------
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST');
+    repondre(405, 'erreur');
+}
+$r = reglages();
+
+// ---------- 2. Robots : champ piège rempli ou formulaire rempli trop vite -> on fait semblant d'avoir envoyé ----------
+$duree = $_POST['duree'] ?? '';
+if (trim((string) ($_POST['site_web'] ?? '')) !== ''
+    || (is_string($duree) && ctype_digit($duree) && (int) $duree < 1000 * (int) $r['delai_minimum'])) {
+    repondre(200, 'ok');
+}
+
+// ---------- 3. Vérification des champs ----------
+$v = [];
+$invalides = [];
+foreach (CHAMPS_LIGNE + ['projet' => LONGUEUR_PROJET] as $nom => $max) {
+    $brut = $_POST[$nom] ?? '';
+    $v[$nom] = is_string($brut) ? trim($brut) : '';
+    $ligneUnique = $nom !== 'projet';
+    if (!is_string($brut) || longueur($v[$nom]) > $max || ($ligneUnique && preg_match('/[\r\n]/', $brut))) {
+        $invalides[] = $nom;
+    }
+}
+foreach (OBLIGATOIRES as $nom) {
+    $present = $nom === 'accord' ? !empty($_POST['accord']) : ($v[$nom] ?? '') !== '';
+    if (!$present && !in_array($nom, $invalides, true)) {
+        $invalides[] = $nom;
+    }
+}
+if ($v['email'] !== '' && !filter_var($v['email'], FILTER_VALIDATE_EMAIL) && !in_array('email', $invalides, true)) {
+    $invalides[] = 'email';
+}
+if ($v['participants'] !== '' && !in_array($v['participants'], $T['choix'], true) && !in_array('participants', $invalides, true)) {
+    $invalides[] = 'participants';
+}
+if ($invalides) {
+    $ordre = array_keys($T['libelles']);
+    usort($invalides, fn ($a, $b) => array_search($a, $ordre) <=> array_search($b, $ordre));
+    repondre(422, 'invalide', $invalides);
+}
+
+// ---------- 4. Réglages présents et limite d'envois ----------
+$destinataire = $r['destinataire'] ?? '';
+$expediteur = $r['expediteur'] ?? '';
+if (!filter_var($destinataire, FILTER_VALIDATE_EMAIL) || !filter_var($expediteur, FILTER_VALIDATE_EMAIL)) {
+    error_log('Formulaire Team Out : réglages team-out-config.php absents ou incomplets.');
+    repondre(500, 'erreur');
+}
+if (tropDEnvois($r)) {
+    repondre(429, 'trop');
+}
+
+// ---------- 5. Composition et envoi de l'e-mail ----------
+$L = $TEXTES['fr']['libelles']; // l'e-mail reçu par Team Out est toujours en français
+$code = strtoupper($langue);
+$sujet = "[Devis $code] {$v['organisation']} – {$v['participants']}";
+$lignes = [
+    "Nouvelle demande de devis depuis le site (version $code).",
+    '',
+    "{$L['contact']} : {$v['contact']}",
+    "{$L['organisation']} : {$v['organisation']}",
+    "{$L['email']} : {$v['email']}",
+    "{$L['telephone']} : " . ($v['telephone'] ?: '–'),
+    "{$L['participants']} : {$v['participants']}",
+    "{$L['periode']} : " . ($v['periode'] ?: '–'),
+    "{$L['region']} : " . ($v['region'] ?: '–'),
+    '',
+    "{$L['projet']} :",
+    $v['projet'] ?: '–',
+    '',
+    '—',
+    "Pour répondre à {$v['contact']}, cliquez simplement sur « Répondre ».",
+];
+$corps = str_replace("\n", "\r\n", str_replace("\r\n", "\n", implode("\n", $lignes)));
+$entetes = implode("\r\n", [
+    'From: ' . enTete('Site Team Out') . " <$expediteur>",
+    "Reply-To: {$v['email']}",
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: 8bit',
+]);
+
+if (!empty($r['fichier_test'])) {
+    // Tests automatiques : l'e-mail est écrit dans un fichier au lieu d'être envoyé.
+    $ok = file_put_contents($r['fichier_test'], "To: $destinataire\r\nSubject: " . enTete($sujet) . "\r\n$entetes\r\n\r\n$corps\r\n=====FIN=====\r\n", FILE_APPEND | LOCK_EX) !== false;
+} else {
+    $ok = mail($destinataire, enTete($sujet), $corps, $entetes, '-f' . $expediteur);
+}
+if (!$ok) {
+    error_log('Formulaire Team Out : l\'envoi de l\'e-mail a échoué.');
+    repondre(500, 'erreur');
+}
+repondre(200, 'ok');

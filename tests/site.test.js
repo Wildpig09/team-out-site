@@ -150,6 +150,17 @@ for (const langue of LANGUES) {
     assert.equal(accueil.querySelector('label.case a').getAttribute('href'), `/${langue}/${legal}/#vie-privee`);
   });
 
+  test(`[${langue}] le formulaire de devis est relié au script d'envoi`, () => {
+    const form = lire(chemin).querySelector('form[data-devis]');
+    assert.equal(form.getAttribute('action'), '/devis.php');
+    assert.equal(form.getAttribute('method'), 'post');
+    assert.equal(form.querySelector('input[name="langue"]').getAttribute('value'), langue);
+    assert.ok(form.querySelector('[data-statut][aria-live]'), "zone de message pour lecteurs d'écran");
+    for (const nom of ['contact', 'organisation', 'email', 'participants', 'accord']) assert.ok(form.querySelector(`[name="${nom}"][required]`), `${nom} obligatoire`);
+    assert.ok(existsSync(join(SITE, 'devis.php')));
+    assert.ok(!readFileSync(join(SITE, 'devis.php'), 'utf8').includes('{{'), 'textes du script non remplis');
+  });
+
   test(`[${langue}] un seul titre principal (h1)`, () => {
     assert.equal(lire(chemin).querySelectorAll('h1').length, 1);
   });

@@ -161,7 +161,15 @@ devis:
     accord: "Ik ga ermee akkoord dat Team Out deze gegevens gebruikt om op mijn aanvraag te antwoorden"
     accord_lien: "zie het privacybeleid"
   envoyer: "Mijn aanvraag versturen"
-  message_provisoire: "Het formulier is nog niet gekoppeld: schrijf ons op info@team-out.be."
+  messages:   # {email} en {telephone} worden vervangen door de contactgegevens uit contact.yaml
+    envoi: "Bezig met versturen…"
+    ok: "Bedankt! Uw aanvraag is verstuurd. We nemen snel contact met u op."
+    invalide: "Gelieve na te kijken:"
+    trop: "U hebt al meerdere aanvragen verstuurd. Probeer het over een uur opnieuw, of schrijf ons op {email}."
+    erreur: "Het versturen is niet gelukt. Schrijf ons op {email} of bel {telephone}."
+    apercu: "Werkversie: dit formulier verstuurt hier niets. Schrijf ons op {email}."
+    retour: "← Terug naar de website"
+    retour_navigateur: "Ga terug met de knop van uw browser om te verbeteren: wat u hebt ingevuld, blijft bewaard."
 
 pied:
   mentions: "Wettelijke vermeldingen en privacy"

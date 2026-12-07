@@ -252,3 +252,11 @@ footer.pied a{color:#fff}
 .legal a{color:var(--encre)}
 .legal .retour{font-weight:600;text-decoration:none;color:var(--magenta)}
 .legal .maj{margin-top:40px;font-size:14px;color:#77797b}
+
+/* ---------- Messages du formulaire de devis ---------- */
+.devis-statut{margin:0;padding:12px 14px;border-radius:10px;font-size:15px;background:#fff;border-left:4px solid var(--anthracite)}
+.devis-statut.ok{border-left-color:var(--vert);background:#F1F6E2;color:var(--encre)}
+.devis-statut.erreur{border-left-color:var(--magenta);background:#FBEFF5;color:var(--encre)}
+.devis-statut[hidden]{display:none}
+[aria-invalid="true"]{border-color:var(--magenta);box-shadow:0 0 0 1px var(--magenta)}
+button:disabled{opacity:.6;cursor:wait}

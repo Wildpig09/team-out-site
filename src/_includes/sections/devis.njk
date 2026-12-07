@@ -1,4 +1,5 @@
 {%- set c = t.devis.champs -%}
+{%- macro message(cle) %}{{ t.devis.messages[cle] | replace('{email}', contact.email) | replace('{telephone}', contact.telephone.affichage) }}{% endmacro -%}
 <section class="devis" id="devis">
   <div class="conteneur grille">
     <div>
@@ -6,7 +7,11 @@
       <p class="espace-2">{{ t.devis.texte }}</p>
       <div class="contact"><a href="mailto:{{ contact.email }}">{{ contact.email }}</a><a href="tel:{{ contact.telephone.lien }}">{{ contact.telephone.affichage }} ({{ contact.telephone.personne }})</a></div>
     </div>
-    <form data-devis data-message="{{ t.devis.message_provisoire }}">
+    {%- if environnement.apercu %}
+    <p class="devis-statut erreur plein">{{ message('apercu') }}</p>
+    {%- endif %}
+    <form data-devis action="/devis.php" method="post" data-envoi="{{ message('envoi') }}" data-erreur="{{ message('erreur') }}">
+      <input type="hidden" name="langue" value="{{ langue }}">
       <label>{{ c.contact }} *<input name="contact" required autocomplete="name"></label>
       <label>{{ c.organisation }} *<input name="organisation" required autocomplete="organization"></label>
       <label>{{ c.email }} *<input name="email" type="email" required autocomplete="email"></label>
@@ -18,6 +23,7 @@
       <label class="piege" aria-hidden="true">{{ c.piege }}<input name="site_web" tabindex="-1" autocomplete="off"></label>
       <label class="case plein"><input name="accord" type="checkbox" required> <span>{{ c.accord }} (<a href="/{{ langue }}/{{ t.legal.adresse }}/#vie-privee" target="_blank" rel="noopener">{{ c.accord_lien }}</a>).</span></label>
       <button class="btn btn-sombre plein">{{ t.devis.envoyer }}</button>
+      <p class="devis-statut plein" data-statut role="status" aria-live="polite" hidden></p>
     </form>
   </div>
 </section>
