@@ -69,7 +69,7 @@ nav.menu .langues a.actif{opacity:1;font-weight:700}
 .logos p{font-size:13px;font-weight:600;margin-bottom:12px}
 .logos .defile{display:flex;gap:26px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .logos img{height:38px;width:auto;max-width:110px;object-fit:contain;flex:none;mix-blend-mode:multiply}
-.logos .nom{flex:none;font-family:"Space Grotesk";font-weight:700;color:#8B8D8F;font-size:15px;white-space:nowrap}
+.logos .nom{flex:none;font-family:"Space Grotesk";font-weight:700;color:#686A6C;font-size:15px;white-space:nowrap}
 
 /* ---------- Principe (bento) ---------- */
 .principe{background:var(--creme-2)}
@@ -108,7 +108,7 @@ nav.menu .langues a.actif{opacity:1;font-weight:700}
 .exemples{margin-top:30px;font-family:"Space Grotesk";font-weight:600;color:var(--encre)}
 .fiche .theme{font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:600;color:var(--magenta)}
 .fiche p.q{font-family:"Space Grotesk";color:var(--encre);font-size:19px;line-height:1.3;margin:10px 0}
-.fiche small{color:#888}
+.fiche small{color:#686A6C}
 .carte-challenge{margin-top:26px;background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:16px;display:grid;gap:16px}
 .carte-challenge img{width:100%;border-radius:8px}
 .carte-challenge h3{font-size:21px;margin-bottom:6px}
@@ -119,10 +119,10 @@ nav.menu .langues a.actif{opacity:1;font-weight:700}
 .lieux{padding-top:0}
 .lieux .bandeau{position:relative;z-index:0;color:#fff;padding:140px 0 36px;margin-bottom:8px}
 .lieux .bandeau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.lieux .bandeau::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(40,41,43,.9),rgba(40,41,43,.1))}
+.lieux .bandeau::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(40,41,43,.92) 35%,rgba(40,41,43,.25))}
 .lieux .bandeau h2{color:#fff}
 .lieux .bandeau p{max-width:600px;margin-top:12px;color:#ECEDE9}
-.lieux .bandeau .surtitre{color:var(--vert-clair)}
+.lieux .bandeau .surtitre{color:var(--vert-clair);text-shadow:0 1px 3px rgba(0,0,0,.7)}
 #carte-lieux{height:360px;border-radius:16px;margin-top:24px;border:1px solid var(--ligne);z-index:1}
 #liste-lieux{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
 .lieu-region{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:14px 16px}
@@ -171,7 +171,7 @@ nav.menu .langues a.actif{opacity:1;font-weight:700}
 .devis .contact a{text-decoration:none}
 form{background:var(--creme);border-radius:18px;padding:20px;margin-top:26px;display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--encre)}
-label small{font-weight:400;color:#777}
+label small{font-weight:400;color:#686A6C}
 input,select,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid #CFCFC4;border-radius:10px;background:#fff;color:var(--encre);width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--anthracite);border-color:transparent}
 .case{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px}
@@ -251,7 +251,7 @@ footer.pied a{color:#fff}
 .legal p{margin:0}
 .legal a{color:var(--encre)}
 .legal .retour{font-weight:600;text-decoration:none;color:var(--magenta)}
-.legal .maj{margin-top:40px;font-size:14px;color:#77797b}
+.legal .maj{margin-top:40px;font-size:14px;color:#686A6C}
 
 /* ---------- Messages du formulaire de devis ---------- */
 .devis-statut{margin:0;padding:12px 14px;border-radius:10px;font-size:15px;background:#fff;border-left:4px solid var(--anthracite)}
@@ -260,3 +260,8 @@ footer.pied a{color:#fff}
 .devis-statut[hidden]{display:none}
 [aria-invalid="true"]{border-color:var(--magenta);box-shadow:0 0 0 1px var(--magenta)}
 button:disabled{opacity:.6;cursor:wait}
+
+/* ---------- Accessibilité : lien « Aller au contenu », visible seulement au clavier ---------- */
+.aller-contenu{position:absolute;left:12px;top:-60px;z-index:100;background:var(--encre);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.aller-contenu:focus{top:12px}
+main:focus{outline:none}

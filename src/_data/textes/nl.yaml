@@ -9,6 +9,7 @@ page:
   service: "Oriëntatiechallenge"
 
 menu:
+  aller_contenu: "Naar de inhoud"
   ouvrir: "Menu"
   logo_alt: "Team Out – outdoor teambuilding"
   liens:
@@ -208,5 +209,7 @@ legal:
         texte: "De website slaat niets op: uw aanvraag bereikt ons enkel per e-mail. We bewaren onze uitwisselingen maximaal 3 jaar na ons laatste contact. Als er een activiteit plaatsvindt, worden de gegevens die nodig zijn voor de facturatie bewaard zolang de Belgische boekhoudwetgeving dat vereist."
       - titre: "Uw rechten"
         texte: "U kunt uw gegevens op elk moment inzien, laten verbeteren of laten wissen, u verzetten tegen het gebruik ervan of uw toestemming intrekken: schrijf ons op {email}. Als u vindt dat uw rechten niet worden gerespecteerd, kunt u een klacht indienen bij de Gegevensbeschermingsautoriteit (Drukpersstraat 35, 1000 Brussel, gegevensbeschermingsautoriteit.be)."
+      - titre: "Bezoekersstatistieken"
+        texte: "Om te weten hoeveel mensen de website bezoeken, gebruiken we de statistieken van onze hostingprovider ({hebergeur}). Zoals elke webserver houdt die een technisch logboek bij van de bezoeken (IP-adres, bekeken pagina, datum, browser), dat dient voor de beveiliging en voor algemene bezoekcijfers. We proberen bezoekers niet te identificeren en deze gegevens worden niet met andere gekoppeld."
       - titre: "Cookies"
         texte: "Deze website gebruikt geen enkele cookie en volgt u niet van website tot website. De lettertypes en tools staan op de website zelf. Enige uitzondering: wanneer u bij de locatiekaart komt, downloadt uw browser de kaartachtergrond bij het Nationaal Geografisch Instituut (IGN-NGI, overheidsdienst), dat daarbij technisch uw IP-adres ontvangt."

@@ -9,6 +9,7 @@ page:
   service: "Challenge d'orientation"
 
 menu:
+  aller_contenu: "Aller au contenu"
   ouvrir: "Menu"
   logo_alt: "Team Out – outdoor team building"
   liens:
@@ -209,5 +210,7 @@ legal:
         texte: "Le site n'enregistre rien : votre demande nous parvient uniquement par e-mail. Nous gardons nos échanges au maximum 3 ans après notre dernier contact. Si une activité a lieu, les informations nécessaires à la facturation sont conservées pendant la durée imposée par la loi comptable belge."
       - titre: "Vos droits"
         texte: "Vous pouvez à tout moment consulter, corriger ou faire effacer vos données, vous opposer à leur utilisation ou retirer votre accord : écrivez-nous à {email}. Si vous estimez que vos droits ne sont pas respectés, vous pouvez porter plainte auprès de l'Autorité de protection des données (Rue de la Presse 35, 1000 Bruxelles, autoriteprotectiondonnees.be)."
+      - titre: "Statistiques de visite"
+        texte: "Pour savoir combien de personnes consultent le site, nous utilisons les statistiques de notre hébergeur ({hebergeur}). Comme tout serveur web, il tient un journal technique des visites (adresse IP, page consultée, date, navigateur), utilisé pour la sécurité et pour produire des chiffres de fréquentation globaux. Nous ne cherchons pas à identifier les visiteurs et ces informations ne sont pas croisées avec d'autres."
       - titre: "Cookies"
         texte: "Ce site n'utilise aucun cookie et ne vous suit pas d'un site à l'autre. Les polices et outils sont installés sur le site lui-même. Seule exception : quand vous arrivez à la carte des lieux, votre navigateur télécharge le fond de carte auprès de l'Institut géographique national belge (IGN-NGI, service public), qui reçoit alors techniquement votre adresse IP."

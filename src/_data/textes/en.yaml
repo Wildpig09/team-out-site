@@ -9,6 +9,7 @@ page:
   service: "Orienteering Challenge"
 
 menu:
+  aller_contenu: "Skip to content"
   ouvrir: "Menu"
   logo_alt: "Team Out – outdoor team building"
   liens:
@@ -208,5 +209,7 @@ legal:
         texte: "The website stores nothing: your request reaches us by email only. We keep our exchanges for at most 3 years after our last contact. If an activity takes place, the information needed for invoicing is kept for as long as Belgian accounting law requires."
       - titre: "Your rights"
         texte: "You can at any time access, correct or erase your data, object to its use or withdraw your consent: write to us at {email}. If you believe your rights are not being respected, you can lodge a complaint with the Belgian Data Protection Authority (Rue de la Presse 35, 1000 Brussels, dataprotectionauthority.be)."
+      - titre: "Visitor statistics"
+        texte: "To know how many people visit the website, we use our hosting provider's statistics ({hebergeur}). Like any web server, it keeps a technical log of visits (IP address, page viewed, date, browser), used for security and to produce overall visitor figures. We do not try to identify visitors and this information is not combined with any other data."
       - titre: "Cookies"
         texte: "This website uses no cookies and does not track you from site to site. Fonts and tools are hosted on the website itself. The only exception: when you reach the location map, your browser downloads the map background from the Belgian National Geographic Institute (IGN-NGI, a public service), which technically receives your IP address."

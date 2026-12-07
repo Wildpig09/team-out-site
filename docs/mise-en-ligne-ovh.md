@@ -78,4 +78,5 @@ Cette adresse n'est jamais montrée par Google (elle est marquée « ne pas inde
 
 - Gardez l'ancien hébergement **un mois**, au cas où, puis résiliez-le. **Ne résiliez pas le nom de domaine** team-out.be.
 - L'adresse nouveau.team-out.be peut rester (elle n'est pas indexée) ou être retirée du Multisite.
+- **Statistiques de visite** : dans l'espace client OVH, hébergement > Statistiques et logs (outil OVHcloud Web Statistics, inclus et sans cookies). Rien à installer sur le site. Le nombre de demandes de devis, lui, se compte dans la boîte info@team-out.be.
 - Désormais, toute modification validée sur GitHub est vérifiée puis mise en ligne automatiquement. Si une vérification échoue, rien n'est mis en ligne et le site reste tel quel.

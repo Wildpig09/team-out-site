@@ -34,6 +34,27 @@ jobs:
         with:
           path: _site
 
+  # Contrôle qualité Lighthouse (outil de Google) sur téléphone : performance, accessibilité, bonnes pratiques
+  # et référencement, objectif 90/100 partout (cahier des charges). Ne bloque pas la mise en ligne : un score
+  # sous 90 s'affiche en rouge et le rapport détaillé est téléchargeable dans l'onglet Actions.
+  qualite:
+    name: Contrôle qualité (Lighthouse)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx @11ty/eleventy --quiet
+      - run: npx -y @lhci/cli@0.14 autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapports-lighthouse
+          path: .lighthouseci-rapports
+
   apercu:
     name: Publier l'aperçu (GitHub Pages)
     if: github.ref == 'refs/heads/main'

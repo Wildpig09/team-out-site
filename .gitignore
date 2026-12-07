@@ -4,3 +4,5 @@ skills-lock.json
 .scratch/
 node_modules/
 _site/
+.lighthouseci/
+.lighthouseci-rapports/
