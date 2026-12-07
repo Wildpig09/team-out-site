@@ -9,7 +9,7 @@
         "http://localhost:8080/en/",
         "http://localhost:8080/fr/mentions-legales/"
       ],
-      "numberOfRuns": 1,
+      "numberOfRuns": 3,
       "settings": { "formFactor": "mobile", "onlyCategories": ["performance", "accessibility", "best-practices", "seo"] }
     },
     "assert": {
@@ -20,6 +20,6 @@
         "categories:seo": ["error", { "minScore": 0.9 }]
       }
     },
-    "upload": { "target": "filesystem", "outputDir": ".lighthouseci-rapports" }
+    "upload": { "target": "filesystem", "outputDir": "rapports-lighthouse" }
   }
 }

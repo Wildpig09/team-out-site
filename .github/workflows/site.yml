@@ -53,7 +53,7 @@ jobs:
         if: always()
         with:
           name: rapports-lighthouse
-          path: .lighthouseci-rapports
+          path: rapports-lighthouse
 
   apercu:
     name: Publier l'aperçu (GitHub Pages)

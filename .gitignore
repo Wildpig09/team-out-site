@@ -5,4 +5,4 @@ skills-lock.json
 node_modules/
 _site/
 .lighthouseci/
-.lighthouseci-rapports/
+rapports-lighthouse/
