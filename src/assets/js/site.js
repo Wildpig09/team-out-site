@@ -24,20 +24,31 @@
       a.addEventListener('click', function (e) { e.preventDefault(); });
     });
 
-    /* Carte des lieux (fond IGN belge) */
+    /* Carte des lieux (fond IGN belge) : chargée seulement à l'approche de la section, pour alléger la page. */
     var el = document.getElementById('carte-lieux');
     var donnees = document.getElementById('donnees-lieux');
-    if (el && donnees && window.L) {
-      var lieux = JSON.parse(donnees.textContent);
-      var carte = L.map(el, { scrollWheelZoom: false }).setView([50.45, 5.15], 8);
-      L.tileLayer('https://cartoweb.wmts.ngi.be/1.0.0/topo/default/3857/{z}/{y}/{x}.png', {
-        minZoom: 7, maxZoom: 15, attribution: '© IGN-NGI'
-      }).addTo(carte);
-      lieux.forEach(function (r) {
-        r.sites.forEach(function (s) {
-          L.circleMarker([s[1], s[2]], { radius: 7, color: '#fff', weight: 2, fillColor: '#B5267E', fillOpacity: 1 }).bindTooltip(s[0]).addTo(carte);
-        });
-      });
+    // La carte est rangée à côté de ce script : assets/js/site.js -> assets/carte/leaflet.js (marche aussi dans un sous-dossier).
+    var script = document.querySelector('script[data-site]');
+    var dossierCarte = script ? script.src.replace(/js\/site\.js.*$/, 'carte/') : '';
+    if (el && donnees && script) {
+      var charger = function () {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = dossierCarte + 'leaflet.css';
+        document.head.appendChild(css);
+        var js = document.createElement('script');
+        js.src = dossierCarte + 'leaflet.js';
+        js.onload = function () { afficherCarte(el, JSON.parse(donnees.textContent)); };
+        document.head.appendChild(js);
+      };
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entrees) {
+          if (entrees[0].isIntersecting) { obs.disconnect(); charger(); }
+        }, { rootMargin: '400px' });
+        obs.observe(el);
+      } else {
+        charger();
+      }
     }
 
     /* Formulaire : provisoire */
@@ -45,4 +56,18 @@
       f.addEventListener('submit', function (e) { e.preventDefault(); alert(f.getAttribute('data-message')); });
     });
   });
+
+  function afficherCarte(el, lieux) {
+    // Sur écran tactile, un doigt fait défiler la page (la carte ne le « capture » pas) ; on zoome avec deux doigts ou les boutons.
+    var tactile = window.matchMedia('(pointer: coarse)').matches;
+    var carte = L.map(el, { scrollWheelZoom: false, dragging: !tactile, tap: false }).setView([50.45, 5.15], 8);
+    L.tileLayer('https://cartoweb.wmts.ngi.be/1.0.0/topo/default/3857/{z}/{y}/{x}.png', {
+      minZoom: 7, maxZoom: 15, attribution: '© IGN-NGI'
+    }).addTo(carte);
+    lieux.forEach(function (r) {
+      r.sites.forEach(function (s) {
+        L.circleMarker([s[1], s[2]], { radius: 7, color: '#fff', weight: 2, fillColor: '#B5267E', fillOpacity: 1 }).bindTooltip(s[0]).addTo(carte);
+      });
+    });
+  }
 })();

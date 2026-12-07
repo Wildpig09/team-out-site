@@ -12,8 +12,8 @@
       <a class="teaser-sm" href="#sur-mesure">{{ t.accroche.lien_sur_mesure }}</a>
     </div>
     <div class="hero-photo">
-      <img class="principale" src="/images/hero-carte.jpg" alt="{{ t.accroche.photo_alt }}">
-      <img class="medaillon" src="/images/equipe-automne.jpg" alt="{{ t.accroche.medaillon_alt }}">
+      <img class="principale" src="/images/hero-carte.jpg" alt="{{ t.accroche.photo_alt }}" loading="eager" fetchpriority="high">
+      <img class="medaillon" src="/images/equipe-automne.jpg" alt="{{ t.accroche.medaillon_alt }}" sizes="(min-width: 900px) 270px, 50vw" eleventy:widths="480,960">
     </div>
   </div>
   <div class="conteneur sur">

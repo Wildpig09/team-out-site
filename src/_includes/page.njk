@@ -6,16 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ t.page.titre }}</title>
 <meta name="description" content="{{ t.page.description }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preload" href="/assets/polices/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/polices/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
 
 <header>
   <div class="conteneur">
-    <a class="logo" href="#"><img src="/images/logo-horizontal.png" alt="{{ t.menu.logo_alt }}"></a>
+    <a class="logo" href="#"><img src="/images/logo-horizontal.png" alt="{{ t.menu.logo_alt }}" eleventy:ignore</a>
     <nav class="menu" data-menu id="menu">
       <a href="#principe">{{ t.menu.liens.principe }}</a>
       <a href="#deroulement">{{ t.menu.liens.deroulement }}</a>
@@ -38,7 +37,7 @@
 
 <footer class="pied">
   <div class="conteneur">
-    <img src="/images/logo-negatif.png" alt="Team Out">
+    <img src="/images/logo-negatif.png" alt="Team Out" eleventy:ignore loading="lazy">
     <div><a href="mailto:{{ contact.email }}">{{ contact.email }}</a> · <a href="tel:{{ contact.telephone.lien }}">{{ contact.telephone.affichage }}</a></div>
     <div>© {{ annee }} Team Out · <a href="#">{{ t.pied.mentions }}</a></div>
   </div>
@@ -47,7 +46,6 @@
 <a class="btn btn-vert cta-collant" href="#devis">{{ t.menu.devis }}</a>
 
 <script type="application/json" id="donnees-lieux">{{ lieux | lieuxJson(langue) | safe }}</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="/assets/js/site.js"></script>
+<script src="/assets/js/site.js" data-site></script>
 </body>
 </html>

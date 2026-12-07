@@ -40,11 +40,43 @@ for (const langue of LANGUES) {
   });
 
   test(`[${langue}] toutes les images existent et ont un texte alternatif`, () => {
-    for (const img of lire(chemin).querySelectorAll('img')) {
+    const page = lire(chemin);
+    for (const img of page.querySelectorAll('img')) {
       const src = img.getAttribute('src');
       assert.ok(img.hasAttribute('alt'), `${src} : attribut alt manquant`);
       assert.ok(existsSync(join(SITE, src)), `${src} introuvable`);
     }
+    for (const source of page.querySelectorAll('source')) {
+      for (const fichier of source.getAttribute('srcset').split(',').map((x) => x.trim().split(' ')[0])) {
+        assert.ok(existsSync(join(SITE, fichier)), `${fichier} introuvable`);
+      }
+    }
+  });
+
+  test(`[${langue}] les photos sont proposées en formats légers (AVIF et WebP)`, () => {
+    const page = lire(chemin);
+    const photos = page.querySelectorAll('picture');
+    assert.ok(photos.length >= 8, 'les photos devraient être optimisées');
+    for (const p of photos) {
+      const types = p.querySelectorAll('source').map((x) => x.getAttribute('type'));
+      assert.ok(types.includes('image/avif') && types.includes('image/webp'), p.outerHTML.slice(0, 120));
+    }
+    const hero = page.querySelector('.hero-photo .principale');
+    assert.equal(hero.getAttribute('loading'), 'eager', "l'image d'accroche doit s'afficher tout de suite");
+    assert.equal(page.querySelector('.equipe img').getAttribute('loading'), 'lazy');
+  });
+
+  test(`[${langue}] rien n'est chargé depuis un autre site (polices, scripts, styles, images)`, () => {
+    const page = lire(chemin);
+    const adresses = [
+      ...page.querySelectorAll('link[href]').map((x) => x.getAttribute('href')),
+      ...page.querySelectorAll('script[src], img[src], iframe[src]').map((x) => x.getAttribute('src'))
+    ];
+    for (const a of adresses) assert.doesNotMatch(a, /^(https?:)?\/\//, `ressource extérieure : ${a}`);
+    const css = readFileSync(join(SITE, 'assets/css/site.css'), 'utf8');
+    assert.doesNotMatch(css, /url\(["']?(https?:)?\/\//, 'la feuille de style charge une ressource extérieure');
+    assert.ok(existsSync(join(SITE, 'assets/polices/inter.woff2')) && existsSync(join(SITE, 'assets/polices/space-grotesk.woff2')));
+    assert.ok(existsSync(join(SITE, 'assets/carte/leaflet.js')));
   });
 
   test(`[${langue}] aucun texte n'est resté vide ou indéfini`, () => {

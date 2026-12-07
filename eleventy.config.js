@@ -1,6 +1,7 @@
 // Configuration d'Eleventy : fabrique le site dans _site/ à partir de src/.
 import { load as lireYaml } from 'js-yaml';
 import { HtmlBasePlugin } from '@11ty/eleventy';
+import { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
 
 export default function (config) {
   // Les fichiers de textes et de données sont en YAML (plus lisible que le JSON).
@@ -9,6 +10,25 @@ export default function (config) {
   // Copiés tels quels dans le site.
   config.addPassthroughCopy({ 'src/images': 'images' });
   config.addPassthroughCopy({ 'src/assets': 'assets' });
+  // Polices et carte servies par le site lui-même (rien n'est chargé chez Google ou sur un autre site).
+  config.addPassthroughCopy({
+    'node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2': 'assets/polices/space-grotesk.woff2',
+    'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2': 'assets/polices/inter.woff2',
+    'node_modules/leaflet/dist/leaflet.js': 'assets/carte/leaflet.js',
+    'node_modules/leaflet/dist/leaflet.css': 'assets/carte/leaflet.css'
+  });
+
+  // Photos : chaque <img> devient automatiquement une image en plusieurs tailles et formats légers (AVIF, WebP).
+  // Par défaut chargée au fil du défilement ; l'image d'accroche demande loading="eager" dans la mise en page.
+  config.addPlugin(eleventyImageTransformPlugin, {
+    formats: ['avif', 'webp', 'auto'],
+    widths: [480, 960, 1600],
+    urlPath: '/images/optimisees/',
+    outputDir: '_site/images/optimisees/',
+    htmlOptions: {
+      imgAttributes: { loading: 'lazy', decoding: 'async', sizes: '(min-width: 900px) 560px, 100vw' }
+    }
+  });
 
   // Permet de publier le site dans un sous-dossier (aperçu GitHub Pages) sans changer les liens.
   config.addPlugin(HtmlBasePlugin);

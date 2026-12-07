@@ -1,4 +1,7 @@
 /* Styles du site Team Out (repris de la maquette validée). Téléphone d'abord, puis écrans larges (>= 900px). */
+/* Polices servies par le site (pas de Google Fonts : rien n'est transmis à un tiers). */
+@font-face{font-family:"Space Grotesk";src:url(../polices/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Inter;src:url(../polices/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --anthracite:#58595B; --anthracite-fonce:#47484A; --vert:#9EBA40; --vert-clair:#C5DB7A;
   --creme:#F7F6EE; --creme-2:#EEEFE6; --encre:#1E1F20; --texte:#4F5254; --ligne:#E2E1D6;
@@ -7,7 +10,10 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--texte);background:var(--creme)}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
+/* Les photos optimisées sont enveloppées dans <picture>. */
+picture{display:block}
+.tuile.photo picture{height:100%}
 a{color:inherit}
 h1,h2,h3{font-family:"Space Grotesk",sans-serif;color:var(--encre);line-height:1.1;letter-spacing:-.02em}
 h2{font-size:clamp(30px,7vw,46px)}
@@ -112,7 +118,7 @@ nav.menu .langues a.actif{opacity:1;font-weight:700}
 /* ---------- Lieux ---------- */
 .lieux{padding-top:0}
 .lieux .bandeau{position:relative;z-index:0;color:#fff;padding:140px 0 36px;margin-bottom:8px}
-.lieux .bandeau > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.lieux .bandeau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .lieux .bandeau::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(40,41,43,.9),rgba(40,41,43,.1))}
 .lieux .bandeau h2{color:#fff}
 .lieux .bandeau p{max-width:600px;margin-top:12px;color:#ECEDE9}
@@ -144,7 +150,8 @@ nav.menu .langues a.actif{opacity:1;font-weight:700}
 .sm-visible-bloc .relief{stroke:#3A3B3D;opacity:1}
 .sm-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:26px 0}
 .sm-photos img{border-radius:12px;width:100%;aspect-ratio:1;object-fit:cover}
-.sm-photos img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.sm-photos picture:first-child{grid-column:1/-1}
+.sm-photos picture:first-child img{aspect-ratio:16/9}
 .sm-liste{list-style:none;padding:0;display:grid;gap:10px;margin:20px 0 26px}
 .sm-liste li{display:flex;gap:10px;font-size:15px}
 .sm-liste li::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;border:3px solid var(--magenta);border-radius:50%}
