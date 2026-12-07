@@ -1,0 +1,15 @@
+{%- set tu = t.principe.tuiles -%}
+<section class="principe" id="principe">
+  <svg class="relief relief-principe" viewBox="0 0 600 600" aria-hidden="true"><path d="M40 40C200 120 260 260 220 380S260 560 420 580"/><path d="M110 10C250 90 320 230 290 360S330 520 480 560"/></svg>
+  <div class="conteneur sur">
+    <h2>{{ t.principe.titre }}</h2>
+    <div class="bento">
+      <div class="tuile sombre"><h3>{{ tu.decider.titre }}</h3><p>{{ tu.decider.texte }}</p></div>
+      <div class="tuile"><h3>{{ tu.epreuve.titre }}</h3><p>{{ tu.epreuve.texte }}</p></div>
+      <div class="tuile"><h3>{{ tu.sites.titre }}</h3><p>{{ tu.sites.texte }}</p></div>
+      <div class="tuile photo"><img src="/images/ville.jpg" alt="{{ t.principe.photo_alt }}"></div>
+      <div class="tuile"><h3>{{ tu.accessible.titre }}</h3><p>{{ tu.accessible.texte }}</p></div>
+      <div class="tuile verte"><h3>{{ tu.cle_en_main.titre }}</h3><p>{{ tu.cle_en_main.texte }}</p></div>
+    </div>
+  </div>
+</section>

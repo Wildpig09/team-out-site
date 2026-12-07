@@ -1,0 +1,12 @@
+<section class="equipe" id="equipe">
+  <div class="conteneur grille">
+    <img src="/images/equipe-team-out.jpg" alt="{{ t.equipe.photo_alt }}">
+    <div class="texte">
+      <h2>{{ t.equipe.titre }}</h2>
+      <p>{{ t.equipe.intro }}</p>
+      {%- for p in equipe %}
+      <p><b>{{ p.prenom }}</b> : {{ p.description | traduire(langue) }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

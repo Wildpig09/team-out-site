@@ -1,0 +1,10 @@
+<section class="faq" id="faq">
+  <div class="conteneur grille">
+    <h2>{{ t.faq.titre }}</h2>
+    <div>
+      {%- for f in t.faq.questions %}
+      <details><summary>{{ f.q }}</summary><p>{{ f.r }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

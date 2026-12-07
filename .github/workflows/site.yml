@@ -1,0 +1,48 @@
+# Fabrique et vérifie le site à chaque envoi. Sur la branche principale, publie l'aperçu sur GitHub Pages.
+name: Site
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    name: Fabriquer et vérifier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      # Aperçu GitHub Pages : le site est publié dans un sous-dossier (/team-out-site/).
+      - name: Fabriquer l'aperçu
+        if: github.ref == 'refs/heads/main'
+        run: npx @11ty/eleventy --quiet
+        env:
+          CHEMIN_BASE: /${{ github.event.repository.name }}/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  apercu:
+    name: Publier l'aperçu (GitHub Pages)
+    if: github.ref == 'refs/heads/main'
+    needs: verifier
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@v4

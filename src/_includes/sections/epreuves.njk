@@ -1,0 +1,32 @@
+<section class="epreuves" id="epreuves">
+  <svg class="relief relief-epreuves" viewBox="0 0 600 600" aria-hidden="true"><path d="M560 20C420 120 380 260 420 380S360 560 200 590"/><path d="M500 0C370 100 320 240 350 370S300 530 150 570"/></svg>
+  <div class="conteneur sur">
+    <div class="grille">
+      <div>
+        <h2>{{ t.epreuves.titre }}</h2>
+        <p class="espace-2">{{ t.epreuves.intro }}</p>
+      </div>
+      <div class="puces">
+        {%- for th in t.epreuves.themes %}<span{% if th.style %} class="{{ th.style }}"{% endif %}>{{ th.nom }}</span>{% endfor %}
+      </div>
+    </div>
+    <p class="exemples">{{ t.epreuves.exemples_titre }}</p>
+    <div class="fiches">
+      {%- for f in t.epreuves.exemples %}
+      <article class="fiche"><span class="theme">{{ f.theme }}</span><p class="q">{{ f.question }}</p><small>{{ f.points }}</small></article>
+      {%- endfor %}
+    </div>
+    <div class="carte-challenge">
+      <img src="/images/carte-namur.jpg" alt="{{ t.epreuves.carte.alt }}">
+      <div>
+        <h3>{{ t.epreuves.carte.titre }}</h3>
+        <p>{{ t.epreuves.carte.texte }}</p>
+        <div class="legende-carte">
+          <span><svg width="18" height="18" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6 39 36H5z" fill="none" stroke="#B5267E" stroke-width="4"/></svg>{{ t.epreuves.carte.depart }}</span>
+          <span><svg width="18" height="18" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="none" stroke="#B5267E" stroke-width="4"/></svg>{{ t.epreuves.carte.balise }}</span>
+          <span><svg width="18" height="18" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#B5267E" stroke-width="4"/><circle cx="22" cy="22" r="10" fill="none" stroke="#B5267E" stroke-width="4"/></svg>{{ t.epreuves.carte.arrivee }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

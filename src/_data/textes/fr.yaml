@@ -1,0 +1,166 @@
+# Textes du site en FRANÇAIS, dans l'ordre de la page.
+# Pour modifier une phrase : changer le texte entre guillemets, sans toucher au nom à gauche des deux-points.
+# Les mêmes noms existent dans nl.yaml et en.yaml : une modification ici doit aussi être faite dans les autres langues.
+# <em>…</em> met un mot en valeur (vert dans le titre), <b>…</b> met en gras.
+
+page:
+  titre: "Team Out – Team building en plein air, fun et intelligent"
+  description: "Challenge d'orientation pour équipes de 20 à 150 personnes, en forêt, en parc ou en ville, partout en Belgique."
+
+menu:
+  ouvrir: "Menu"
+  logo_alt: "Team Out – outdoor team building"
+  liens:
+    principe: "Le challenge"
+    deroulement: "Déroulement"
+    epreuves: "Épreuves"
+    lieux: "Lieux"
+    references: "Références"
+    equipe: "L'équipe"
+    sur_mesure: "Sur mesure"
+    faq: "FAQ"
+  devis: "Demander un devis"
+
+accroche:
+  surtitre: "Team building outdoor en Belgique"
+  titre: "Un team building en plein air, <em>fun et intelligent.</em>"
+  sous_titre: "Challenge d'orientation pour équipes de 20 à 150 personnes, en forêt, en parc ou en ville, partout en Belgique."
+  bouton_devis: "Demander un devis"
+  bouton_principe: "Comment ça marche"
+  lien_sur_mesure: "Aussi : journées multisports sur mesure →"
+  photo_alt: "Gros plan sur une carte d'orientation tenue par un participant"
+  medaillon_alt: "Une équipe de participants penchée sur sa carte en forêt"
+  chiffres:
+    - { valeur: "30+ ans", texte: "de pratique de la course d'orientation" }
+    - { valeur: "20 à 150", texte: "participants, matin, après-midi ou fin de journée" }
+    - { valeur: "30 sites", texte: "en forêt, en parc ou en ville" }
+
+clients:
+  titre: "Ils nous ont confié leur team building"
+
+principe:
+  titre: "Une activité où chacun compte, pas seulement les sportifs."
+  photo_alt: "Une équipe parcourt une ville carte en main"
+  tuiles:
+    decider: { titre: "Décider vite, ensemble", texte: "Les balises sont fixes, l'itinéraire est libre. Chaque équipe de 4 à 6 choisit sa stratégie et s'adapte aux imprévus." }
+    epreuve: { titre: "Chacun a son épreuve", texte: "Goût, musique, culture générale, énigmes : les connaissances de chacun font gagner l'équipe, pas seulement les jambes." }
+    sites: { titre: "Des sites d'exception", texte: "Des cartes conçues pour l'orientation et des lieux choisis pour leur cadre, près de chez vous ou au vert." }
+    accessible: { titre: "Accessible à tous", texte: "Pouvoir marcher une heure suffit. On marche, on court, chacun à son rythme." }
+    cle_en_main: { titre: "Clé en main", texte: "Repérages, autorisations, matériel, encadrement par deux spécialistes : vous n'avez qu'à venir." }
+
+deroulement:
+  titre: "Une demi-journée, du départ à l'arrivée."
+  intro: "Environ 3 heures, le matin, l'après-midi ou en fin de journée. Le déroulé type :"
+  etapes:
+    - { titre: "Accueil", texte: "Chacun arrive, se prépare, fait connaissance.", duree: "15 min" }
+    - { titre: "Initiation", texte: "Lire la carte, s'orienter : les bases, puis un petit exercice pratique.", duree: "30 min" }
+    - { titre: "Briefing", texte: "Les règles du challenge, les équipes, la stratégie.", duree: "15 min" }
+    - { titre: "Challenge", texte: "Balises, épreuves, points : chaque équipe trace sa route.", duree: "1h30 à 2h" }
+    - { titre: "Arrivée", texte: "Résultats, débriefing sur la dynamique d'équipe, un verre et des snacks.", duree: "30 min" }
+  note: "Avant le jour J, nous nous occupons de tout : conception des parcours et des épreuves, repérages, autorisations des communes et des propriétaires."
+
+epreuves:
+  titre: "À chaque balise, une épreuve."
+  intro: "Trouver la balise n'est que la moitié du défi. Nous disposons de plusieurs dizaines d'épreuves différentes, sur des thèmes très variés : il y en a pour tous les talents. Vous choisissez les thèmes, et nous pouvons créer des épreuves à l'image de votre organisation. Animation et épreuves en français, néerlandais ou anglais."
+  # style : s = foncé, v = vert, rien = blanc
+  themes:
+    - { nom: "Blind test au walkman", style: s }
+    - { nom: "Cinéma et séries" }
+    - { nom: "Énigmes" }
+    - { nom: "Dégustation à l'aveugle", style: v }
+    - { nom: "Odeurs et épices" }
+    - { nom: "Actualité du jour" }
+    - { nom: "Belgique" }
+    - { nom: "Culture générale" }
+    - { nom: "Scier la bûche", style: s }
+    - { nom: "Jeux d'adresse" }
+    - { nom: "Sport" }
+    - { nom: "Votre épreuve sur mesure", style: v }
+  exemples_titre: "Quelques exemples, parmi des dizaines d'autres :"
+  exemples:
+    - { theme: "Blind test", question: "Appuyez sur « Play » du vieux walkman : qui chante ces trois extraits ?", points: "1 point par artiste trouvé" }
+    - { theme: "Gustatif", question: "Quels sont ces trois « goûts » de chips ?", points: "1 point par goût identifié" }
+    - { theme: "Odorat", question: "Ouvrez les flacons et sentez : quelles épices se cachent à l'intérieur ?", points: "1 point par épice reconnue" }
+    - { theme: "Cinéma", question: "Rejouez trois scènes cultes et filmez-vous : nous devons reconnaître les films.", points: "1 point par film reconnu" }
+  carte:
+    titre: "Une vraie carte de challenge"
+    texte: "Celle de la Citadelle de Namur. Chaque cercle est une balise, avec son code de thème et sa valeur en points. Aux équipes de choisir lesquelles aller chercher dans le temps imparti."
+    alt: "Carte du challenge d'orientation à la Citadelle de Namur, avec les balises groupées par thème"
+    depart: "Départ"
+    balise: "Balise"
+    arrivee: "Arrivée"
+
+lieux:
+  surtitre: "Lieux"
+  titre: "Plus de 30 sites déjà cartographiés."
+  texte: "Forêts, parcs et villes historiques, à Bruxelles et en Wallonie. Il y en a sûrement un près de chez vous. Et si vous avez un lieu en tête, il existe probablement déjà une carte d'orientation : nous disposons des autorisations d'accès pour chacun de nos sites."
+  carte_alt: "Carte des lieux"
+
+references:
+  titre: "Ce qu'ils en disent."
+
+equipe:
+  titre: "Trois passionnés d'orientation, sur le terrain avec vous."
+  intro: "Compétiteurs et moniteurs depuis plus de 30 ans, nous concevons et encadrons nous-mêmes chaque challenge."
+  photo_alt: "Jean-François, François et Christophe, l'équipe Team Out, au-dessus de la Meuse"
+
+sur_mesure:
+  surtitre: "Sur mesure"
+  titre: "Des journées multisports, conçues pour vous."
+  texte: "Au-delà du Challenge d'orientation, nous imaginons des journées sportives complètes : plusieurs disciplines, plusieurs niveaux, un classement final. Plus d'une dizaine d'événements organisés à ce jour."
+  points:
+    - "Course d'orientation, VTT d'orientation, kayak, biathlon d'été, tyrolienne…"
+    - "Parcours adaptés au niveau de chacun, des sportifs aux débutants"
+    - "Chronométrage électronique, road-book et classements"
+    - "Lieu, repas et logistique pris en charge"
+  bouton: "Imaginer votre journée"
+  note: "Nous en organisons quelques-unes par an : contactez-nous suffisamment tôt."
+  photos_alt:
+    vtt: "Départ d'une épreuve de VTT"
+    kayak: "Équipe en kayak"
+    course: "Équipe en course à pied"
+
+faq:
+  titre: "Questions fréquentes"
+  questions:
+    - q: "Faut-il être sportif ?"
+      r: "Non. Il suffit de pouvoir marcher environ une heure. Chaque équipe avance à son rythme : certains courent, d'autres marchent, et les épreuves font appel à bien d'autres talents que les jambes."
+    - q: "Combien de temps dure l'activité ?"
+      r: "Comptez environ 3 heures : accueil, initiation et briefing (1 h), challenge (1 h 30 à 2 h), puis résultats et débriefing (30 min). Le matin, l'après-midi ou en fin de journée."
+    - q: "Où se déroule le challenge ?"
+      r: "Sur plus de 30 sites à Bruxelles et en Wallonie : forêt, parc ou ville. Vous avez un lieu en tête, près de vos bureaux ou de votre séminaire ? Il existe souvent déjà une carte d'orientation à proximité."
+    - q: "Combien ça coûte ?"
+      r: "Chaque offre dépend du nombre de participants, du lieu et des options (épreuves personnalisées, catering). Envoyez-nous l'essentiel, nous revenons vers vous avec un devis détaillé."
+    - q: "Peut-on personnaliser les épreuves ?"
+      r: "Oui. Nous créons des épreuves à l'image de votre organisation : votre métier, vos valeurs, vos projets. Animation et épreuves en français, néerlandais ou anglais."
+    - q: "Que faut-il prévoir ?"
+      r: "Nous fournissons tout le matériel : cartes, boussoles, épreuves, boissons et snacks. Prévoyez des chaussures confortables et une tenue adaptée à la météo."
+    - q: "Et s'il pleut ?"
+      r: "Le challenge a lieu par tous les temps : un peu de pluie fait partie de l'aventure. En cas de conditions extrêmes (tempête, neige), nous vous proposons une autre date."
+    - q: "Quand confirmer le nombre de participants ?"
+      r: "Au plus tard 7 jours avant l'activité."
+
+devis:
+  titre: "Parlons de votre prochain team building."
+  texte: "Chaque offre dépend de la taille du groupe, du lieu et de vos envies. Dites-nous l'essentiel, nous revenons vers vous avec une proposition."
+  champs:
+    contact: "Personne de contact"
+    organisation: "Nom de l'organisation"
+    email: "E-mail"
+    telephone: "Téléphone"
+    participants: "Nombre de participants"
+    participants_choisir: "Choisir…"
+    participants_choix: ["20 à 40", "40 à 80", "80 à 150", "Plus de 150"]
+    periode: "Période souhaitée"
+    periode_exemple: "ex. mai 2027, un après-midi"
+    region: "Région ou lieu souhaité"
+    region_exemple: "ex. Bruxelles, près de Namur…"
+    projet: "Votre projet"
+    projet_exemple: "Objectifs, occasion, idées d'épreuves…"
+    piege: "Ne pas remplir"
+    accord: "J'accepte que Team Out utilise ces informations pour répondre à ma demande (voir la politique de vie privée)."
+  envoyer: "Envoyer ma demande"
+  message_provisoire: "Le formulaire n'est pas encore relié : écrivez-nous à info@team-out.be."
+
+pied:
+  mentions: "Mentions légales et vie privée"

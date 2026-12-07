@@ -1,0 +1,5 @@
+{%- set s = symboles[loop.index0] -%}
+{%- if s == 'depart' -%}<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6 39 36H5z" fill="none" stroke="#B5267E" stroke-width="3.5"/></svg>
+{%- elif s == 'arrivee' -%}<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#B5267E" stroke-width="3.5"/><circle cx="22" cy="22" r="10" fill="none" stroke="#B5267E" stroke-width="3.5"/></svg>
+{%- else -%}<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="none" stroke="#B5267E" stroke-width="3.5"/></svg>
+{%- endif -%}

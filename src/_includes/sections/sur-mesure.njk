@@ -1,0 +1,22 @@
+<section class="sm-visible-bloc" id="sur-mesure">
+  <svg class="relief relief-sm" viewBox="0 0 600 600" aria-hidden="true"><path d="M20 300C120 160 260 140 340 220S520 340 590 200"/><path d="M0 380C110 240 260 220 350 300S530 410 600 280"/></svg>
+  <div class="conteneur sur grille">
+    <div>
+      <span class="surtitre">{{ t.sur_mesure.surtitre }}</span>
+      <h2 class="espace-1">{{ t.sur_mesure.titre }}</h2>
+      <p class="espace-2">{{ t.sur_mesure.texte }}</p>
+      <ul class="sm-liste">
+        {%- for p in t.sur_mesure.points %}
+        <li>{{ p }}</li>
+        {%- endfor %}
+      </ul>
+      <a class="btn btn-vert" href="#devis">{{ t.sur_mesure.bouton }}</a>
+      <p class="sm-note">{{ t.sur_mesure.note }}</p>
+    </div>
+    <div class="sm-photos">
+      <img src="/images/sm-vtt.jpg" alt="{{ t.sur_mesure.photos_alt.vtt }}">
+      <img src="/images/sm-kayak.jpg" alt="{{ t.sur_mesure.photos_alt.kayak }}">
+      <img src="/images/sm-course.jpg" alt="{{ t.sur_mesure.photos_alt.course }}">
+    </div>
+  </div>
+</section>

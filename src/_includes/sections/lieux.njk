@@ -1,0 +1,20 @@
+<section class="lieux" id="lieux">
+  <div class="bandeau">
+    <img src="/images/citadelle-namur.jpg" alt="">
+    <div class="conteneur">
+      <span class="surtitre">{{ t.lieux.surtitre }}</span>
+      <h2 class="espace-1">{{ t.lieux.titre }}</h2>
+      <p>{{ t.lieux.texte }}</p>
+    </div>
+  </div>
+  <div class="conteneur">
+    <div class="grille">
+      <div id="carte-lieux" role="img" aria-label="{{ t.lieux.carte_alt }}"></div>
+      <div id="liste-lieux">
+        {%- for r in lieux %}
+        <div class="lieu-region"><h3>{{ r.region | traduire(langue) }}</h3><p>{% for s in r.sites %}{{ s.nom }}{% if not loop.last %}, {% endif %}{% endfor %}</p></div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>

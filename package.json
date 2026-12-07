@@ -1,0 +1,19 @@
+{
+  "name": "team-out-site",
+  "private": true,
+  "description": "Site Team Out – team building outdoor en Belgique",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "test": "eleventy --quiet && node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "js-yaml": "^5.5.1",
+    "node-html-parser": "^9.0.15"
+  }
+}

@@ -1,0 +1,14 @@
+{#- Symboles d'orientation : départ (triangle), balise (cercle), arrivée (double cercle). Le challenge est mis en avant. -#}
+{%- set symboles = ['depart', 'balise', 'balise', 'balise', 'arrivee'] -%}
+<section class="deroulement" id="deroulement">
+  <div class="conteneur">
+    <h2>{{ t.deroulement.titre }}</h2>
+    <p class="intro">{{ t.deroulement.intro }}</p>
+    <ol class="chrono">
+      {%- for e in t.deroulement.etapes %}
+      <li{% if loop.index == 4 %} class="phare"{% endif %}>{% include "symbole.njk" %}<div><h3>{{ e.titre }}</h3><p>{{ e.texte }}</p></div><span class="duree">{{ e.duree }}</span></li>
+      {%- endfor %}
+    </ol>
+    <p class="note">{{ t.deroulement.note }}</p>
+  </div>
+</section>

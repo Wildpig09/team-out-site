@@ -1,0 +1,7 @@
+# Les encadrants Team Out. description : une version par langue (fr, nl, en).
+- prenom: Jean-François
+  description: { fr: "VTT de descente, escalade, alpinisme. Les sensations fortes, c'est lui." }
+- prenom: François
+  description: { fr: "l'organisateur, qui coordonne l'équipe et transmet sa passion aux groupes." }
+- prenom: Christophe
+  description: { fr: "« le minutieux », celui grâce à qui aucun détail n'est oublié." }

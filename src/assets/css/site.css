@@ -1,0 +1,237 @@
+/* Styles du site Team Out (repris de la maquette validée). Téléphone d'abord, puis écrans larges (>= 900px). */
+:root{
+  --anthracite:#58595B; --anthracite-fonce:#47484A; --vert:#9EBA40; --vert-clair:#C5DB7A;
+  --creme:#F7F6EE; --creme-2:#EEEFE6; --encre:#1E1F20; --texte:#4F5254; --ligne:#E2E1D6;
+  --magenta:#B5267E; --relief:#D9C7A8; --blanc:#fff;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--texte);background:var(--creme)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;color:var(--encre);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(30px,7vw,46px)}
+.conteneur{max-width:1160px;margin:0 auto;padding:0 20px}
+section{position:relative;padding:64px 0;overflow:hidden}
+.surtitre{font-size:13px;font-weight:600;color:var(--vert)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.btn-vert{background:var(--vert);color:var(--encre)}
+.btn-contour{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-sombre{background:var(--anthracite);color:#fff}
+.relief{position:absolute;pointer-events:none;z-index:0;fill:none;stroke:var(--relief);stroke-width:2;opacity:.7}
+.sur{position:relative;z-index:1}
+
+/* ---------- En-tête ---------- */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--ligne)}
+header .conteneur{display:flex;align-items:center;justify-content:space-between;height:62px}
+header .logo img{height:40px;width:auto}
+.burger{all:unset;cursor:pointer;width:42px;height:42px;display:grid;place-items:center;border-radius:10px;color:var(--anthracite)}
+.burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:var(--anthracite);position:relative;transition:.2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
+nav.menu{position:fixed;inset:62px 0 0 0;background:#fff;padding:20px;display:none;flex-direction:column;gap:4px;overflow:auto}
+nav.menu.ouvert{display:flex}
+nav.menu a{color:var(--encre);text-decoration:none;font-family:"Space Grotesk";font-size:22px;padding:10px 0;border-bottom:1px solid var(--ligne)}
+nav.menu .langues{display:flex;gap:16px;margin-top:20px;font-size:15px}
+nav.menu .langues a{font-size:15px;border:none;padding:0;opacity:.7}
+nav.menu .langues a.actif{opacity:1;font-weight:700}
+.entete-cta{display:none}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--anthracite);color:#E9EAE6;padding:36px 0 40px}
+.hero .relief{stroke:#6E6F71;opacity:1}
+.hero h1{color:#fff;font-size:clamp(38px,10vw,68px);margin:12px 0 16px}
+.hero h1 em{font-style:normal;color:var(--vert)}
+.hero .surtitre{color:var(--vert-clair)}
+.hero p.lead{font-size:17px;max-width:540px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px}
+.hero-photo{position:relative}
+.hero-photo .principale{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.hero .grille > div:first-child{margin-bottom:26px}
+.hero-photo{padding-bottom:46px}
+.hero-photo .medaillon{position:absolute;left:-6px;bottom:0;width:52%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:5px solid var(--anthracite);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.faits{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)}
+.faits strong{display:block;font-family:"Space Grotesk";font-size:24px;color:#fff}
+.faits span{font-size:14px}
+.teaser-sm{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-size:14px;color:#fff;text-decoration:none;border-bottom:1px solid var(--vert)}
+
+/* ---------- Bandeau logos ---------- */
+.logos{background:#fff;padding:22px 0;border-bottom:1px solid var(--ligne)}
+.logos p{font-size:13px;font-weight:600;margin-bottom:12px}
+.logos .defile{display:flex;gap:26px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.logos img{height:38px;width:auto;max-width:110px;object-fit:contain;flex:none;mix-blend-mode:multiply}
+.logos .nom{flex:none;font-family:"Space Grotesk";font-weight:700;color:#8B8D8F;font-size:15px;white-space:nowrap}
+
+/* ---------- Principe (bento) ---------- */
+.principe{background:var(--creme-2)}
+.bento{display:grid;gap:12px;margin-top:28px}
+.tuile{background:#fff;border-radius:16px;padding:22px}
+.tuile h3{font-size:19px;margin-bottom:8px}
+.tuile p{font-size:15px}
+.tuile.sombre{background:var(--anthracite);color:#E3E4E0}
+.tuile.sombre h3{color:var(--vert)}
+.tuile.verte{background:var(--vert);color:var(--encre)}
+.tuile.photo{padding:0;overflow:hidden;min-height:200px}
+.tuile.photo img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Déroulement ---------- */
+.deroulement{background:var(--anthracite);color:#DADBD7}
+.deroulement h2{color:#fff}
+.deroulement p.intro{margin-top:12px;max-width:560px}
+.chrono{list-style:none;padding:0;margin-top:30px;display:grid;gap:10px}
+.chrono li{background:var(--creme);color:var(--texte);border-radius:14px;padding:16px;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:start}
+.chrono svg{width:34px;height:34px}
+.chrono h3{font-size:18px}
+.chrono p{font-size:14px;margin-top:2px}
+.chrono .duree{font-family:"Space Grotesk";font-size:14px;font-weight:700;color:var(--magenta);white-space:nowrap}
+.chrono li.phare{background:var(--vert);color:var(--encre)}
+.chrono li.phare .duree{color:var(--encre)}
+.deroulement .note{margin-top:14px;font-size:14px;background:rgba(255,255,255,.07);border-radius:12px;padding:14px 16px}
+
+/* ---------- Épreuves ---------- */
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.puces span{border:1px solid #CFCFC4;background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500;color:var(--encre)}
+.puces span.s{background:var(--anthracite);color:#fff;border-color:var(--anthracite)}
+.puces span.v{background:var(--vert);border-color:var(--vert)}
+.fiches{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:4px -20px 0;padding:16px 20px 22px}
+.fiche{flex:0 0 76%;max-width:300px;scroll-snap-align:start;background:#FFFDF7;padding:22px 20px;border-radius:3px;box-shadow:0 10px 26px rgba(40,41,43,.18);transform:rotate(-1.2deg)}
+.fiche:nth-child(even){transform:rotate(1.4deg)}
+.exemples{margin-top:30px;font-family:"Space Grotesk";font-weight:600;color:var(--encre)}
+.fiche .theme{font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:600;color:var(--magenta)}
+.fiche p.q{font-family:"Space Grotesk";color:var(--encre);font-size:19px;line-height:1.3;margin:10px 0}
+.fiche small{color:#888}
+.carte-challenge{margin-top:26px;background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:16px;display:grid;gap:16px}
+.carte-challenge img{width:100%;border-radius:8px}
+.carte-challenge h3{font-size:21px;margin-bottom:6px}
+.legende-carte{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px}
+.legende-carte span{display:inline-flex;align-items:center;gap:6px}
+
+/* ---------- Lieux ---------- */
+.lieux{padding-top:0}
+.lieux .bandeau{position:relative;z-index:0;color:#fff;padding:140px 0 36px;margin-bottom:8px}
+.lieux .bandeau > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.lieux .bandeau::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(40,41,43,.9),rgba(40,41,43,.1))}
+.lieux .bandeau h2{color:#fff}
+.lieux .bandeau p{max-width:600px;margin-top:12px;color:#ECEDE9}
+.lieux .bandeau .surtitre{color:var(--vert-clair)}
+#carte-lieux{height:360px;border-radius:16px;margin-top:24px;border:1px solid var(--ligne);z-index:1}
+#liste-lieux{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.lieu-region{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:14px 16px}
+.lieu-region h3{font-size:16px;margin-bottom:4px}
+.lieu-region p{font-size:14px}
+
+/* ---------- Références ---------- */
+.temoins{display:grid;gap:12px;margin-top:28px}
+.temoin{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:20px;font-size:15px}
+.temoin footer{margin-top:12px;font-size:13px}
+.temoin footer b{color:var(--encre)}
+.temoin.grand{background:var(--anthracite);color:#fff;border:none;padding:26px}
+.temoin.grand blockquote{font-family:"Space Grotesk";font-size:21px;line-height:1.35}
+.temoin.grand footer b{color:var(--vert-clair)}
+
+/* ---------- Équipe ---------- */
+.equipe{background:var(--creme-2)}
+.equipe img{border-radius:16px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.equipe .texte{margin-top:22px}
+.equipe .texte p{margin-top:10px;font-size:15px}
+
+/* ---------- Sur-mesure ---------- */
+.sm-visible-bloc{background:var(--encre);color:#D4D6D2}
+.sm-visible-bloc h2{color:#fff}
+.sm-visible-bloc .relief{stroke:#3A3B3D;opacity:1}
+.sm-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:26px 0}
+.sm-photos img{border-radius:12px;width:100%;aspect-ratio:1;object-fit:cover}
+.sm-photos img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.sm-liste{list-style:none;padding:0;display:grid;gap:10px;margin:20px 0 26px}
+.sm-liste li{display:flex;gap:10px;font-size:15px}
+.sm-liste li::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;border:3px solid var(--magenta);border-radius:50%}
+
+/* ---------- FAQ ---------- */
+.faq details{background:#fff;border:1px solid var(--ligne);border-radius:14px;margin-top:10px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 46px 16px 18px;font-family:"Space Grotesk";font-weight:600;color:var(--encre);font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:24px;color:var(--vert)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 18px 18px;font-size:15px}
+
+/* ---------- Devis ---------- */
+.devis{background:var(--vert)}
+.devis h2,.devis p{color:var(--encre)}
+.devis .contact{margin-top:16px;font-family:"Space Grotesk";font-weight:600;color:var(--encre);display:grid;gap:4px}
+.devis .contact a{text-decoration:none}
+form{background:var(--creme);border-radius:18px;padding:20px;margin-top:26px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--encre)}
+label small{font-weight:400;color:#777}
+input,select,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid #CFCFC4;border-radius:10px;background:#fff;color:var(--encre);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--anthracite);border-color:transparent}
+.case{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px}
+.case input{width:auto;margin-top:3px}
+.piege{position:absolute;left:-9999px}
+
+footer.pied{background:var(--anthracite);color:#CFD0CC;padding:34px 0 110px;font-size:14px}
+footer.pied .conteneur{display:grid;gap:18px}
+footer.pied img{height:28px;width:auto}
+footer.pied a{color:#fff}
+
+/* Bouton devis collant (mobile) */
+.cta-collant{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* ---------- Écrans larges ---------- */
+@media (min-width:900px){
+  section{padding:100px 0}
+  header .conteneur{height:72px}
+  header .logo img{height:46px}
+  html{scroll-padding-top:80px}
+  .burger{display:none}
+  nav.menu{position:static;display:flex;flex-direction:row;align-items:center;gap:18px;margin-left:28px;padding:0;background:none;overflow:visible}
+  nav.menu a{font-family:Inter;font-size:14px;font-weight:500;padding:0;border:none}
+  nav.menu .langues{margin:0 0 0 8px;gap:8px}
+  nav.menu .langues a{font-size:13px}
+  .entete-cta{display:inline-flex}
+  .cta-collant{display:none}
+  .hero{padding:70px 0 60px}
+  .hero .grille > div:first-child{margin:0}
+  .hero .grille{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .faits{grid-template-columns:repeat(3,1fr);margin-top:60px}
+  .logos .conteneur{display:flex;align-items:center;gap:30px}
+  .logos p{margin:0;max-width:150px}
+  .bento{grid-template-columns:repeat(3,1fr)}
+  .bento .large{grid-column:span 2}
+  .hero-photo{padding-bottom:70px}
+  .hero-photo .medaillon{left:-56px;width:48%;border-width:6px}
+  .chrono{grid-template-columns:repeat(5,1fr);gap:12px}
+  .chrono li{grid-template-columns:1fr;gap:8px;padding:20px}
+  .epreuves .grille{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+  .fiches{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;overflow:visible;margin:10px 0 0;padding:10px 0}
+  .fiche{max-width:none}
+  .carte-challenge{grid-template-columns:1.4fr 1fr;align-items:center;padding:28px}
+  .lieux .grille{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+  #carte-lieux{height:520px}
+  .lieux .bandeau{padding:240px 0 60px;margin-bottom:24px}
+  .temoins{grid-template-columns:1.3fr 1fr 1fr}
+  .temoin.grand{grid-row:span 2}
+  .equipe .grille{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .equipe .texte{margin:0}
+  .sm-visible-bloc .grille{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .sm-photos{margin:0}
+  .faq .grille{display:grid;grid-template-columns:1fr 1.6fr;gap:50px}
+  .devis .grille{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
+  form{margin:0;padding:28px;grid-template-columns:1fr 1fr}
+  form .plein{grid-column:1/-1}
+  footer.pied{padding-bottom:40px}
+  footer.pied .conteneur{grid-template-columns:auto 1fr auto;align-items:center}
+}
+
+/* ---------- Positions des lignes de relief et petits espacements (pas de style dans le HTML) ---------- */
+.relief-hero{width:900px;right:-300px;top:-120px}
+.relief-principe{width:700px;left:-380px;bottom:-200px}
+.relief-epreuves{width:760px;right:-420px;top:40px}
+.relief-sm{width:800px;left:-300px;top:-100px}
+.espace-1{margin-top:10px}
+.espace-2{margin-top:14px}
+.references{background:#fff}
+.temoin.large{grid-column:1/-1}
+.sm-note{margin-top:14px;font-size:14px}

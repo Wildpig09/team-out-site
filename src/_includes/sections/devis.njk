@@ -1,0 +1,23 @@
+{%- set c = t.devis.champs -%}
+<section class="devis" id="devis">
+  <div class="conteneur grille">
+    <div>
+      <h2>{{ t.devis.titre }}</h2>
+      <p class="espace-2">{{ t.devis.texte }}</p>
+      <div class="contact"><a href="mailto:{{ contact.email }}">{{ contact.email }}</a><a href="tel:{{ contact.telephone.lien }}">{{ contact.telephone.affichage }} ({{ contact.telephone.personne }})</a></div>
+    </div>
+    <form data-devis data-message="{{ t.devis.message_provisoire }}">
+      <label>{{ c.contact }} *<input name="contact" required autocomplete="name"></label>
+      <label>{{ c.organisation }} *<input name="organisation" required autocomplete="organization"></label>
+      <label>{{ c.email }} *<input name="email" type="email" required autocomplete="email"></label>
+      <label>{{ c.telephone }}<input name="telephone" type="tel" autocomplete="tel"></label>
+      <label>{{ c.participants }} *<select name="participants" required><option value="">{{ c.participants_choisir }}</option>{% for o in c.participants_choix %}<option>{{ o }}</option>{% endfor %}</select></label>
+      <label>{{ c.periode }}<input name="periode" placeholder="{{ c.periode_exemple }}"></label>
+      <label class="plein">{{ c.region }}<input name="region" placeholder="{{ c.region_exemple }}"></label>
+      <label class="plein">{{ c.projet }}<textarea name="projet" rows="4" placeholder="{{ c.projet_exemple }}"></textarea></label>
+      <label class="piege" aria-hidden="true">{{ c.piege }}<input name="site_web" tabindex="-1" autocomplete="off"></label>
+      <label class="case plein"><input name="accord" type="checkbox" required> {{ c.accord }}</label>
+      <button class="btn btn-sombre plein">{{ t.devis.envoyer }}</button>
+    </form>
+  </div>
+</section>

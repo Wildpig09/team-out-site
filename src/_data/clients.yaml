@@ -1,0 +1,14 @@
+# Clients affichés dans le bandeau « Ils nous ont confié leur team building », dans cet ordre.
+# logo : fichier dans src/images/. Sans logo, le nom est écrit en texte.
+- { nom: AXA, logo: client-axa.png }
+- { nom: BNP Paribas Fortis, logo: client-bnp.png }
+- { nom: Mastercard, logo: client-mastercard.png }
+- { nom: Air Liquide, logo: client-airliquide.png }
+- { nom: TotalEnergies, logo: client-totalenergies.png }
+- { nom: Odoo, logo: client-odoo.png }
+- { nom: Tractebel, logo: client-tractebel.png }
+- { nom: VOO, logo: client-voo.jpg }
+- { nom: ORES, logo: client-ores.png }
+- { nom: Médecins Sans Frontières, logo: client-msf.png }
+- { nom: Ville de Liège }
+- { nom: Bruxelles Environnement, logo: client-ibge.jpg }

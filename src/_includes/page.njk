@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{ langue }}">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.page.titre }}</title>
+<meta name="description" content="{{ t.page.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+
+<header>
+  <div class="conteneur">
+    <a class="logo" href="#"><img src="/images/logo-horizontal.png" alt="{{ t.menu.logo_alt }}"></a>
+    <nav class="menu" data-menu id="menu">
+      <a href="#principe">{{ t.menu.liens.principe }}</a>
+      <a href="#deroulement">{{ t.menu.liens.deroulement }}</a>
+      <a href="#epreuves">{{ t.menu.liens.epreuves }}</a>
+      <a href="#lieux">{{ t.menu.liens.lieux }}</a>
+      <a href="#references">{{ t.menu.liens.references }}</a>
+      <a href="#equipe">{{ t.menu.liens.equipe }}</a>
+      <a href="#sur-mesure">{{ t.menu.liens.sur_mesure }}</a>
+      <a href="#faq">{{ t.menu.liens.faq }}</a>
+      <div class="langues"><a href="#" class="actif">FR</a><a href="#" data-langue>NL</a><a href="#" data-langue>EN</a></div>
+    </nav>
+    <a class="btn btn-vert entete-cta" href="#devis">{{ t.menu.devis }}</a>
+    <button class="burger" data-burger aria-expanded="false" aria-controls="menu" aria-label="{{ t.menu.ouvrir }}"><span></span></button>
+  </div>
+</header>
+
+<main>
+{{ content | safe }}
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <img src="/images/logo-negatif.png" alt="Team Out">
+    <div><a href="mailto:{{ contact.email }}">{{ contact.email }}</a> · <a href="tel:{{ contact.telephone.lien }}">{{ contact.telephone.affichage }}</a></div>
+    <div>© {{ annee }} Team Out · <a href="#">{{ t.pied.mentions }}</a></div>
+  </div>
+</footer>
+
+<a class="btn btn-vert cta-collant" href="#devis">{{ t.menu.devis }}</a>
+
+<script type="application/json" id="donnees-lieux">{{ lieux | lieuxJson(langue) | safe }}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

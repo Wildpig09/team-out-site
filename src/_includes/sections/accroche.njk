@@ -1,0 +1,26 @@
+<section class="hero">
+  <svg class="relief relief-hero" viewBox="0 0 800 600" aria-hidden="true"><path d="M60 520C160 380 120 220 260 160S520 220 600 120 760 40 780-20"/><path d="M140 600C230 470 210 310 330 250S560 300 650 200 790 110 820 60"/></svg>
+  <div class="conteneur sur grille">
+    <div>
+      <span class="surtitre">{{ t.accroche.surtitre }}</span>
+      <h1>{{ t.accroche.titre | safe }}</h1>
+      <p class="lead">{{ t.accroche.sous_titre }}</p>
+      <div class="actions">
+        <a class="btn btn-vert" href="#devis">{{ t.accroche.bouton_devis }}</a>
+        <a class="btn btn-contour" href="#principe">{{ t.accroche.bouton_principe }}</a>
+      </div>
+      <a class="teaser-sm" href="#sur-mesure">{{ t.accroche.lien_sur_mesure }}</a>
+    </div>
+    <div class="hero-photo">
+      <img class="principale" src="/images/hero-carte.jpg" alt="{{ t.accroche.photo_alt }}">
+      <img class="medaillon" src="/images/equipe-automne.jpg" alt="{{ t.accroche.medaillon_alt }}">
+    </div>
+  </div>
+  <div class="conteneur sur">
+    <div class="faits">
+      {%- for c in t.accroche.chiffres %}
+      <div><strong>{{ c.valeur }}</strong><span>{{ c.texte }}</span></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

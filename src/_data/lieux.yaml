@@ -1,0 +1,43 @@
+# Lieux où Team Out organise le Challenge d'orientation, par région.
+# Positions approximatives (latitude, longitude) : à remplacer par les coordonnées exactes quand elles seront fournies.
+# Le nom de la région est traduit ; les noms de lieux restent tels quels.
+- region: { fr: Bruxelles, nl: Brussel, en: Brussels }
+  sites:
+    - { nom: Bois de la Cambre, lat: 50.809, lng: 4.379 }
+    - { nom: Parc de Woluwe, lat: 50.835, lng: 4.435 }
+    - { nom: Jette, lat: 50.887, lng: 4.309 }
+    - { nom: Parc Josaphat (Schaerbeek), lat: 50.861, lng: 4.383 }
+    - { nom: Centre de Bruxelles, lat: 50.846, lng: 4.352 }
+- region: { fr: Brabant wallon, nl: Waals-Brabant, en: Walloon Brabant }
+  sites:
+    - { nom: La Hulpe, lat: 50.722, lng: 4.487 }
+    - { nom: Genval, lat: 50.722, lng: 4.514 }
+    - { nom: Louvain-la-Neuve, lat: 50.672, lng: 4.585 }
+    - { nom: Ittre, lat: 50.641, lng: 4.264 }
+- region: { fr: Namur et Hainaut, nl: Namen en Henegouwen, en: Namur and Hainaut }
+  sites:
+    - { nom: Citadelle de Namur, lat: 50.459, lng: 4.862 }
+    - { nom: Malonne, lat: 50.441, lng: 4.793 }
+    - { nom: Chevetogne, lat: 50.223, lng: 5.117 }
+    - { nom: Nismes, lat: 50.074, lng: 4.553 }
+    - { nom: Loverval, lat: 50.377, lng: 4.476 }
+- region: { fr: Liège, nl: Luik, en: Liège }
+  sites:
+    - { nom: Sart-Tilman, lat: 50.580, lng: 5.583 }
+    - { nom: Esneux, lat: 50.531, lng: 5.572 }
+    - { nom: Domaine de Palogne, lat: 50.414, lng: 5.552 }
+    - { nom: Limbourg, lat: 50.612, lng: 5.941 }
+    - { nom: Eupen, lat: 50.629, lng: 6.034 }
+- region: { fr: Ardenne, nl: Ardennen, en: Ardennes }
+  sites:
+    - { nom: Engreux, lat: 50.132, lng: 5.752 }
+    - { nom: Champlon, lat: 50.105, lng: 5.505 }
+    - { nom: Marche-en-Famenne, lat: 50.227, lng: 5.344 }
+    - { nom: Vielsalm, lat: 50.284, lng: 5.916 }
+    - { nom: Baraque de Fraiture, lat: 50.250, lng: 5.735 }
+- region: { fr: "Cantons de l'Est", nl: Oostkantons, en: East Cantons }
+  sites:
+    - { nom: Botrange, lat: 50.501, lng: 6.093 }
+    - { nom: Saint-Vith, lat: 50.283, lng: 6.127 }
+    - { nom: Rodt, lat: 50.299, lng: 6.083 }
+    - { nom: Worriken, lat: 50.424, lng: 6.207 }
