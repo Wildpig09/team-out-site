@@ -111,7 +111,7 @@ test('les robots sont ignorés sans le leur dire (champ piège, formulaire rempl
 });
 
 test('sans JavaScript, le visiteur reçoit une page dans sa langue', { skip: sauter }, async () => {
-  const r = await envoyer({ ...valide, langue: 'en', email: '' }, false);
+  const r = await envoyer({ ...valide, langue: 'en', participants: '40 to 80', email: '' }, false);
   assert.equal(r.code, 422);
   assert.match(r.corps, /<html lang="en">/);
   assert.match(r.corps, /Please check: Email\./);
