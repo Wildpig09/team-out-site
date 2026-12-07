@@ -11,3 +11,6 @@ societe:
   code_postal: "4141"
   localite: Louveigné
   pays: BE
+  numero_affiche: BE 0837.976.565
+# Hébergeur du site (obligatoire dans les mentions légales).
+hebergeur: "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France"

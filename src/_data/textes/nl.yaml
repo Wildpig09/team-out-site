@@ -158,9 +158,45 @@ devis:
     projet: "Uw project"
     projet_exemple: "Doelstellingen, gelegenheid, ideeën voor proeven…"
     piege: "Niet invullen"
-    accord: "Ik ga ermee akkoord dat Team Out deze gegevens gebruikt om op mijn aanvraag te antwoorden (zie het privacybeleid)."
+    accord: "Ik ga ermee akkoord dat Team Out deze gegevens gebruikt om op mijn aanvraag te antwoorden"
+    accord_lien: "zie het privacybeleid"
   envoyer: "Mijn aanvraag versturen"
   message_provisoire: "Het formulier is nog niet gekoppeld: schrijf ons op info@team-out.be."
 
 pied:
   mentions: "Wettelijke vermeldingen en privacy"
+
+# Pagina "Wettelijke vermeldingen en privacy".
+# {societe}, {numero}, {adresse}, {email}, {telephone} en {hebergeur} worden vervangen door de gegevens uit site.yaml en contact.yaml.
+legal:
+  adresse: "wettelijke-vermeldingen"   # einde van het adres van de pagina: team-out.be/nl/wettelijke-vermeldingen/
+  titre: "Wettelijke vermeldingen en privacy"
+  description: "Wie de website van Team Out uitgeeft en host, en wat we doen met de gegevens die u via het offerteformulier verstuurt."
+  retour: "← Terug naar de startpagina"
+  mise_a_jour: "Laatst bijgewerkt: december 2026."
+  mentions:
+    titre: "Wettelijke vermeldingen"
+    sections:
+      - titre: "Uitgever van de website"
+        texte: "Team Out is een merk van {societe}, besloten vennootschap naar Belgisch recht. Ondernemingsnummer: {numero}. Zetel: {adresse}. Contact: {email} · {telephone}."
+      - titre: "Hosting"
+        texte: "De website wordt gehost door {hebergeur}."
+      - titre: "Intellectuele eigendom"
+        texte: "De teksten, foto's, oriëntatiekaarten en het logo van Team Out zijn onze eigendom: vraag ons eerst om toestemming voordat u ze hergebruikt. De logo's van onze klanten behoren toe aan hun respectieve eigenaars. Achtergrond van de locatiekaart: © IGN-NGI."
+  vie_privee:
+    titre: "Privacy"
+    sections:
+      - titre: "Wie is verantwoordelijk voor uw gegevens?"
+        texte: "{societe} ({adresse}). Voor al uw vragen: {email}."
+      - titre: "Welke gegevens?"
+        texte: "Enkel de gegevens die u in het offerteformulier invult: naam van de contactpersoon, organisatie, e-mail, telefoon (facultatief), aantal deelnemers, periode, gewenste regio of locatie en de beschrijving van uw project."
+      - titre: "Waarom?"
+        texte: "Om op uw aanvraag te antwoorden, u een voorstel te sturen en, als u dat wenst, de activiteit te organiseren. We baseren ons op uw aanvraag en op de toestemming die u geeft door het vakje in het formulier aan te vinken. We schrijven u niet in op een nieuwsbrief."
+      - titre: "Wie ontvangt ze?"
+        texte: "Uw aanvraag komt per e-mail bij ons toe en wordt enkel door het Team Out-team gelezen. Ze wordt niet verkocht of doorgegeven aan andere bedrijven. Ze passeert via de servers van onze hostingprovider en onze e-mailprovider."
+      - titre: "Hoe lang?"
+        texte: "De website slaat niets op: uw aanvraag bereikt ons enkel per e-mail. We bewaren onze uitwisselingen maximaal 3 jaar na ons laatste contact. Als er een activiteit plaatsvindt, worden de gegevens die nodig zijn voor de facturatie bewaard zolang de Belgische boekhoudwetgeving dat vereist."
+      - titre: "Uw rechten"
+        texte: "U kunt uw gegevens op elk moment inzien, laten verbeteren of laten wissen, u verzetten tegen het gebruik ervan of uw toestemming intrekken: schrijf ons op {email}. Als u vindt dat uw rechten niet worden gerespecteerd, kunt u een klacht indienen bij de Gegevensbeschermingsautoriteit (Drukpersstraat 35, 1000 Brussel, gegevensbeschermingsautoriteit.be)."
+      - titre: "Cookies"
+        texte: "Deze website gebruikt geen enkele cookie en volgt u niet van website tot website. De lettertypes en tools staan op de website zelf. Enige uitzondering: wanneer u bij de locatiekaart komt, downloadt uw browser de kaartachtergrond bij het Nationaal Geografisch Instituut (IGN-NGI, overheidsdienst), dat daarbij technisch uw IP-adres ontvangt."

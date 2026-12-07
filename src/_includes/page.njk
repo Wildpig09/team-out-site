@@ -1,3 +1,8 @@
+{#- Mise en page commune : page d'accueil (une par langue) et page légale (pageLegale: true). -#}
+{%- macro adressePage(l) -%}/{{ l }}/{% if pageLegale %}{{ textes[l].legal.adresse }}/{% endif %}{%- endmacro -%}
+{%- set accueil = ('/' ~ langue ~ '/') if pageLegale else '' -%}
+{%- set titre = (t.legal.titre ~ ' – Team Out') if pageLegale else t.page.titre -%}
+{%- set description = t.legal.description if pageLegale else t.page.description -%}
 <!doctype html>
 <html lang="{{ langue }}">
 <head>
@@ -6,14 +11,14 @@
 <meta name="robots" content="noindex, nofollow">
 {%- endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ t.page.titre }}</title>
-<meta name="description" content="{{ t.page.description }}">
-<link rel="canonical" href="{{ site.url }}/{{ langue }}/">
+<title>{{ titre }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site.url }}{{ adressePage(langue) }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Team Out">
-<meta property="og:title" content="{{ t.page.titre }}">
-<meta property="og:description" content="{{ t.page.description }}">
-<meta property="og:url" content="{{ site.url }}/{{ langue }}/">
+<meta property="og:title" content="{{ titre }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ adressePage(langue) }}">
 <meta property="og:image" content="{{ site.url }}/images/partage-{{ langue }}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,11 +28,13 @@
 <meta property="og:locale:alternate" content="{{ site.locales[l] }}">
 {%- endif %}{% endfor %}
 <meta name="twitter:card" content="summary_large_image">
+{%- if not pageLegale %}
 <script type="application/ld+json">{{ t | donneesStructurees(langue, site, contact, lieux) | safe }}</script>
+{%- endif %}
 {%- for l in site.langues %}
-<link rel="alternate" hreflang="{{ l }}" href="{{ site.url }}/{{ l }}/">
+<link rel="alternate" hreflang="{{ l }}" href="{{ site.url }}{{ adressePage(l) }}">
 {%- endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ site.url }}/fr/">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ adressePage('fr') }}">
 <link rel="preload" href="/assets/polices/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/polices/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -36,19 +43,19 @@
 
 <header>
   <div class="conteneur">
-    <a class="logo" href="#"><img src="/images/logo-horizontal.png" alt="{{ t.menu.logo_alt }}" eleventy:ignore</a>
+    <a class="logo" href="{{ accueil or '#' }}"><img src="/images/logo-horizontal.png" alt="{{ t.menu.logo_alt }}" eleventy:ignore></a>
     <nav class="menu" data-menu id="menu">
-      <a href="#principe">{{ t.menu.liens.principe }}</a>
-      <a href="#deroulement">{{ t.menu.liens.deroulement }}</a>
-      <a href="#epreuves">{{ t.menu.liens.epreuves }}</a>
-      <a href="#lieux">{{ t.menu.liens.lieux }}</a>
-      <a href="#references">{{ t.menu.liens.references }}</a>
-      <a href="#equipe">{{ t.menu.liens.equipe }}</a>
-      <a href="#sur-mesure">{{ t.menu.liens.sur_mesure }}</a>
-      <a href="#faq">{{ t.menu.liens.faq }}</a>
-      <div class="langues">{% for l in site.langues %}<a href="/{{ l }}/" hreflang="{{ l }}" lang="{{ l }}" data-langue{% if l == langue %} class="actif" aria-current="page"{% endif %}>{{ l | upper }}</a>{% endfor %}</div>
+      <a href="{{ accueil }}#principe">{{ t.menu.liens.principe }}</a>
+      <a href="{{ accueil }}#deroulement">{{ t.menu.liens.deroulement }}</a>
+      <a href="{{ accueil }}#epreuves">{{ t.menu.liens.epreuves }}</a>
+      <a href="{{ accueil }}#lieux">{{ t.menu.liens.lieux }}</a>
+      <a href="{{ accueil }}#references">{{ t.menu.liens.references }}</a>
+      <a href="{{ accueil }}#equipe">{{ t.menu.liens.equipe }}</a>
+      <a href="{{ accueil }}#sur-mesure">{{ t.menu.liens.sur_mesure }}</a>
+      <a href="{{ accueil }}#faq">{{ t.menu.liens.faq }}</a>
+      <div class="langues">{% for l in site.langues %}<a href="{{ adressePage(l) }}" hreflang="{{ l }}" lang="{{ l }}" data-langue{% if l == langue %} class="actif" aria-current="page"{% endif %}>{{ l | upper }}</a>{% endfor %}</div>
     </nav>
-    <a class="btn btn-vert entete-cta" href="#devis">{{ t.menu.devis }}</a>
+    <a class="btn btn-vert entete-cta" href="{{ accueil }}#devis">{{ t.menu.devis }}</a>
     <button class="burger" data-burger aria-expanded="false" aria-controls="menu" aria-label="{{ t.menu.ouvrir }}"><span></span></button>
   </div>
 </header>
@@ -61,13 +68,15 @@
   <div class="conteneur">
     <img src="/images/logo-negatif.png" alt="Team Out" eleventy:ignore loading="lazy">
     <div><a href="mailto:{{ contact.email }}">{{ contact.email }}</a> · <a href="tel:{{ contact.telephone.lien }}">{{ contact.telephone.affichage }}</a></div>
-    <div>© {{ annee }} Team Out · <a href="#">{{ t.pied.mentions }}</a></div>
+    <div>© {{ annee }} Team Out · <a href="/{{ langue }}/{{ t.legal.adresse }}/">{{ t.pied.mentions }}</a></div>
   </div>
 </footer>
 
-<a class="btn btn-vert cta-collant" href="#devis">{{ t.menu.devis }}</a>
+<a class="btn btn-vert cta-collant" href="{{ accueil }}#devis">{{ t.menu.devis }}</a>
 
+{%- if not pageLegale %}
 <script type="application/json" id="donnees-lieux">{{ lieux | lieuxJson(langue) | safe }}</script>
+{%- endif %}
 <script src="/assets/js/site.js" data-site></script>
 </body>
 </html>

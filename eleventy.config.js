@@ -44,6 +44,23 @@ export default function (config) {
     lieux.map((r) => ({ region: r.region[langue] ?? r.region.fr, sites: r.sites.map((s) => [s.nom, s.lat, s.lng]) }))
   ).replace(/</g, '\\u003c'));
 
+  // Page légale : remplace {societe}, {email}… par les vraies données (une seule source pour les trois langues).
+  config.addFilter('remplir', (texte, site, contact) => {
+    const echapper = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const valeurs = {
+      societe: site.societe.nom,
+      numero: site.societe.numero_affiche,
+      adresse: `${site.societe.rue}, ${site.societe.code_postal} ${site.societe.localite}`,
+      hebergeur: site.hebergeur,
+      email: `<a href="mailto:${contact.email}">${contact.email}</a>`,
+      telephone: `<a href="tel:${contact.telephone.lien}">${contact.telephone.affichage}</a>`
+    };
+    return echapper(texte).replace(/\{(\w+)\}/g, (tout, cle) => {
+      if (!(cle in valeurs)) throw new Error(`Texte légal : {${cle}} inconnu`);
+      return ['email', 'telephone'].includes(cle) ? valeurs[cle] : echapper(valeurs[cle]);
+    });
+  });
+
   // Données structurées (JSON-LD) : décrivent Team Out, son offre et sa FAQ aux moteurs de recherche et aux IA.
   // Tout vient des mêmes fichiers que la page visible : la FAQ structurée est donc toujours identique à la FAQ affichée.
   config.addFilter('donneesStructurees', (t, langue, site, contact, lieux) => {

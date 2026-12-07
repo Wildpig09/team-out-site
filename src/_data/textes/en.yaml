@@ -158,9 +158,45 @@ devis:
     projet: "Your project"
     projet_exemple: "Objectives, occasion, ideas for tasks…"
     piege: "Do not fill in"
-    accord: "I agree that Team Out may use this information to respond to my request (see the privacy policy)."
+    accord: "I agree that Team Out may use this information to respond to my request"
+    accord_lien: "see the privacy policy"
   envoyer: "Send my request"
   message_provisoire: "The form is not connected yet: write to us at info@team-out.be."
 
 pied:
   mentions: "Legal notice and privacy"
+
+# "Legal notice and privacy" page.
+# {societe}, {numero}, {adresse}, {email}, {telephone} and {hebergeur} are replaced with the data from site.yaml and contact.yaml.
+legal:
+  adresse: "legal-notice"   # end of the page address: team-out.be/en/legal-notice/
+  titre: "Legal notice and privacy"
+  description: "Who publishes and hosts the Team Out website, and what we do with the information sent through the quote form."
+  retour: "← Back to the home page"
+  mise_a_jour: "Last updated: December 2026."
+  mentions:
+    titre: "Legal notice"
+    sections:
+      - titre: "Website publisher"
+        texte: "Team Out is a brand of {societe}, a private limited company under Belgian law. Company number: {numero}. Registered office: {adresse}. Contact: {email} · {telephone}."
+      - titre: "Hosting"
+        texte: "The website is hosted by {hebergeur}."
+      - titre: "Intellectual property"
+        texte: "The texts, photos, orienteering maps and the Team Out logo belong to us: please ask us before reusing them. Our clients' logos belong to their respective owners. Location map background: © IGN-NGI."
+  vie_privee:
+    titre: "Privacy"
+    sections:
+      - titre: "Who is responsible for your data?"
+        texte: "{societe} ({adresse}). For any question: {email}."
+      - titre: "What data?"
+        texte: "Only what you write in the quote request form: name of the contact person, organisation, email, phone (optional), number of participants, period, preferred region or location and a description of your project."
+      - titre: "Why?"
+        texte: "To respond to your request, send you a proposal and, if you wish, organise the activity. We rely on your request and on the consent you give by ticking the box in the form. We do not sign you up to any newsletter."
+      - titre: "Who receives it?"
+        texte: "Your request reaches us by email and is read only by the Team Out team. It is never sold or passed on to other companies. It passes through the servers of our hosting provider and our email provider."
+      - titre: "How long?"
+        texte: "The website stores nothing: your request reaches us by email only. We keep our exchanges for at most 3 years after our last contact. If an activity takes place, the information needed for invoicing is kept for as long as Belgian accounting law requires."
+      - titre: "Your rights"
+        texte: "You can at any time access, correct or erase your data, object to its use or withdraw your consent: write to us at {email}. If you believe your rights are not being respected, you can lodge a complaint with the Belgian Data Protection Authority (Rue de la Presse 35, 1000 Brussels, dataprotectionauthority.be)."
+      - titre: "Cookies"
+        texte: "This website uses no cookies and does not track you from site to site. Fonts and tools are hosted on the website itself. The only exception: when you reach the location map, your browser downloads the map background from the Belgian National Geographic Institute (IGN-NGI, a public service), which technically receives your IP address."

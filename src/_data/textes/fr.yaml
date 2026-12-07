@@ -159,9 +159,45 @@ devis:
     projet: "Votre projet"
     projet_exemple: "Objectifs, occasion, idées d'épreuves…"
     piege: "Ne pas remplir"
-    accord: "J'accepte que Team Out utilise ces informations pour répondre à ma demande (voir la politique de vie privée)."
+    accord: "J'accepte que Team Out utilise ces informations pour répondre à ma demande"
+    accord_lien: "voir la politique de vie privée"
   envoyer: "Envoyer ma demande"
   message_provisoire: "Le formulaire n'est pas encore relié : écrivez-nous à info@team-out.be."
 
 pied:
   mentions: "Mentions légales et vie privée"
+
+# Page « Mentions légales et vie privée ».
+# {societe}, {numero}, {adresse}, {email}, {telephone} et {hebergeur} sont remplacés par les données de site.yaml et contact.yaml.
+legal:
+  adresse: "mentions-legales"   # fin de l'adresse de la page : team-out.be/fr/mentions-legales/
+  titre: "Mentions légales et vie privée"
+  description: "Qui édite le site Team Out, qui l'héberge, et ce que nous faisons des informations envoyées par le formulaire de devis."
+  retour: "← Retour à l'accueil"
+  mise_a_jour: "Dernière mise à jour : décembre 2026."
+  mentions:
+    titre: "Mentions légales"
+    sections:
+      - titre: "Éditeur du site"
+        texte: "Team Out est une marque de {societe}, société à responsabilité limitée de droit belge. Numéro d'entreprise : {numero}. Siège : {adresse}. Contact : {email} · {telephone}."
+      - titre: "Hébergement"
+        texte: "Le site est hébergé par {hebergeur}."
+      - titre: "Propriété intellectuelle"
+        texte: "Les textes, photos, cartes d'orientation et le logo Team Out nous appartiennent : merci de nous demander avant de les réutiliser. Les logos de nos clients appartiennent à leurs propriétaires respectifs. Fond de la carte des lieux : © IGN-NGI."
+  vie_privee:
+    titre: "Vie privée"
+    sections:
+      - titre: "Qui est responsable de vos données ?"
+        texte: "{societe} ({adresse}). Pour toute question : {email}."
+      - titre: "Quelles données ?"
+        texte: "Uniquement celles que vous écrivez dans le formulaire de demande de devis : nom de la personne de contact, organisation, e-mail, téléphone (facultatif), nombre de participants, période, région ou lieu souhaité et description de votre projet."
+      - titre: "Pourquoi ?"
+        texte: "Pour répondre à votre demande, vous envoyer une proposition et, si vous le souhaitez, organiser l'activité. Nous nous basons sur votre demande et sur l'accord que vous donnez en cochant la case du formulaire. Nous ne vous inscrivons à aucune lettre d'information."
+      - titre: "Qui les reçoit ?"
+        texte: "Votre demande nous arrive par e-mail et n'est lue que par l'équipe Team Out. Elle n'est ni vendue ni transmise à d'autres entreprises. Elle transite par les serveurs de notre hébergeur et de notre messagerie."
+      - titre: "Combien de temps ?"
+        texte: "Le site n'enregistre rien : votre demande nous parvient uniquement par e-mail. Nous gardons nos échanges au maximum 3 ans après notre dernier contact. Si une activité a lieu, les informations nécessaires à la facturation sont conservées pendant la durée imposée par la loi comptable belge."
+      - titre: "Vos droits"
+        texte: "Vous pouvez à tout moment consulter, corriger ou faire effacer vos données, vous opposer à leur utilisation ou retirer votre accord : écrivez-nous à {email}. Si vous estimez que vos droits ne sont pas respectés, vous pouvez porter plainte auprès de l'Autorité de protection des données (Rue de la Presse 35, 1000 Bruxelles, autoriteprotectiondonnees.be)."
+      - titre: "Cookies"
+        texte: "Ce site n'utilise aucun cookie et ne vous suit pas d'un site à l'autre. Les polices et outils sont installés sur le site lui-même. Seule exception : quand vous arrivez à la carte des lieux, votre navigateur télécharge le fond de carte auprès de l'Institut géographique national belge (IGN-NGI, service public), qui reçoit alors techniquement votre adresse IP."

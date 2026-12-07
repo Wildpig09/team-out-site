@@ -59,10 +59,12 @@ test('robots.txt autorise tout le monde et indique le plan du site', () => {
   assert.ok(robots.includes('Sitemap: https://team-out.be/sitemap.xml'));
 });
 
-test('sitemap.xml liste les trois langues', () => {
+test("sitemap.xml liste l'accueil et la page légale des trois langues", () => {
   const plan = readFileSync(join(SITE, 'sitemap.xml'), 'utf8');
   const adresses = [...plan.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(adresses, LANGUES.map((l) => `https://team-out.be/${l}/`));
+  const legales = LANGUES.map((l) => `https://team-out.be/${l}/${donnees(`textes/${l}.yaml`).legal.adresse}/`);
+  assert.deepEqual(adresses, [...LANGUES.map((l) => `https://team-out.be/${l}/`), ...legales]);
+  for (const a of adresses) assert.ok(existsSync(join(SITE, a.replace('https://team-out.be/', ''), 'index.html')), `${a} n'existe pas`);
 });
 
 test('llms.txt présente Team Out aux assistants IA, en texte propre', () => {
@@ -121,6 +123,31 @@ for (const langue of LANGUES) {
     const visible = page.querySelectorAll('#faq details').map((d) => [d.querySelector('summary').text, d.querySelector('p').text]);
     const structuree = parType.FAQPage.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]);
     assert.deepEqual(structuree, visible);
+  });
+
+  test(`[${langue}] page Mentions légales et vie privée complète et reliée au reste du site`, () => {
+    const legal = donnees(`textes/${langue}.yaml`).legal.adresse;
+    const cheminLegal = `${langue}/${legal}/index.html`;
+    assert.ok(existsSync(join(SITE, cheminLegal)), `${cheminLegal} manquant`);
+    const page = lire(cheminLegal);
+    const html = readFileSync(join(SITE, cheminLegal), 'utf8');
+    assert.equal(page.querySelector('html').getAttribute('lang'), langue);
+    assert.equal(page.querySelectorAll('h1').length, 1);
+    assert.ok(page.querySelector('#mentions') && page.querySelector('#vie-privee'));
+    for (const attendu of ['Vertical SRL', 'BE 0837.976.565', '4141 Louveigné', 'OVH', 'info@team-out.be']) assert.ok(html.includes(attendu), `${attendu} absent`);
+    assert.doesNotMatch(html, /\{\w+\}|undefined/, "un champ {…} n'a pas été remplacé");
+    assert.equal(page.querySelector('link[rel="canonical"]').getAttribute('href'), `https://team-out.be/${langue}/${legal}/`);
+    // Depuis la page légale : le menu ramène aux sections de l'accueil, le sélecteur mène aux pages légales des autres langues.
+    const accueil = lire(chemin);
+    for (const a of page.querySelectorAll('nav.menu > a')) {
+      const [adresse, ancre] = a.getAttribute('href').split('#');
+      assert.equal(adresse, `/${langue}/`);
+      assert.ok(accueil.querySelector('#' + ancre), `#${ancre} absent de l'accueil`);
+    }
+    for (const a of page.querySelectorAll('.langues a')) assert.ok(existsSync(join(SITE, a.getAttribute('href'), 'index.html')), a.getAttribute('href'));
+    // Depuis l'accueil : le pied de page et la case du formulaire mènent à cette page.
+    assert.equal(accueil.querySelector('footer.pied a[href$="/"]').getAttribute('href'), `/${langue}/${legal}/`);
+    assert.equal(accueil.querySelector('label.case a').getAttribute('href'), `/${langue}/${legal}/#vie-privee`);
   });
 
   test(`[${langue}] un seul titre principal (h1)`, () => {

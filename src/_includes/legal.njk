@@ -1,0 +1,15 @@
+{#- Contenu de la page « Mentions légales et vie privée » : les textes sont dans textes/<langue>.yaml, rubrique legal. -#}
+<section class="legal">
+  <div class="conteneur">
+    <p><a class="retour" href="/{{ langue }}/">{{ t.legal.retour }}</a></p>
+    <h1>{{ t.legal.titre }}</h1>
+    {%- for bloc in [['mentions', t.legal.mentions], ['vie-privee', t.legal.vie_privee]] %}
+    <h2 id="{{ bloc[0] }}">{{ bloc[1].titre }}</h2>
+    {%- for s in bloc[1].sections %}
+    <h3>{{ s.titre }}</h3>
+    <p>{{ s.texte | remplir(site, contact) | safe }}</p>
+    {%- endfor %}
+    {%- endfor %}
+    <p class="maj">{{ t.legal.mise_a_jour }}</p>
+  </div>
+</section>

@@ -16,7 +16,7 @@
       <label class="plein">{{ c.region }}<input name="region" placeholder="{{ c.region_exemple }}"></label>
       <label class="plein">{{ c.projet }}<textarea name="projet" rows="4" placeholder="{{ c.projet_exemple }}"></textarea></label>
       <label class="piege" aria-hidden="true">{{ c.piege }}<input name="site_web" tabindex="-1" autocomplete="off"></label>
-      <label class="case plein"><input name="accord" type="checkbox" required> {{ c.accord }}</label>
+      <label class="case plein"><input name="accord" type="checkbox" required> <span>{{ c.accord }} (<a href="/{{ langue }}/{{ t.legal.adresse }}/#vie-privee" target="_blank" rel="noopener">{{ c.accord_lien }}</a>).</span></label>
       <button class="btn btn-sombre plein">{{ t.devis.envoyer }}</button>
     </form>
   </div>
