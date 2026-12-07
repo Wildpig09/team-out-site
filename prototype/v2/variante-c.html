@@ -1,0 +1,486 @@
+<!doctype html>
+<!-- PROTOTYPE v2 — à jeter. Variante C « Anthracite » : reprend le design de Jean-François
+     (anthracite, crème, lignes de relief, symboles d'orientation magenta), en mobile d'abord,
+     avec une seule offre. Le sur-mesure existe en deux versions (?sm=visible). -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Out – Team building en plein air, fun et intelligent</title>
+<meta name="description" content="Challenge d'orientation pour équipes de 20 à 150 personnes, en forêt, en parc ou en ville, partout en Belgique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{
+    --anthracite:#58595B; --anthracite-fonce:#47484A; --vert:#9EBA40; --vert-clair:#C5DB7A;
+    --creme:#F7F6EE; --creme-2:#EEEFE6; --encre:#1E1F20; --texte:#4F5254; --ligne:#E2E1D6;
+    --magenta:#B5267E; --relief:#D9C7A8; --blanc:#fff;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--texte);background:var(--creme)}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;color:var(--encre);line-height:1.1;letter-spacing:-.02em}
+  h2{font-size:clamp(30px,7vw,46px)}
+  .conteneur{max-width:1160px;margin:0 auto;padding:0 20px}
+  section{position:relative;padding:64px 0;overflow:hidden}
+  .surtitre{font-size:13px;font-weight:600;color:var(--vert)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-vert{background:var(--vert);color:var(--encre)}
+  .btn-contour{border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-sombre{background:var(--anthracite);color:#fff}
+  .relief{position:absolute;pointer-events:none;z-index:0;fill:none;stroke:var(--relief);stroke-width:2;opacity:.7}
+  .sur{position:relative;z-index:1}
+  html[data-sm="visible"] .sm-discret, html[data-sm="discret"] .sm-visible{display:none!important}
+
+  /* ---------- En-tête ---------- */
+  header{position:sticky;top:0;z-index:50;background:var(--anthracite)}
+  header .conteneur{display:flex;align-items:center;justify-content:space-between;height:62px}
+  header .logo img{height:30px;width:auto}
+  .burger{all:unset;cursor:pointer;width:42px;height:42px;display:grid;place-items:center;border-radius:10px;color:#fff}
+  .burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:#fff;position:relative;transition:.2s}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+  .burger span::before{top:-7px}.burger span::after{top:7px}
+  .burger[aria-expanded=true] span{background:transparent}
+  .burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}
+  .burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
+  nav.menu{position:fixed;inset:62px 0 0 0;background:var(--anthracite);padding:20px;display:none;flex-direction:column;gap:4px;overflow:auto}
+  nav.menu.ouvert{display:flex}
+  nav.menu a{color:#fff;text-decoration:none;font-family:"Space Grotesk";font-size:22px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  nav.menu .langues{display:flex;gap:16px;margin-top:20px;font-size:15px}
+  nav.menu .langues a{font-size:15px;border:none;padding:0;opacity:.7}
+  nav.menu .langues a.actif{opacity:1;font-weight:700}
+  .entete-cta{display:none}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--anthracite);color:#E9EAE6;padding:36px 0 40px}
+  .hero .relief{stroke:#6E6F71;opacity:1}
+  .hero h1{color:#fff;font-size:clamp(38px,10vw,68px);margin:12px 0 16px}
+  .hero h1 em{font-style:normal;color:var(--vert)}
+  .hero .surtitre{color:var(--vert-clair)}
+  .hero p.lead{font-size:17px;max-width:540px}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px}
+  .hero-photo{position:relative;border-radius:16px;overflow:hidden}
+  .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .hero-photo .legende{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(40,41,43,.82);backdrop-filter:blur(6px);color:#fff;font-size:13px;padding:10px 12px;border-radius:10px}
+  .faits{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)}
+  .faits strong{display:block;font-family:"Space Grotesk";font-size:24px;color:#fff}
+  .faits span{font-size:14px}
+  .teaser-sm{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-size:14px;color:#fff;text-decoration:none;border-bottom:1px solid var(--vert)}
+
+  /* ---------- Bandeau logos ---------- */
+  .logos{background:#fff;padding:22px 0;border-bottom:1px solid var(--ligne)}
+  .logos p{font-size:13px;font-weight:600;margin-bottom:12px}
+  .logos .defile{display:flex;gap:26px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .logos img{height:40px;width:auto;max-width:96px;object-fit:contain;flex:none}
+  .logos .nom{flex:none;font-family:"Space Grotesk";font-weight:700;color:#8B8D8F;font-size:15px;white-space:nowrap}
+
+  /* ---------- Principe (bento) ---------- */
+  .principe{background:var(--creme-2)}
+  .bento{display:grid;gap:12px;margin-top:28px}
+  .tuile{background:#fff;border-radius:16px;padding:22px}
+  .tuile h3{font-size:19px;margin-bottom:8px}
+  .tuile p{font-size:15px}
+  .tuile.sombre{background:var(--anthracite);color:#E3E4E0}
+  .tuile.sombre h3{color:var(--vert)}
+  .tuile.verte{background:var(--vert);color:var(--encre)}
+  .tuile.photo{padding:0;overflow:hidden;min-height:200px}
+  .tuile.photo img{width:100%;height:100%;object-fit:cover}
+
+  /* ---------- Déroulement ---------- */
+  .deroulement{background:var(--anthracite);color:#DADBD7}
+  .deroulement h2{color:#fff}
+  .deroulement p.intro{margin-top:12px;max-width:560px}
+  .etapes{list-style:none;padding:0;margin-top:34px;display:grid;gap:0}
+  .etape{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:26px}
+  .etape:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:#77787A}
+  .etape svg{width:44px;height:44px}
+  .etape h3{color:#fff;font-size:18px;display:flex;justify-content:space-between;gap:10px}
+  .etape h3 small{font-family:Inter;font-weight:500;color:var(--vert-clair);font-size:13px}
+  .etape p{font-size:15px;margin-top:4px}
+  .deroulement .note{margin-top:8px;font-size:14px;background:rgba(255,255,255,.07);border-radius:12px;padding:14px 16px}
+
+  /* ---------- Épreuves ---------- */
+  .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .puces span{border:1px solid #CFCFC4;background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500;color:var(--encre)}
+  .puces span.s{background:var(--anthracite);color:#fff;border-color:var(--anthracite)}
+  .puces span.v{background:var(--vert);border-color:var(--vert)}
+  .fiches{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:28px -20px 0;padding:4px 20px 12px}
+  .fiche{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:#fff;border-radius:14px;padding:18px;border:1px solid var(--ligne);position:relative}
+  .fiche .code{position:absolute;top:14px;right:14px;font-family:"Space Grotesk";font-weight:700;color:var(--magenta);font-size:14px}
+  .fiche .theme{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--vert)}
+  .fiche p.q{font-family:"Space Grotesk";color:var(--encre);font-size:17px;line-height:1.3;margin:10px 0}
+  .fiche small{color:#888}
+  .carte-challenge{margin-top:26px;background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:16px;display:grid;gap:16px}
+  .carte-challenge img{width:100%;border-radius:8px}
+  .carte-challenge h3{font-size:21px;margin-bottom:6px}
+  .legende-carte{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px}
+  .legende-carte span{display:inline-flex;align-items:center;gap:6px}
+
+  /* ---------- Lieux ---------- */
+  #carte-lieux{height:360px;border-radius:16px;margin-top:24px;border:1px solid var(--ligne);z-index:1}
+  #liste-lieux{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+  .lieu-region{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:14px 16px}
+  .lieu-region h3{font-size:16px;margin-bottom:4px}
+  .lieu-region p{font-size:14px}
+
+  /* ---------- Références ---------- */
+  .temoins{display:grid;gap:12px;margin-top:28px}
+  .temoin{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:20px;font-size:15px}
+  .temoin footer{margin-top:12px;font-size:13px}
+  .temoin footer b{color:var(--encre)}
+  .temoin.grand{background:var(--anthracite);color:#fff;border:none;padding:26px}
+  .temoin.grand blockquote{font-family:"Space Grotesk";font-size:21px;line-height:1.35}
+  .temoin.grand footer b{color:var(--vert-clair)}
+
+  /* ---------- Équipe ---------- */
+  .equipe{background:var(--creme-2)}
+  .equipe img{border-radius:16px;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .equipe .texte{margin-top:22px}
+  .equipe .texte p{margin-top:10px;font-size:15px}
+
+  /* ---------- Sur-mesure ---------- */
+  .sm-encart{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:22px;display:grid;gap:12px}
+  .sm-encart h3{font-size:22px}
+  .sm-visible-bloc{background:var(--encre);color:#D4D6D2}
+  .sm-visible-bloc h2{color:#fff}
+  .sm-visible-bloc .relief{stroke:#3A3B3D;opacity:1}
+  .sm-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:26px 0}
+  .sm-photos img{border-radius:12px;width:100%;aspect-ratio:1;object-fit:cover}
+  .sm-photos img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+  .sm-liste{list-style:none;padding:0;display:grid;gap:10px;margin:20px 0 26px}
+  .sm-liste li{display:flex;gap:10px;font-size:15px}
+  .sm-liste li::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;border:3px solid var(--magenta);border-radius:50%}
+
+  /* ---------- FAQ ---------- */
+  .faq details{background:#fff;border:1px solid var(--ligne);border-radius:14px;margin-top:10px}
+  .faq summary{cursor:pointer;list-style:none;padding:16px 46px 16px 18px;font-family:"Space Grotesk";font-weight:600;color:var(--encre);font-size:17px;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:24px;color:var(--vert)}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{padding:0 18px 18px;font-size:15px}
+
+  /* ---------- Devis ---------- */
+  .devis{background:var(--vert)}
+  .devis h2,.devis p{color:var(--encre)}
+  .devis .contact{margin-top:16px;font-family:"Space Grotesk";font-weight:600;color:var(--encre);display:grid;gap:4px}
+  .devis .contact a{text-decoration:none}
+  form{background:var(--creme);border-radius:18px;padding:20px;margin-top:26px;display:grid;gap:14px}
+  label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--encre)}
+  label small{font-weight:400;color:#777}
+  input,select,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid #CFCFC4;border-radius:10px;background:#fff;color:var(--encre);width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--anthracite);border-color:transparent}
+  .case{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px}
+  .case input{width:auto;margin-top:3px}
+  .piege{position:absolute;left:-9999px}
+
+  footer.pied{background:var(--anthracite);color:#CFD0CC;padding:34px 0 110px;font-size:14px}
+  footer.pied .conteneur{display:grid;gap:18px}
+  footer.pied img{height:28px;width:auto}
+  footer.pied a{color:#fff}
+
+  /* Bouton devis collant (mobile) */
+  .cta-collant{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+  /* ---------- Écrans larges ---------- */
+  @media (min-width:900px){
+    section{padding:100px 0}
+    header .conteneur{height:72px}
+    header .logo img{height:36px}
+    html{scroll-padding-top:80px}
+    .burger{display:none}
+    nav.menu{position:static;display:flex;flex-direction:row;align-items:center;gap:22px;padding:0;background:none;overflow:visible}
+    nav.menu a{font-family:Inter;font-size:14px;font-weight:500;padding:0;border:none}
+    nav.menu .langues{margin:0 0 0 8px;gap:8px}
+    nav.menu .langues a{font-size:13px}
+    .entete-cta{display:inline-flex}
+    .cta-collant{display:none}
+    .hero{padding:70px 0 60px}
+    .hero .grille{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+    .faits{grid-template-columns:repeat(3,1fr)}
+    .logos .conteneur{display:flex;align-items:center;gap:30px}
+    .logos p{margin:0;max-width:150px}
+    .bento{grid-template-columns:repeat(3,1fr)}
+    .bento .large{grid-column:span 2}
+    .etapes{grid-template-columns:repeat(5,1fr);gap:14px}
+    .etape{grid-template-columns:1fr;padding:0}
+    .etape:not(:last-child)::after{left:52px;right:-14px;top:21px;bottom:auto;width:auto;height:2px}
+    .epreuves .grille{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+    .fiches{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:30px 0 0;padding:0}
+    .fiche{max-width:none}
+    .carte-challenge{grid-template-columns:1.4fr 1fr;align-items:center;padding:28px}
+    .lieux .grille{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+    #carte-lieux{height:520px}
+    .temoins{grid-template-columns:1.3fr 1fr 1fr}
+    .temoin.grand{grid-row:span 2}
+    .equipe .grille{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .equipe .texte{margin:0}
+    .sm-encart{grid-template-columns:1fr auto;align-items:center;padding:30px 34px}
+    .sm-visible-bloc .grille{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .sm-photos{margin:0}
+    .faq .grille{display:grid;grid-template-columns:1fr 1.6fr;gap:50px}
+    .devis .grille{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
+    form{margin:0;padding:28px;grid-template-columns:1fr 1fr}
+    form .plein{grid-column:1/-1}
+    footer.pied{padding-bottom:40px}
+    footer.pied .conteneur{grid-template-columns:auto 1fr auto;align-items:center}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="conteneur">
+    <a class="logo" href="#"><img src="images/logo-negatif.png" alt="Team Out – outdoor team building"></a>
+    <nav class="menu" data-menu id="menu">
+      <a href="#principe">Le challenge</a>
+      <a href="#deroulement">Déroulement</a>
+      <a href="#epreuves">Épreuves</a>
+      <a href="#lieux">Lieux</a>
+      <a href="#references">Références</a>
+      <a href="#equipe">L'équipe</a>
+      <a href="#sur-mesure" class="sm-visible">Sur mesure</a>
+      <a href="#faq">FAQ</a>
+      <div class="langues"><a href="#" class="actif">FR</a><a href="#" data-langue>NL</a><a href="#" data-langue>EN</a></div>
+    </nav>
+    <a class="btn btn-vert entete-cta" href="#devis">Demander un devis</a>
+    <button class="burger" data-burger aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="relief" viewBox="0 0 800 600" style="width:900px;right:-300px;top:-120px" aria-hidden="true"><path d="M60 520C160 380 120 220 260 160S520 220 600 120 760 40 780-20"/><path d="M140 600C230 470 210 310 330 250S560 300 650 200 790 110 820 60"/></svg>
+  <div class="conteneur sur grille">
+    <div>
+      <span class="surtitre">Team building outdoor en Belgique</span>
+      <h1>Un team building en plein air, <em>fun et intelligent.</em></h1>
+      <p class="lead">Challenge d'orientation pour équipes de 20 à 150 personnes, en forêt, en parc ou en ville, partout en Belgique.</p>
+      <div class="actions">
+        <a class="btn btn-vert" href="#devis">Demander un devis</a>
+        <a class="btn btn-contour" href="#principe">Comment ça marche</a>
+      </div>
+      <a class="teaser-sm sm-visible" href="#sur-mesure">Aussi : journées multisports sur mesure →</a>
+    </div>
+    <div class="hero-photo">
+      <img src="images/hero-carte.jpg" alt="Gros plan sur une carte d'orientation tenue par un participant">
+      <span class="legende">Des cartes dessinées pour la course d'orientation, bien plus précises qu'une carte de randonnée.</span>
+    </div>
+  </div>
+  <div class="conteneur sur">
+    <div class="faits">
+      <div><strong>30+ ans</strong><span>de pratique de la course d'orientation</span></div>
+      <div><strong>20 à 150</strong><span>participants, matin, après-midi ou fin de journée</span></div>
+      <div><strong>30 sites</strong><span>en forêt, en parc ou en ville</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="logos">
+  <div class="conteneur">
+    <p>Ils nous ont confié leur team building</p>
+    <div class="defile">
+      <img src="images/client-axa.png" alt="AXA"><span class="nom">BNP Paribas Fortis</span><span class="nom">Mastercard</span>
+      <span class="nom">Air Liquide</span><span class="nom">TotalEnergies</span><span class="nom">Odoo</span>
+      <img src="images/client-tractebel.png" alt="Tractebel"><img src="images/client-voo.jpg" alt="VOO"><span class="nom">ORES</span>
+      <span class="nom">Médecins Sans Frontières</span><span class="nom">Ville de Liège</span><img src="images/client-ibge.jpg" alt="Bruxelles Environnement">
+    </div>
+  </div>
+</div>
+
+<section class="principe" id="principe">
+  <svg class="relief" viewBox="0 0 600 600" style="width:700px;left:-380px;bottom:-200px" aria-hidden="true"><path d="M40 40C200 120 260 260 220 380S260 560 420 580"/><path d="M110 10C250 90 320 230 290 360S330 520 480 560"/></svg>
+  <div class="conteneur sur">
+    <h2>Une activité où chacun compte, pas seulement les sportifs.</h2>
+    <div class="bento">
+      <div class="tuile sombre"><h3>Décider vite, ensemble</h3><p>Les balises sont fixes, l'itinéraire est libre. Chaque équipe de 4 à 6 choisit sa stratégie et s'adapte aux imprévus.</p></div>
+      <div class="tuile"><h3>Chacun a son épreuve</h3><p>Goût, musique, culture générale, énigmes : les connaissances de chacun font gagner l'équipe, pas seulement les jambes.</p></div>
+      <div class="tuile"><h3>Des sites d'exception</h3><p>Des cartes conçues pour l'orientation et des lieux choisis pour leur cadre, près de chez vous ou au vert.</p></div>
+      <div class="tuile photo"><img src="images/ville.jpg" alt="Une équipe parcourt une ville carte en main"></div>
+      <div class="tuile"><h3>Accessible à tous</h3><p>Pouvoir marcher une heure suffit. On marche, on court, chacun à son rythme.</p></div>
+      <div class="tuile verte"><h3>Clé en main</h3><p>Repérages, autorisations, matériel, encadrement par deux spécialistes : vous n'avez qu'à venir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="deroulement" id="deroulement">
+  <div class="conteneur">
+    <h2>Une demi-journée, du départ à l'arrivée.</h2>
+    <p class="intro">Environ 3 heures, le matin, l'après-midi ou en fin de journée. Exemple de programme :</p>
+    <ol class="etapes">
+      <li class="etape"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6 39 36H5z" fill="none" stroke="#D45AA6" stroke-width="3"/></svg><div><h3>Accueil <small>9h30 · 15'</small></h3><p>Chacun arrive, se prépare, fait connaissance.</p></div></li>
+      <li class="etape"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="none" stroke="#D45AA6" stroke-width="3"/></svg><div><h3>Initiation <small>9h45 · 30'</small></h3><p>Lire la carte, s'orienter : les bases, puis un petit exercice pratique.</p></div></li>
+      <li class="etape"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="none" stroke="#D45AA6" stroke-width="3"/></svg><div><h3>Briefing <small>10h15 · 15'</small></h3><p>Les règles du challenge, les équipes, la stratégie.</p></div></li>
+      <li class="etape"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="none" stroke="#D45AA6" stroke-width="3"/></svg><div><h3>Challenge <small>10h30 · 2h</small></h3><p>Balises, épreuves, points : chaque équipe trace sa route.</p></div></li>
+      <li class="etape"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#D45AA6" stroke-width="3"/><circle cx="22" cy="22" r="11" fill="none" stroke="#D45AA6" stroke-width="3"/></svg><div><h3>Arrivée <small>12h30 · 30'</small></h3><p>Résultats, débriefing sur la dynamique d'équipe, un verre et des snacks.</p></div></li>
+    </ol>
+    <p class="note">Avant le jour J, nous nous occupons de tout : conception des parcours et des épreuves, repérages, autorisations des communes et des propriétaires.</p>
+  </div>
+</section>
+
+<section class="epreuves" id="epreuves">
+  <svg class="relief" viewBox="0 0 600 600" style="width:760px;right:-420px;top:40px" aria-hidden="true"><path d="M560 20C420 120 380 260 420 380S360 560 200 590"/><path d="M500 0C370 100 320 240 350 370S300 530 150 570"/></svg>
+  <div class="conteneur sur">
+    <div class="grille">
+      <div>
+        <h2>À chaque balise, une épreuve.</h2>
+        <p style="margin-top:14px">Trouver la balise n'est que la moitié du défi. Vous choisissez les thèmes, et nous pouvons créer des épreuves à l'image de votre organisation. Animation et épreuves en français, néerlandais ou anglais.</p>
+      </div>
+      <div class="puces">
+        <span class="s">Quiz musical</span><span>Cinéma et séries</span><span>Énigmes</span><span class="v">Dégustation à l'aveugle</span>
+        <span>Actualité du jour</span><span>Belgique</span><span>Culture générale</span><span class="s">Scier la bûche</span>
+        <span>Jeux d'adresse</span><span>Sport</span><span class="v">Votre épreuve sur mesure</span>
+      </div>
+    </div>
+    <div class="fiches">
+      <article class="fiche"><span class="theme">Gustatif</span><p class="q">Quels sont ces trois « goûts » de chips ?</p><small>1 point par goût identifié</small></article>
+      <article class="fiche"><span class="theme">Cinéma</span><p class="q">« L'important n'est pas la chute, mais l'atterrissage. » De quel film vient cette réplique ?</p><small>1 point par film trouvé</small></article>
+      <article class="fiche"><span class="theme">Belgique</span><p class="q">Vrai ou faux : il y a 6 parlements différents en Belgique.</p><small>La moitié des affirmations sont vraies</small></article>
+      <article class="fiche"><span class="theme">Nature</span><p class="q">Le guépard dépasse les 100 km/h… mais lequel de ces quatre êtres vivants est le plus rapide ?</p><small>Épreuve du thème Nature</small></article>
+    </div>
+    <div class="carte-challenge">
+      <img src="images/carte-namur.jpg" alt="Carte du challenge d'orientation à la Citadelle de Namur, avec les balises groupées par thème">
+      <div>
+        <h3>Une vraie carte de challenge</h3>
+        <p>Celle de la Citadelle de Namur. Chaque cercle est une balise, avec son code de thème et sa valeur en points. Aux équipes de choisir lesquelles aller chercher dans le temps imparti.</p>
+        <div class="legende-carte">
+          <span><svg width="18" height="18" viewBox="0 0 44 44"><path d="M22 6 39 36H5z" fill="none" stroke="#B5267E" stroke-width="4"/></svg>Départ</span>
+          <span><svg width="18" height="18" viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="none" stroke="#B5267E" stroke-width="4"/></svg>Balise</span>
+          <span><svg width="18" height="18" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#B5267E" stroke-width="4"/><circle cx="22" cy="22" r="10" fill="none" stroke="#B5267E" stroke-width="4"/></svg>Arrivée</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lieux" id="lieux" style="padding-top:0">
+  <div class="conteneur">
+    <h2>Plus de 30 sites déjà cartographiés.</h2>
+    <p style="margin-top:12px;max-width:620px">Il y en a sûrement un près de chez vous. Et si vous avez un lieu en tête, il existe probablement déjà une carte d'orientation : nous disposons des autorisations d'accès pour chacun de nos sites.</p>
+    <div class="grille">
+      <div id="carte-lieux" data-couleur="#B5267E" aria-label="Carte des lieux"></div>
+      <div id="liste-lieux"></div>
+    </div>
+  </div>
+</section>
+
+<section class="references" id="references" style="background:#fff">
+  <div class="conteneur">
+    <h2>Ce qu'ils en disent.</h2>
+    <div class="temoins">
+      <div class="temoin grand"><blockquote>« Très belle organisation (documents, cartes, boussole), des briefings clairs donnés par des professionnels s'adaptant très bien à l'ambiance du team. Une super expérience qui a ravi tous les participants. »</blockquote><footer><b>Walter Dierickx</b><br>Responsible of Product Management, AXA Belgium</footer></div>
+      <div class="temoin">« Cela a dégagé des dynamiques de groupe intéressantes à discuter après l'activité. Les 3 objectifs que nous nous étions fixés ont été atteints. »<footer><b>Simon Castex</b>, Directeur Product Management, VOO</footer></div>
+      <div class="temoin">« Organisation hors pair, défis variés et de qualité. Nous avons découvert des passages méconnus du centre de Bruxelles. À faire et à refaire ! »<footer><b>Laurence Pison</b>, Bruxelles Environnement</footer></div>
+      <div class="temoin">« Nous retenons leur motivation, leur disponibilité, leur adaptabilité et leur professionnalisme. »<footer><b>Tractebel Sports</b>, Tractebel</footer></div>
+      <div class="temoin">« Une organisation très flexible, une adaptation à tous les publics, même non sportifs. »<footer><b>Anne Avaux</b>, Mutualité chrétienne</footer></div>
+      <div class="temoin" style="grid-column:1/-1">« Une organisation sans faille, un contenu personnalisable et de qualité. »<footer><b>Nicolas Van Aelst</b>, Management Consultant, Edge</footer></div>
+    </div>
+  </div>
+</section>
+
+<section class="equipe" id="equipe">
+  <div class="conteneur grille">
+    <img src="images/equipe-team-out.jpg" alt="Jean-François, François et Christophe, l'équipe Team Out, au-dessus de la Meuse">
+    <div class="texte">
+      <h2>Trois passionnés d'orientation, sur le terrain avec vous.</h2>
+      <p>Compétiteurs et moniteurs depuis plus de 30 ans, nous concevons et encadrons nous-mêmes chaque challenge.</p>
+      <p><b>Jean-François</b> : VTT de descente, escalade, alpinisme. Les sensations fortes, c'est lui.</p>
+      <p><b>François</b> : l'organisateur, qui coordonne l'équipe et transmet sa passion aux groupes.</p>
+      <p><b>Christophe</b> : « le minutieux », celui grâce à qui aucun détail n'est oublié.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Sur-mesure, version discrète -->
+<section class="sm-discret" id="sur-mesure" style="padding-top:0;background:var(--creme-2)">
+  <div class="conteneur">
+    <div class="sm-encart">
+      <div>
+        <h3>Envie d'une journée complète ?</h3>
+        <p style="margin-top:8px">Nous concevons aussi des journées multisports sur mesure : course d'orientation, VTT d'orientation, kayak, biathlon d'été… Plus d'une dizaine d'événements organisés, avec parcours par niveaux, chronométrage électronique et classements.</p>
+      </div>
+      <a class="btn btn-sombre" href="#devis">Parlons-en</a>
+    </div>
+  </div>
+</section>
+
+<!-- Sur-mesure, version visible -->
+<section class="sm-visible sm-visible-bloc" id="sur-mesure">
+  <svg class="relief" viewBox="0 0 600 600" style="width:800px;left:-300px;top:-100px" aria-hidden="true"><path d="M20 300C120 160 260 140 340 220S520 340 590 200"/><path d="M0 380C110 240 260 220 350 300S530 410 600 280"/></svg>
+  <div class="conteneur sur grille">
+    <div>
+      <span class="surtitre">Sur mesure</span>
+      <h2 style="margin-top:10px">Des journées multisports, conçues pour vous.</h2>
+      <p style="margin-top:14px">Au-delà du Challenge d'orientation, nous imaginons des journées sportives complètes : plusieurs disciplines, plusieurs niveaux, un classement final. Plus d'une dizaine d'événements organisés à ce jour.</p>
+      <ul class="sm-liste">
+        <li>Course d'orientation, VTT d'orientation, kayak, biathlon d'été, tyrolienne…</li>
+        <li>Parcours adaptés au niveau de chacun, des sportifs aux débutants</li>
+        <li>Chronométrage électronique, road-book et classements</li>
+        <li>Lieu, repas et logistique pris en charge</li>
+      </ul>
+      <a class="btn btn-vert" href="#devis">Imaginer votre journée</a>
+      <p style="margin-top:14px;font-size:14px">Nous en organisons quelques-unes par an : contactez-nous suffisamment tôt.</p>
+    </div>
+    <div class="sm-photos">
+      <img src="images/sm-vtt.jpg" alt="Départ d'une épreuve de VTT">
+      <img src="images/sm-kayak.jpg" alt="Équipe en kayak">
+      <img src="images/sm-course.jpg" alt="Équipe en course à pied">
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="conteneur grille">
+    <h2>Questions fréquentes</h2>
+    <div>
+      <details><summary>Faut-il être sportif ?</summary><p>Non. Il suffit de pouvoir marcher environ une heure. Chaque équipe avance à son rythme : certains courent, d'autres marchent, et les épreuves font appel à bien d'autres talents que les jambes.</p></details>
+      <details><summary>Combien de temps dure l'activité ?</summary><p>Comptez environ 3 heures : accueil, initiation et briefing (1 h), challenge (1 h 30 à 2 h), puis résultats et débriefing (30 min). Le matin, l'après-midi ou en fin de journée.</p></details>
+      <details><summary>Où se déroule le challenge ?</summary><p>Sur plus de 30 sites à Bruxelles et en Wallonie : forêt, parc ou ville. Vous avez un lieu en tête, près de vos bureaux ou de votre séminaire ? Il existe souvent déjà une carte d'orientation à proximité.</p></details>
+      <details><summary>Combien ça coûte ?</summary><p>Chaque offre dépend du nombre de participants, du lieu et des options (épreuves personnalisées, catering). Envoyez-nous l'essentiel, nous revenons vers vous avec un devis détaillé.</p></details>
+      <details><summary>Peut-on personnaliser les épreuves ?</summary><p>Oui. Nous créons des épreuves à l'image de votre organisation : votre métier, vos valeurs, vos projets. Animation et épreuves en français, néerlandais ou anglais.</p></details>
+      <details><summary>Que faut-il prévoir ?</summary><p>Nous fournissons tout le matériel : cartes, boussoles, épreuves, boissons et snacks. Prévoyez des chaussures confortables et une tenue adaptée à la météo.</p></details>
+      <details><summary>Et s'il pleut ?</summary><p>Le challenge a lieu par tous les temps : un peu de pluie fait partie de l'aventure. En cas de conditions extrêmes (tempête, neige), nous vous proposons une autre date.</p></details>
+      <details><summary>Quand confirmer le nombre de participants ?</summary><p>Au plus tard 7 jours avant l'activité.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="devis" id="devis">
+  <div class="conteneur grille">
+    <div>
+      <h2>Parlons de votre prochain team building.</h2>
+      <p style="margin-top:14px">Chaque offre dépend de la taille du groupe, du lieu et de vos envies. Dites-nous l'essentiel, nous revenons vers vous avec une proposition.</p>
+      <div class="contact"><a href="mailto:info@team-out.be">info@team-out.be</a><a href="tel:+32476324601">+32 476 32 46 01 (Christophe)</a></div>
+    </div>
+    <form data-devis>
+      <label>Personne de contact *<input required autocomplete="name"></label>
+      <label>Nom de l'organisation *<input required autocomplete="organization"></label>
+      <label>E-mail *<input type="email" required autocomplete="email"></label>
+      <label>Téléphone<input type="tel" autocomplete="tel"></label>
+      <label>Nombre de participants *<select required><option value="">Choisir…</option><option>20 à 40</option><option>40 à 80</option><option>80 à 150</option><option>Plus de 150</option></select></label>
+      <label>Période souhaitée<input placeholder="ex. mai 2027, un après-midi"></label>
+      <label class="plein">Région ou lieu souhaité<input placeholder="ex. Bruxelles, près de Namur…"></label>
+      <label class="plein">Votre projet<textarea rows="4" placeholder="Objectifs, occasion, idées d'épreuves…"></textarea></label>
+      <label class="piege" aria-hidden="true">Ne pas remplir<input tabindex="-1" autocomplete="off"></label>
+      <label class="case plein"><input type="checkbox" required> J'accepte que Team Out utilise ces informations pour répondre à ma demande (voir la politique de vie privée).</label>
+      <button class="btn btn-sombre plein">Envoyer ma demande</button>
+    </form>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="conteneur">
+    <img src="images/logo-negatif.png" alt="Team Out">
+    <div><a href="mailto:info@team-out.be">info@team-out.be</a> · <a href="tel:+32476324601">+32 476 32 46 01</a></div>
+    <div>© 2026 Team Out · <a href="#">Mentions légales et vie privée</a></div>
+  </div>
+</footer>
+
+<a class="btn btn-vert cta-collant" href="#devis">Demander un devis</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="commun.js"></script>
+</body>
+</html>
