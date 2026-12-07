@@ -1,0 +1,15 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+{%- if environnement.apercu -%}
+# Aperçu de travail : ne pas indexer (le vrai site est {{ site.url }}).
+User-agent: *
+Disallow: /
+{%- else -%}
+# Tous les moteurs de recherche et assistants IA sont les bienvenus.
+User-agent: *
+Allow: /
+
+Sitemap: {{ site.url }}/sitemap.xml
+{%- endif %}

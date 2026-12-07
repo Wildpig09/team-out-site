@@ -14,6 +14,8 @@ Une page par langue, fabriquée par [Eleventy](https://www.11ty.dev/) à partir 
 | Un logo client | `src/_data/clients.yaml` + l'image dans `src/images/` |
 | La présentation de l'équipe | `src/_data/equipe.yaml` |
 | Une photo | remplacer le fichier dans `src/images/` en gardant le même nom |
+| L'image affichée quand on partage le lien (LinkedIn, WhatsApp…) | se refait avec `node outils/images-partage.js` (reprend le titre de chaque langue) |
+| Le nom ou l'adresse de la société | `src/_data/site.yaml` |
 
 Sur GitHub : ouvrir le fichier, cliquer sur le crayon, modifier, puis « Commit changes ». Le site est vérifié et mis à jour automatiquement.
 
@@ -21,5 +23,6 @@ Sur GitHub : ouvrir le fichier, cliquer sur le crayon, modifier, puis « Commit 
 
 - `npm install` puis `npm run serve` : aperçu local sur http://localhost:8080/fr/
 - `npm test` : fabrique le site et lance les vérifications
+- Référencement : balises de partage et données structurées dans `src/_includes/page.njk` (filtre `donneesStructurees` dans `eleventy.config.js`) ; `robots.txt`, `sitemap.xml` et `llms.txt` sont fabriqués depuis les mêmes données. L'aperçu GitHub Pages (variable `CHEMIN_BASE`) est automatiquement marqué « ne pas indexer ».
 - Mise en page : `src/_includes/` (une section par fichier), styles : `src/assets/css/site.css`, comportements : `src/assets/js/site.js`
 - Vocabulaire : `GLOSSARY.md` ; décisions : `docs/adr/`

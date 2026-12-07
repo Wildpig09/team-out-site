@@ -1,0 +1,56 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{%- set t = textes.fr -%}
+# Team Out
+
+> {{ t.page.description }} Team building outdoor en Belgique ; animation en français, néerlandais ou anglais.
+
+Team Out (exploité par {{ site.societe.nom }}, {{ site.societe.localite }}) organise un seul produit : le **{{ t.page.service }}** (NL : {{ textes.nl.page.service }}, EN : {{ textes.en.page.service }}), une activité de team building en plein air d'environ 3 heures.
+
+## Le principe
+
+{% for cle, tuile in t.principe.tuiles %}- **{{ tuile.titre }}** : {{ tuile.texte }}
+{% endfor %}
+## Déroulement type
+
+{% for e in t.deroulement.etapes %}- {{ e.titre }} ({{ e.duree }}) : {{ e.texte }}
+{% endfor %}
+{{ t.deroulement.note }}
+
+## Épreuves
+
+{{ t.epreuves.intro }}
+
+Thèmes : {% for th in t.epreuves.themes %}{{ th.nom }}{% if not loop.last %}, {% endif %}{% endfor %}.
+
+## Lieux
+
+{{ t.lieux.texte }}
+
+{% for r in lieux %}- {{ r.region.fr }} : {% for s in r.sites %}{{ s.nom }}{% if not loop.last %}, {% endif %}{% endfor %}
+{% endfor %}
+## Clients
+
+{% for c in clients %}{{ c.nom }}{% if not loop.last %}, {% endif %}{% endfor %}.
+
+## Questions fréquentes
+
+{% for f in t.faq.questions %}- **{{ f.q }}** {{ f.r }}
+{% endfor %}
+## Aussi : journées multisports sur mesure
+
+{{ t.sur_mesure.texte }}
+
+## Contact et devis
+
+- E-mail : {{ contact.email }}
+- Téléphone : {{ contact.telephone.affichage }} ({{ contact.telephone.personne }})
+- Demande de devis : {{ site.url }}/fr/#devis
+
+## Pages
+
+- [Français]({{ site.url }}/fr/)
+- [Nederlands]({{ site.url }}/nl/)
+- [English]({{ site.url }}/en/)

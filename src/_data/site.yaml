@@ -1,3 +1,13 @@
 # Informations générales du site.
 url: https://team-out.be
 langues: [fr, nl, en]
+# Code de langue pour les aperçus de partage (LinkedIn, WhatsApp…).
+locales: { fr: fr_BE, nl: nl_BE, en: en_GB }
+# Société qui exploite Team Out (données publiques de la Banque-Carrefour des Entreprises).
+societe:
+  nom: Vertical SRL
+  tva: BE0837976565
+  rue: Rue des Douze Hommes 61
+  code_postal: "4141"
+  localite: Louveigné
+  pays: BE

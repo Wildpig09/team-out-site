@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 import { load as lireYaml } from 'js-yaml';
+import sharp from 'sharp';
 
 const SITE = '_site';
 const lire = (chemin) => parse(readFileSync(join(SITE, chemin), 'utf8'));
@@ -51,6 +52,28 @@ test('la racine du site mène à la page française', () => {
   assert.match(racine.querySelector('meta[http-equiv="refresh"]').getAttribute('content'), /url=fr\//);
 });
 
+test('robots.txt autorise tout le monde et indique le plan du site', () => {
+  const robots = readFileSync(join(SITE, 'robots.txt'), 'utf8');
+  assert.ok(robots.includes('Allow: /'));
+  assert.doesNotMatch(robots, /Disallow/);
+  assert.ok(robots.includes('Sitemap: https://team-out.be/sitemap.xml'));
+});
+
+test('sitemap.xml liste les trois langues', () => {
+  const plan = readFileSync(join(SITE, 'sitemap.xml'), 'utf8');
+  const adresses = [...plan.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(adresses, LANGUES.map((l) => `https://team-out.be/${l}/`));
+});
+
+test('llms.txt présente Team Out aux assistants IA, en texte propre', () => {
+  const texte = readFileSync(join(SITE, 'llms.txt'), 'utf8');
+  assert.match(texte, /^# Team Out/);
+  assert.match(texte, /Challenge d'orientation/);
+  assert.ok(texte.includes('info@team-out.be'));
+  for (const l of LANGUES) assert.ok(texte.includes(`https://team-out.be/${l}/`));
+  assert.doesNotMatch(texte, /&#|&amp;|&quot;|undefined/);
+});
+
 for (const langue of LANGUES) {
   const chemin = `${langue}/index.html`;
 
@@ -70,6 +93,34 @@ for (const langue of LANGUES) {
     const selecteur = page.querySelectorAll('.langues a');
     assert.deepEqual(selecteur.map((a) => a.getAttribute('href')), LANGUES.map((l) => `/${l}/`));
     assert.equal(page.querySelector('.langues a[aria-current="page"]').getAttribute('href'), `/${langue}/`);
+  });
+
+  test(`[${langue}] indexable, avec adresse canonique et aperçu de partage propres à la langue`, async () => {
+    const page = lire(chemin);
+    const meta = (p) => page.querySelector(`meta[property="${p}"]`)?.getAttribute('content');
+    assert.equal(page.querySelector('meta[name="robots"]'), null, "la page ne doit plus interdire l'indexation");
+    assert.equal(page.querySelector('link[rel="canonical"]').getAttribute('href'), `https://team-out.be/${langue}/`);
+    assert.equal(meta('og:title'), page.querySelector('title').text);
+    assert.equal(meta('og:description'), page.querySelector('meta[name="description"]').getAttribute('content'));
+    assert.equal(meta('og:url'), `https://team-out.be/${langue}/`);
+    assert.equal(meta('og:image'), `https://team-out.be/images/partage-${langue}.jpg`);
+    assert.match(meta('og:locale'), new RegExp(`^${langue}_`));
+    const image = await sharp(join(SITE, `images/partage-${langue}.jpg`)).metadata();
+    assert.deepEqual([image.width, image.height], [1200, 630]);
+  });
+
+  test(`[${langue}] données structurées valides ; la FAQ structurée est exactement la FAQ visible`, () => {
+    const page = lire(chemin);
+    const scripts = page.querySelectorAll('script[type="application/ld+json"]');
+    assert.equal(scripts.length, 1);
+    const graphe = JSON.parse(scripts[0].text)['@graph'];
+    const parType = Object.fromEntries(graphe.map((x) => [x['@type'], x]));
+    assert.equal(parType.Organization.name, 'Team Out');
+    assert.equal(parType.Organization.email, 'info@team-out.be');
+    assert.ok(parType.Service.name && parType.Service.provider['@id'] === parType.Organization['@id']);
+    const visible = page.querySelectorAll('#faq details').map((d) => [d.querySelector('summary').text, d.querySelector('p').text]);
+    const structuree = parType.FAQPage.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]);
+    assert.deepEqual(structuree, visible);
   });
 
   test(`[${langue}] un seul titre principal (h1)`, () => {

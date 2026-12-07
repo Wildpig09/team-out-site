@@ -44,6 +44,57 @@ export default function (config) {
     lieux.map((r) => ({ region: r.region[langue] ?? r.region.fr, sites: r.sites.map((s) => [s.nom, s.lat, s.lng]) }))
   ).replace(/</g, '\\u003c'));
 
+  // Données structurées (JSON-LD) : décrivent Team Out, son offre et sa FAQ aux moteurs de recherche et aux IA.
+  // Tout vient des mêmes fichiers que la page visible : la FAQ structurée est donc toujours identique à la FAQ affichée.
+  config.addFilter('donneesStructurees', (t, langue, site, contact, lieux) => {
+    const adresse = `${site.url}/${langue}/`;
+    const organisation = {
+      '@type': 'Organization',
+      '@id': `${site.url}/#organisation`,
+      name: 'Team Out',
+      legalName: site.societe.nom,
+      vatID: site.societe.tva,
+      url: site.url,
+      logo: `${site.url}/images/logo-horizontal.png`,
+      email: contact.email,
+      telephone: contact.telephone.lien,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.societe.rue,
+        postalCode: site.societe.code_postal,
+        addressLocality: site.societe.localite,
+        addressCountry: site.societe.pays
+      },
+      areaServed: { '@type': 'Country', name: 'Belgium' }
+    };
+    const service = {
+      '@type': 'Service',
+      name: t.page.service,
+      serviceType: 'Team building',
+      description: t.page.description,
+      provider: { '@id': organisation['@id'] },
+      areaServed: lieux.map((r) => ({ '@type': 'Place', name: r.region[langue] ?? r.region.fr })),
+      availableLanguage: ['fr', 'nl', 'en'],
+      url: adresse
+    };
+    const faq = {
+      '@type': 'FAQPage',
+      url: `${adresse}#faq`,
+      inLanguage: langue,
+      mainEntity: t.faq.questions.map((f) => ({
+        '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r }
+      }))
+    };
+    const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organisation, service, faq] }, null, 1);
+    return json.replace(/</g, '\\u003c'); // empêche tout texte de fermer la balise <script>
+  });
+
+  // Les fichiers texte (llms.txt, robots.txt) ne sont pas du HTML : on remet les apostrophes et guillemets en clair.
+  config.addTransform('texte-brut', (contenu, sortie) => {
+    if (!sortie || !sortie.endsWith('.txt')) return contenu;
+    return contenu.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  });
+
   return {
     dir: { input: 'src', includes: '_includes', data: '_data', output: '_site' },
     pathPrefix: process.env.CHEMIN_BASE || '/',
