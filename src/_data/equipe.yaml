@@ -1,7 +1,16 @@
 # Les encadrants Team Out. description : une version par langue (fr, nl, en).
 - prenom: Jean-François
-  description: { fr: "VTT de descente, escalade, alpinisme. Les sensations fortes, c'est lui." }
+  description:
+    fr: "VTT de descente, escalade, alpinisme. Les sensations fortes, c'est lui."
+    nl: "Downhill mountainbiken, klimmen, alpinisme. De adrenaline, dat is hij."
+    en: "Downhill mountain biking, climbing, mountaineering. He's the thrill-seeker."
 - prenom: François
-  description: { fr: "l'organisateur, qui coordonne l'équipe et transmet sa passion aux groupes." }
+  description:
+    fr: "l'organisateur, qui coordonne l'équipe et transmet sa passion aux groupes."
+    nl: "de organisator, die het team coördineert en zijn passie doorgeeft aan de groepen."
+    en: "the organiser, who coordinates the team and passes his passion on to the groups."
 - prenom: Christophe
-  description: { fr: "« le minutieux », celui grâce à qui aucun détail n'est oublié." }
+  description:
+    fr: "« le minutieux », celui grâce à qui aucun détail n'est oublié."
+    nl: "« de nauwgezette », dankzij wie geen enkel detail vergeten wordt."
+    en: "“the meticulous one”, thanks to whom no detail is ever forgotten."

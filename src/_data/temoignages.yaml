@@ -1,29 +1,41 @@
 # Témoignages clients, dans l'ordre d'affichage. Le premier est mis en avant (grand encadré).
-# texte et fonction : une version par langue (fr, nl, en).
+# texte et fonction : une version par langue (fr, nl, en). Les témoignages sont traduits, sans mention « traduit de ».
 - auteur: Walter Dierickx
   organisation: AXA Belgium
-  fonction: { fr: Responsible of Product Management }
+  fonction: { fr: Responsible of Product Management, nl: Responsible of Product Management, en: Responsible of Product Management }
   texte:
     fr: "Très belle organisation (documents, cartes, boussole), des briefings clairs donnés par des professionnels s'adaptant très bien à l'ambiance du team. Une super expérience qui a ravi tous les participants."
+    nl: "Zeer mooie organisatie (documenten, kaarten, kompas), duidelijke briefings door professionals die zich uitstekend aanpasten aan de sfeer in het team. Een geweldige ervaring waar alle deelnemers van genoten hebben."
+    en: "Very well organised (documents, maps, compass), with clear briefings from professionals who adapted perfectly to the team's mood. A great experience that delighted all the participants."
 - auteur: Simon Castex
   organisation: VOO
-  fonction: { fr: Directeur Product Management }
+  fonction: { fr: Directeur Product Management, nl: Directeur Product Management, en: Product Management Director }
   texte:
     fr: "Cela a dégagé des dynamiques de groupe intéressantes à discuter après l'activité."
+    nl: "Het bracht interessante groepsdynamieken naar boven om na de activiteit te bespreken."
+    en: "It brought out interesting group dynamics to discuss after the activity."
 - auteur: Laurence Pison
-  organisation: Bruxelles Environnement
+  organisation: { fr: Bruxelles Environnement, nl: Leefmilieu Brussel, en: Brussels Environment }
   texte:
     fr: "Organisation hors pair, défis variés et de qualité. Nous avons découvert des passages méconnus du centre de Bruxelles. À faire et à refaire !"
+    nl: "Uitstekende organisatie, gevarieerde uitdagingen van hoge kwaliteit. We ontdekten weinig bekende doorgangen in het centrum van Brussel. Voor herhaling vatbaar!"
+    en: "Outstanding organisation, varied, high-quality challenges. We discovered little-known passages in the centre of Brussels. One to do again and again!"
 - auteur: Tractebel Sports
   organisation: Tractebel
   texte:
     fr: "Nous retenons leur motivation, leur disponibilité, leur adaptabilité et leur professionnalisme."
+    nl: "Wat ons bijblijft: hun motivatie, hun beschikbaarheid, hun aanpassingsvermogen en hun professionalisme."
+    en: "What stands out is their motivation, availability, adaptability and professionalism."
 - auteur: Anne Avaux
-  organisation: Mutualité chrétienne
+  organisation: { fr: Mutualité chrétienne, nl: Christelijke Mutualiteit, en: Christian Mutuality }
   texte:
     fr: "Une organisation très flexible, une adaptation à tous les publics, même non sportifs."
+    nl: "Een zeer flexibele organisatie, aangepast aan elk publiek, ook niet-sportievelingen."
+    en: "Very flexible organisation, adapted to every audience, even non-athletes."
 - auteur: Nicolas Van Aelst
   organisation: Edge
-  fonction: { fr: Management Consultant }
+  fonction: { fr: Management Consultant, nl: Management Consultant, en: Management Consultant }
   texte:
     fr: "Une organisation sans faille, un contenu personnalisable et de qualité."
+    nl: "Een vlekkeloze organisatie, met inhoud van hoge kwaliteit die op maat kan worden gemaakt."
+    en: "Flawless organisation, with high-quality content that can be customised."

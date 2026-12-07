@@ -1,0 +1,165 @@
+# Teksten van de site in het NEDERLANDS, in de volgorde van de pagina.
+# Om een zin te wijzigen: verander de tekst tussen aanhalingstekens, zonder de naam links van de dubbele punt aan te raken.
+# Dezelfde namen bestaan in fr.yaml en en.yaml.
+# <em>…</em> zet een woord in de verf (groen in de titel), <b>…</b> zet het vet.
+
+page:
+  titre: "Team Out – Een teambuilding in de buitenlucht, leuk en slim"
+  description: "Oriëntatiechallenge voor teams van 20 tot 150 personen, in het bos, in een park of in de stad, overal in België."
+
+menu:
+  ouvrir: "Menu"
+  logo_alt: "Team Out – outdoor teambuilding"
+  liens:
+    principe: "De challenge"
+    deroulement: "Verloop"
+    epreuves: "Proeven"
+    lieux: "Locaties"
+    references: "Referenties"
+    equipe: "Het team"
+    sur_mesure: "Op maat"
+    faq: "FAQ"
+  devis: "Offerte aanvragen"
+
+accroche:
+  surtitre: "Outdoor teambuilding in België"
+  titre: "Een teambuilding in de buitenlucht, <em>leuk en slim.</em>"
+  sous_titre: "Oriëntatiechallenge voor teams van 20 tot 150 personen, in het bos, in een park of in de stad, overal in België."
+  bouton_devis: "Offerte aanvragen"
+  bouton_principe: "Hoe werkt het?"
+  lien_sur_mesure: "Ook: multisportdagen op maat →"
+  photo_alt: "Close-up van een oriëntatiekaart in de handen van een deelnemer"
+  medaillon_alt: "Een team deelnemers buigt zich over de kaart in het bos"
+  chiffres:
+    - { valeur: "30+ jaar", texte: "ervaring in oriëntatielopen" }
+    - { valeur: "20 tot 150", texte: "deelnemers, 's ochtends, 's middags of in de vooravond" }
+    - { valeur: "30 locaties", texte: "in het bos, in een park of in de stad" }
+
+clients:
+  titre: "Zij vertrouwden ons hun teambuilding toe"
+
+principe:
+  titre: "Een activiteit waarin iedereen telt, niet alleen de sportievelingen."
+  photo_alt: "Een team trekt met de kaart in de hand door een stad"
+  tuiles:
+    decider: { titre: "Samen snel beslissen", texte: "De posten liggen vast, de route is vrij. Elk team van 4 tot 6 personen kiest zijn strategie en past zich aan het onverwachte aan." }
+    epreuve: { titre: "Iedereen heeft zijn proef", texte: "Smaak, muziek, algemene kennis, raadsels: de kennis van elk teamlid doet het team winnen, niet alleen de benen." }
+    sites: { titre: "Uitzonderlijke locaties", texte: "Kaarten die speciaal voor oriëntatie zijn ontworpen en locaties gekozen om hun omgeving, dicht bij u of in het groen." }
+    accessible: { titre: "Voor iedereen", texte: "Een uur kunnen wandelen volstaat. Wandelen of lopen, ieder op zijn eigen tempo." }
+    cle_en_main: { titre: "Alles geregeld", texte: "Verkenning, vergunningen, materiaal, begeleiding door twee specialisten: u hoeft alleen maar te komen." }
+
+deroulement:
+  titre: "Een halve dag, van start tot finish."
+  intro: "Ongeveer 3 uur, 's ochtends, 's middags of in de vooravond. Het typische verloop:"
+  etapes:
+    - { titre: "Onthaal", texte: "Iedereen komt aan, maakt zich klaar en maakt kennis.", duree: "15 min" }
+    - { titre: "Initiatie", texte: "Kaartlezen en je oriënteren: de basis, gevolgd door een korte praktijkoefening.", duree: "30 min" }
+    - { titre: "Briefing", texte: "De regels van de challenge, de teams, de strategie.", duree: "15 min" }
+    - { titre: "Challenge", texte: "Posten, proeven, punten: elk team kiest zijn eigen route.", duree: "1u30 tot 2u" }
+    - { titre: "Finish", texte: "Resultaten, debriefing over de teamdynamiek, een drankje en een hapje.", duree: "30 min" }
+  note: "Vóór de grote dag zorgen wij voor alles: ontwerp van de parcoursen en proeven, verkenning, vergunningen van gemeenten en eigenaars."
+
+epreuves:
+  titre: "Bij elke post, een proef."
+  intro: "De post vinden is maar de helft van de uitdaging. We beschikken over tientallen verschillende proeven over zeer uiteenlopende thema's: er is iets voor elk talent. U kiest de thema's, en we kunnen proeven maken die bij uw organisatie passen. Begeleiding en proeven in het Nederlands, Frans of Engels."
+  themes:
+    - { nom: "Blindtest met de walkman", style: s }
+    - { nom: "Film en series" }
+    - { nom: "Raadsels" }
+    - { nom: "Blinde proeverij", style: v }
+    - { nom: "Geuren en kruiden" }
+    - { nom: "Actualiteit van de dag" }
+    - { nom: "België" }
+    - { nom: "Algemene kennis" }
+    - { nom: "Boomstam zagen", style: s }
+    - { nom: "Behendigheidsspelen" }
+    - { nom: "Sport" }
+    - { nom: "Uw eigen proef op maat", style: v }
+  exemples_titre: "Enkele voorbeelden, uit tientallen andere:"
+  exemples:
+    - { theme: "Blindtest", question: "Druk op « Play » van de oude walkman: wie zingt deze drie fragmenten?", points: "1 punt per gevonden artiest" }
+    - { theme: "Smaak", question: "Welke drie smaken chips zijn dit?", points: "1 punt per herkende smaak" }
+    - { theme: "Geur", question: "Open de flesjes en ruik: welke kruiden zitten erin?", points: "1 punt per herkend kruid" }
+    - { theme: "Film", question: "Speel drie cultscènes na en film jezelf: wij moeten de films herkennen.", points: "1 punt per herkende film" }
+  carte:
+    titre: "Een echte challengekaart"
+    texte: "Die van de Citadel van Namen. Elke cirkel is een post, met zijn themacode en puntenwaarde. Aan de teams om te kiezen welke ze binnen de beschikbare tijd gaan zoeken."
+    alt: "Kaart van de oriëntatiechallenge op de Citadel van Namen, met de posten gegroepeerd per thema"
+    depart: "Start"
+    balise: "Post"
+    arrivee: "Finish"
+
+lieux:
+  surtitre: "Locaties"
+  titre: "Meer dan 30 locaties al in kaart gebracht."
+  texte: "Bossen, parken en historische steden, in Brussel en Wallonië. Er is er vast één bij u in de buurt. En hebt u een locatie in gedachten? Dan bestaat er waarschijnlijk al een oriëntatiekaart: voor al onze locaties beschikken we over de nodige toegangsvergunningen."
+  carte_alt: "Kaart van de locaties"
+
+references:
+  titre: "Wat zij ervan zeggen."
+
+equipe:
+  titre: "Drie oriëntatieliefhebbers, met u op het terrein."
+  intro: "Al meer dan 30 jaar wedstrijdlopers en monitoren: we ontwerpen en begeleiden elke challenge zelf."
+  photo_alt: "Jean-François, François en Christophe, het Team Out-team, boven de Maas"
+
+sur_mesure:
+  surtitre: "Op maat"
+  titre: "Multisportdagen, ontworpen voor u."
+  texte: "Naast de Oriëntatiechallenge bedenken we volledige sportdagen: meerdere disciplines, meerdere niveaus, een eindklassement. Tot nu toe al meer dan tien evenementen georganiseerd."
+  points:
+    - "Oriëntatielopen, mountainbike-oriëntatie, kajak, zomerbiatlon, tokkelbaan…"
+    - "Parcoursen aangepast aan ieders niveau, van sportievelingen tot beginners"
+    - "Elektronische tijdregistratie, roadbook en klassementen"
+    - "Locatie, maaltijden en logistiek geregeld"
+  bouton: "Uw dag bedenken"
+  note: "We organiseren er enkele per jaar: neem tijdig contact met ons op."
+  photos_alt:
+    vtt: "Start van een mountainbikeproef"
+    kayak: "Team in een kajak"
+    course: "Team aan het lopen"
+
+faq:
+  titre: "Veelgestelde vragen"
+  questions:
+    - q: "Moet je sportief zijn?"
+      r: "Nee. Ongeveer een uur kunnen wandelen volstaat. Elk team gaat op zijn eigen tempo: sommigen lopen, anderen wandelen, en de proeven doen een beroep op heel andere talenten dan de benen."
+    - q: "Hoe lang duurt de activiteit?"
+      r: "Reken op ongeveer 3 uur: onthaal, initiatie en briefing (1 u), challenge (1 u 30 tot 2 u), daarna resultaten en debriefing (30 min). 's Ochtends, 's middags of in de vooravond."
+    - q: "Waar vindt de challenge plaats?"
+      r: "Op meer dan 30 locaties in Brussel en Wallonië: bos, park of stad. Hebt u een locatie in gedachten, dicht bij uw kantoor of uw seminarie? Vaak bestaat er al een oriëntatiekaart in de buurt."
+    - q: "Wat kost het?"
+      r: "Elke offerte hangt af van het aantal deelnemers, de locatie en de opties (gepersonaliseerde proeven, catering). Bezorg ons de essentie, dan sturen we u een gedetailleerde offerte."
+    - q: "Kunnen de proeven gepersonaliseerd worden?"
+      r: "Ja. We maken proeven die bij uw organisatie passen: uw vak, uw waarden, uw projecten. Begeleiding en proeven in het Nederlands, Frans of Engels."
+    - q: "Wat moet je meebrengen?"
+      r: "Wij voorzien al het materiaal: kaarten, kompassen, proeven, drankjes en snacks. Breng comfortabele schoenen en kleding aangepast aan het weer mee."
+    - q: "En als het regent?"
+      r: "De challenge gaat door bij elk weer: een beetje regen hoort bij het avontuur. Bij extreme omstandigheden (storm, sneeuw) stellen we een andere datum voor."
+    - q: "Wanneer moet het aantal deelnemers bevestigd worden?"
+      r: "Uiterlijk 7 dagen voor de activiteit."
+
+devis:
+  titre: "Laten we praten over uw volgende teambuilding."
+  texte: "Elke offerte hangt af van de grootte van de groep, de locatie en uw wensen. Bezorg ons de essentie, dan komen we bij u terug met een voorstel."
+  champs:
+    contact: "Contactpersoon"
+    organisation: "Naam van de organisatie"
+    email: "E-mail"
+    telephone: "Telefoon"
+    participants: "Aantal deelnemers"
+    participants_choisir: "Kiezen…"
+    participants_choix: ["20 tot 40", "40 tot 80", "80 tot 150", "Meer dan 150"]
+    periode: "Gewenste periode"
+    periode_exemple: "bv. mei 2027, een namiddag"
+    region: "Gewenste regio of locatie"
+    region_exemple: "bv. Brussel, in de buurt van Namen…"
+    projet: "Uw project"
+    projet_exemple: "Doelstellingen, gelegenheid, ideeën voor proeven…"
+    piege: "Niet invullen"
+    accord: "Ik ga ermee akkoord dat Team Out deze gegevens gebruikt om op mijn aanvraag te antwoorden (zie het privacybeleid)."
+  envoyer: "Mijn aanvraag versturen"
+  message_provisoire: "Het formulier is nog niet gekoppeld: schrijf ons op info@team-out.be."
+
+pied:
+  mentions: "Wettelijke vermeldingen en privacy"

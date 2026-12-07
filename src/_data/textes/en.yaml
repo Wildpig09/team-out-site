@@ -1,0 +1,165 @@
+# Site texts in ENGLISH, in page order.
+# To change a sentence: edit the text between quotes, without touching the name to the left of the colon.
+# The same names exist in fr.yaml and nl.yaml.
+# <em>…</em> highlights words (green in the title), <b>…</b> makes them bold.
+
+page:
+  titre: "Team Out – Outdoor team building, fun and smart"
+  description: "Orienteering Challenge for teams of 20 to 150 people, in forests, parks or cities, anywhere in Belgium."
+
+menu:
+  ouvrir: "Menu"
+  logo_alt: "Team Out – outdoor team building"
+  liens:
+    principe: "The challenge"
+    deroulement: "How it works"
+    epreuves: "Tasks"
+    lieux: "Locations"
+    references: "References"
+    equipe: "The team"
+    sur_mesure: "Tailor-made"
+    faq: "FAQ"
+  devis: "Request a quote"
+
+accroche:
+  surtitre: "Outdoor team building in Belgium"
+  titre: "Outdoor team building, <em>fun and smart.</em>"
+  sous_titre: "Orienteering Challenge for teams of 20 to 150 people, in forests, parks or cities, anywhere in Belgium."
+  bouton_devis: "Request a quote"
+  bouton_principe: "How it works"
+  lien_sur_mesure: "Also: tailor-made multi-sport days →"
+  photo_alt: "Close-up of an orienteering map held by a participant"
+  medaillon_alt: "A team of participants studying their map in the forest"
+  chiffres:
+    - { valeur: "30+ years", texte: "of orienteering experience" }
+    - { valeur: "20 to 150", texte: "participants, morning, afternoon or early evening" }
+    - { valeur: "30 locations", texte: "in forests, parks or cities" }
+
+clients:
+  titre: "They trusted us with their team building"
+
+principe:
+  titre: "An activity where everyone counts, not just the athletes."
+  photo_alt: "A team walking through a town, map in hand"
+  tuiles:
+    decider: { titre: "Decide fast, together", texte: "The control points are fixed, the route is free. Each team of 4 to 6 picks its strategy and adapts to the unexpected." }
+    epreuve: { titre: "Everyone has their task", texte: "Taste, music, general knowledge, riddles: everyone's knowledge helps the team win, not just their legs." }
+    sites: { titre: "Exceptional locations", texte: "Maps designed for orienteering and locations chosen for their setting, close to you or out in the countryside." }
+    accessible: { titre: "Open to everyone", texte: "Being able to walk for an hour is enough. Walk or run, everyone at their own pace." }
+    cle_en_main: { titre: "All taken care of", texte: "Scouting, permits, equipment, supervision by two specialists: all you have to do is show up." }
+
+deroulement:
+  titre: "Half a day, from start to finish."
+  intro: "About 3 hours, in the morning, afternoon or early evening. A typical schedule:"
+  etapes:
+    - { titre: "Welcome", texte: "Everyone arrives, gets ready and gets to know each other.", duree: "15 min" }
+    - { titre: "Introduction", texte: "Reading the map and finding your way: the basics, followed by a short practical exercise.", duree: "30 min" }
+    - { titre: "Briefing", texte: "The rules of the challenge, the teams, the strategy.", duree: "15 min" }
+    - { titre: "Challenge", texte: "Control points, tasks, points: each team plots its own route.", duree: "1h30 to 2h" }
+    - { titre: "Finish", texte: "Results, debriefing on team dynamics, drinks and snacks.", duree: "30 min" }
+  note: "Before the big day, we take care of everything: designing the courses and tasks, scouting, permits from municipalities and landowners."
+
+epreuves:
+  titre: "At every control point, a task."
+  intro: "Finding the control point is only half the challenge. We have dozens of different tasks on a wide range of themes: there's something for every talent. You choose the themes, and we can create tasks tailored to your organisation. Facilitation and tasks in English, French or Dutch."
+  themes:
+    - { nom: "Walkman blind test", style: s }
+    - { nom: "Film and TV" }
+    - { nom: "Riddles" }
+    - { nom: "Blind tasting", style: v }
+    - { nom: "Scents and spices" }
+    - { nom: "Today's news" }
+    - { nom: "Belgium" }
+    - { nom: "General knowledge" }
+    - { nom: "Log sawing", style: s }
+    - { nom: "Skill games" }
+    - { nom: "Sport" }
+    - { nom: "Your own tailor-made task", style: v }
+  exemples_titre: "A few examples, out of dozens of others:"
+  exemples:
+    - { theme: "Blind test", question: "Press « Play » on the old Walkman: who sings these three extracts?", points: "1 point per artist found" }
+    - { theme: "Taste", question: "Which three crisp flavours are these?", points: "1 point per flavour identified" }
+    - { theme: "Smell", question: "Open the jars and sniff: which spices are hiding inside?", points: "1 point per spice recognised" }
+    - { theme: "Film", question: "Act out three iconic scenes and film yourselves: we have to recognise the films.", points: "1 point per film recognised" }
+  carte:
+    titre: "A real challenge map"
+    texte: "This one is for the Citadel of Namur. Each circle is a control point, with its theme code and point value. Teams decide which ones to go for within the time limit."
+    alt: "Map of the orienteering challenge at the Citadel of Namur, with control points grouped by theme"
+    depart: "Start"
+    balise: "Control point"
+    arrivee: "Finish"
+
+lieux:
+  surtitre: "Locations"
+  titre: "Over 30 locations already mapped."
+  texte: "Forests, parks and historic towns, in Brussels and Wallonia. There's bound to be one near you. And if you have a location in mind, there's probably already an orienteering map for it: we hold access permits for all our locations."
+  carte_alt: "Map of the locations"
+
+references:
+  titre: "What they say."
+
+equipe:
+  titre: "Three orienteering enthusiasts, out in the field with you."
+  intro: "Competitors and instructors for over 30 years, we design and run every challenge ourselves."
+  photo_alt: "Jean-François, François and Christophe, the Team Out team, above the Meuse"
+
+sur_mesure:
+  surtitre: "Tailor-made"
+  titre: "Multi-sport days, designed for you."
+  texte: "Beyond the Orienteering Challenge, we design full sports days: several disciplines, several levels, a final ranking. More than ten events organised to date."
+  points:
+    - "Orienteering, mountain bike orienteering, kayaking, summer biathlon, zip line…"
+    - "Courses adapted to everyone's level, from athletes to beginners"
+    - "Electronic timing, road book and rankings"
+    - "Venue, meals and logistics taken care of"
+  bouton: "Plan your day"
+  note: "We organise a few each year: get in touch early enough."
+  photos_alt:
+    vtt: "Start of a mountain bike stage"
+    kayak: "Team in a kayak"
+    course: "Team running"
+
+faq:
+  titre: "Frequently asked questions"
+  questions:
+    - q: "Do you need to be sporty?"
+      r: "No. Being able to walk for about an hour is enough. Each team moves at its own pace: some run, others walk, and the tasks call on many talents other than legs."
+    - q: "How long does the activity last?"
+      r: "Allow about 3 hours: welcome, introduction and briefing (1 hour), challenge (1.5 to 2 hours), then results and debriefing (30 minutes). In the morning, afternoon or early evening."
+    - q: "Where does the challenge take place?"
+      r: "At over 30 locations in Brussels and Wallonia: forest, park or town. Have a location in mind, near your office or seminar venue? There's often already an orienteering map nearby."
+    - q: "How much does it cost?"
+      r: "Each quote depends on the number of participants, the location and the options (customised tasks, catering). Send us the essentials and we'll get back to you with a detailed quote."
+    - q: "Can the tasks be customised?"
+      r: "Yes. We create tasks tailored to your organisation: your business, your values, your projects. Facilitation and tasks in English, French or Dutch."
+    - q: "What should we bring?"
+      r: "We provide all the equipment: maps, compasses, tasks, drinks and snacks. Bring comfortable shoes and clothing suited to the weather."
+    - q: "What if it rains?"
+      r: "The challenge goes ahead in all weather: a bit of rain is part of the adventure. In extreme conditions (storm, snow), we will offer you another date."
+    - q: "When do we need to confirm the number of participants?"
+      r: "No later than 7 days before the activity."
+
+devis:
+  titre: "Let's talk about your next team building."
+  texte: "Each quote depends on the size of the group, the location and what you have in mind. Tell us the essentials and we'll come back to you with a proposal."
+  champs:
+    contact: "Contact person"
+    organisation: "Organisation name"
+    email: "Email"
+    telephone: "Phone"
+    participants: "Number of participants"
+    participants_choisir: "Choose…"
+    participants_choix: ["20 to 40", "40 to 80", "80 to 150", "More than 150"]
+    periode: "Preferred period"
+    periode_exemple: "e.g. May 2027, an afternoon"
+    region: "Preferred region or location"
+    region_exemple: "e.g. Brussels, near Namur…"
+    projet: "Your project"
+    projet_exemple: "Objectives, occasion, ideas for tasks…"
+    piege: "Do not fill in"
+    accord: "I agree that Team Out may use this information to respond to my request (see the privacy policy)."
+  envoyer: "Send my request"
+  message_provisoire: "The form is not connected yet: write to us at info@team-out.be."
+
+pied:
+  mentions: "Legal notice and privacy"

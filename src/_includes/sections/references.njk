@@ -5,9 +5,9 @@
       {%- for m in temoignages %}
       {%- set fonction = m.fonction | traduire(langue) %}
       {%- if loop.first %}
-      <div class="temoin grand"><blockquote>« {{ m.texte | traduire(langue) }} »</blockquote><footer><b>{{ m.auteur }}</b><br>{% if fonction %}{{ fonction }}, {% endif %}{{ m.organisation }}</footer></div>
+      <div class="temoin grand"><blockquote>« {{ m.texte | traduire(langue) }} »</blockquote><footer><b>{{ m.auteur }}</b><br>{% if fonction %}{{ fonction }}, {% endif %}{{ m.organisation | traduire(langue) }}</footer></div>
       {%- else %}
-      <div class="temoin{% if loop.last and (loop.length % 2 == 0) %} large{% endif %}">« {{ m.texte | traduire(langue) }} »<footer><b>{{ m.auteur }}</b>, {% if fonction %}{{ fonction }}, {% endif %}{{ m.organisation }}</footer></div>
+      <div class="temoin{% if loop.last and (loop.length % 2 == 0) %} large{% endif %}">« {{ m.texte | traduire(langue) }} »<footer><b>{{ m.auteur }}</b>, {% if fonction %}{{ fonction }}, {% endif %}{{ m.organisation | traduire(langue) }}</footer></div>
       {%- endif %}
       {%- endfor %}
     </div>

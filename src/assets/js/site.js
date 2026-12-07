@@ -1,6 +1,7 @@
 /*
  * Comportements de la page Team Out :
  *  - menu burger (téléphone) ;
+ *  - sélecteur de langue qui garde la section affichée ;
  *  - carte des lieux (les lieux viennent de src/_data/lieux.yaml, insérés dans la page) ;
  *  - formulaire de devis (provisoire : pas encore relié à l'envoi d'e-mail).
  */
@@ -19,9 +20,11 @@
       });
     }
 
-    /* Langues : NL et EN arrivent à l'étape suivante */
+    /* Changer de langue en restant sur la même section (les ancres sont les mêmes dans les trois langues) */
     document.querySelectorAll('[data-langue]').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); });
+      a.addEventListener('click', function () {
+        if (location.hash) a.href = a.href.split('#')[0] + location.hash;
+      });
     });
 
     /* Carte des lieux (fond IGN belge) : chargée seulement à l'approche de la section, pour alléger la page. */

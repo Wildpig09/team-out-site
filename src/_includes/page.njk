@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ t.page.titre }}</title>
 <meta name="description" content="{{ t.page.description }}">
+{%- for l in site.langues %}
+<link rel="alternate" hreflang="{{ l }}" href="{{ site.url }}/{{ l }}/">
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}/fr/">
 <link rel="preload" href="/assets/polices/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/polices/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -24,7 +28,7 @@
       <a href="#equipe">{{ t.menu.liens.equipe }}</a>
       <a href="#sur-mesure">{{ t.menu.liens.sur_mesure }}</a>
       <a href="#faq">{{ t.menu.liens.faq }}</a>
-      <div class="langues"><a href="#" class="actif">FR</a><a href="#" data-langue>NL</a><a href="#" data-langue>EN</a></div>
+      <div class="langues">{% for l in site.langues %}<a href="/{{ l }}/" hreflang="{{ l }}" lang="{{ l }}" data-langue{% if l == langue %} class="actif" aria-current="page"{% endif %}>{{ l | upper }}</a>{% endfor %}</div>
     </nav>
     <a class="btn btn-vert entete-cta" href="#devis">{{ t.menu.devis }}</a>
     <button class="burger" data-burger aria-expanded="false" aria-controls="menu" aria-label="{{ t.menu.ouvrir }}"><span></span></button>
