@@ -1,0 +1,22 @@
+# Anciennes adresses du site WordPress (team-out.be/fr/…, relevées le 7 décembre 2026 dans son plan du site)
+# et la section du nouveau site où elles mènent désormais (redirection permanente, réglée dans .htaccess).
+# de : début de l'ancienne adresse, sans le /fr/ initial (tout ce qui commence ainsi est redirigé).
+# vers : ancre de la page d'accueil française (#principe, #faq…) ; vide = haut de la page.
+# Ordre important : la première ligne qui correspond l'emporte (les adresses les plus précises d'abord).
+- { de: "formules/la-course-dorientation", vers: "#principe" }
+- { de: "formules/les-epreuves", vers: "#epreuves" }
+- { de: "formules", vers: "#principe" }
+- { de: "feature/challenge_d_orientation", vers: "#principe" }
+- { de: "feature/challenge_outdoor", vers: "#sur-mesure" }
+- { de: "feature/offre_sur_mesure", vers: "#sur-mesure" }
+- { de: "faq/journee-type", vers: "#deroulement" }
+- { de: "faq", vers: "#faq" }
+- { de: "localisations", vers: "#lieux" }
+- { de: "demande_de_devis", vers: "#devis" }
+- { de: "presentation", vers: "#equipe" }
+- { de: "pourquoi-choisir", vers: "#principe" }
+- { de: "un-accord-tout-terrain", vers: "#principe" }
+- { de: "testimonial", vers: "#references" }
+- { de: "client", vers: "#references" }
+- { de: "slideshow", vers: "" }
+- { de: "hello-world", vers: "" }

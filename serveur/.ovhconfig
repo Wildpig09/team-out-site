@@ -1,0 +1,6 @@
+; Réglages de l'hébergement OVH : version de PHP pour le formulaire de devis (8.1 minimum).
+app.engine=php
+app.engine.version=8.3
+http.firewall=none
+environment=production
+container.image=stable64

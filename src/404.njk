@@ -1,0 +1,30 @@
+---
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page introuvable – Team Out</title>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<header><div class="conteneur"><a class="logo" href="/fr/"><img src="/images/logo-horizontal.png" alt="Team Out" eleventy:ignore></a></div></header>
+<main>
+<section class="legal">
+  <div class="conteneur">
+    {#- Une seule page pour les trois langues : le serveur ne sait pas dans quelle langue était le visiteur. #}
+    <h1>Page introuvable</h1>
+    <p>Cette page n'existe pas ou plus. <a href="/fr/">Retour à l'accueil</a></p>
+    <h2 lang="nl">Pagina niet gevonden</h2>
+    <p lang="nl">Deze pagina bestaat niet (meer). <a href="/nl/">Terug naar de startpagina</a></p>
+    <h2 lang="en">Page not found</h2>
+    <p lang="en">This page does not exist (any more). <a href="/en/">Back to the home page</a></p>
+  </div>
+</section>
+</main>
+</body>
+</html>

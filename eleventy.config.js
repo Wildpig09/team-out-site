@@ -10,6 +10,8 @@ export default function (config) {
   // Copiés tels quels dans le site.
   config.addPassthroughCopy({ 'src/images': 'images' });
   config.addPassthroughCopy({ 'src/assets': 'assets' });
+  // Réglages de l'hébergement OVH (version de PHP), à la racine du site.
+  config.addPassthroughCopy({ 'serveur/.ovhconfig': '.ovhconfig' });
   // Polices et carte servies par le site lui-même (rien n'est chargé chez Google ou sur un autre site).
   config.addPassthroughCopy({
     'node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2': 'assets/polices/space-grotesk.woff2',

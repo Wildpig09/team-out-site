@@ -1,0 +1,94 @@
+---
+permalink: /.htaccess
+eleventyExcludeFromCollections: true
+---
+# Réglages du serveur web OVH (Apache) pour team-out.be.
+# Fabriqué par Eleventy depuis src/htaccess.njk : modifier ce fichier-là (les anciennes adresses sont dans
+# src/_data/anciennes_adresses.yaml). Sans effet ailleurs que chez OVH (ni sur l'ordinateur, ni sur GitHub Pages).
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# ---------- 1. Une seule adresse officielle : https://team-out.be (sans www) ----------
+# Seulement pour le vrai domaine : l'adresse de test fournie par OVH n'est pas concernée.
+# OVH indique le port 80 pour une visite en http:// (simple, non sécurisée).
+RewriteCond %{HTTP_HOST} ^www\.team-out\.be$ [NC]
+RewriteRule ^ https://team-out.be%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^team-out\.be$ [NC]
+RewriteCond %{SERVER_PORT} ^80$
+RewriteRule ^ https://team-out.be%{REQUEST_URI} [R=301,L,NE]
+
+# ---------- 2. La racine mène à la version française (pas de choix automatique selon le navigateur) ----------
+RewriteRule ^$ /fr/ [R=301,L]
+
+# ---------- 3. Anciennes adresses du site WordPress -> section correspondante du nouveau site ----------
+# Restes techniques de WordPress : supprimés définitivement (code 410, Google les oublie plus vite).
+RewriteRule ^fr/(wp-content|wp-includes|wp-admin|wp-json|feed|comments/feed)(/|$) - [G,L]
+RewriteRule ^(fr/)?(wp-login\.php|xmlrpc\.php)$ - [G,L]
+# Anciennes adresses du type /fr/?page_id=34 ou /fr/?p=12.
+RewriteCond %{QUERY_STRING} (^|&)(page_id|p|cat|tag)=
+RewriteRule ^fr/?$ /fr/ [R=301,L,QSD]
+{%- for a in anciennes_adresses %}
+RewriteRule ^fr/{{ a.de | replace('.', '\\.') }}([-/].*)?$ /fr/{{ a.vers }} [R=301,L,NE,QSD]
+{%- endfor %}
+# Toute autre ancienne page sous /fr/ qui n'existe plus (images de l'ancien site…) : accueil français.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^fr/.+ /fr/ [R=301,L]
+</IfModule>
+
+# ---------- 4. Protections envoyées avec chaque page ----------
+<IfModule mod_headers.c>
+# Ce que la page a le droit de charger : uniquement ce qui vient du site, plus les fonds de carte de l'IGN belge.
+Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https://cartoweb.wmts.ngi.be; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+# Toujours en connexion sécurisée pendant 6 mois (ignoré par les navigateurs tant que le site n'est pas en https).
+Header always set Strict-Transport-Security "max-age=15552000"
+# Le site ne peut pas être affiché à l'intérieur d'un autre site (anti-hameçonnage).
+Header always set X-Frame-Options "DENY"
+Header always set X-Content-Type-Options "nosniff"
+# Les autres sites voient seulement « vient de team-out.be », jamais la page exacte.
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+# Le site n'utilise ni caméra, ni micro, ni position, ni paiement.
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+Header always set Cross-Origin-Opener-Policy "same-origin"
+Header always unset X-Powered-By
+</IfModule>
+
+# ---------- 5. Mémoire des navigateurs (cache) : pages toujours fraîches, fichiers lourds gardés longtemps ----------
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresDefault "access plus 1 hour"
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType text/javascript "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/avif "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+# Les photos optimisées changent de nom quand elles changent : elles peuvent être gardées un an.
+<If "%{REQUEST_URI} =~ m#^/images/optimisees/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+<FilesMatch "\.(html|php)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
+
+# ---------- 6. Compression des fichiers texte (pages plus rapides) ----------
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/json text/javascript application/javascript image/svg+xml
+</IfModule>
+
+# ---------- 7. Fichiers techniques jamais servis ----------
+<FilesMatch "^(\.|.*\.(ya?ml|md|lock|log|ini|sh)$)">
+Require all denied
+</FilesMatch>
