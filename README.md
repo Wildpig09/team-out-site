@@ -1,16 +1,16 @@
-# Team Out – nouveau site (prototype)
+# Team Out – nouveau site (maquette)
 
 Refonte du site [team-out.be](http://team-out.be/fr/), spécialiste du team building outdoor en Belgique.
 
-## Prototype de la page d'accueil
+## Maquette de la page
 
-Trois directions de design, avec le contenu et le logo du site actuel :
+Une seule version, sur une seule page : le design de Jean-François (anthracite, crème, symboles d'orientation),
+pensé d'abord pour le téléphone.
 
-- **A – Corporate épuré** : `prototype/accueil/variante-a.html`
-- **B – Nature premium** : `prototype/accueil/variante-b.html`
-- **C – Moderne & dynamique** : `prototype/accueil/variante-c.html`
+Pour la voir : télécharger le dépôt et ouvrir `index.html` dans un navigateur.
 
-Pour les voir : télécharger le dépôt et ouvrir `prototype/accueil/index.html` dans un navigateur.
-La barre en bas de l'écran (ou les flèches ← → du clavier) permet de passer d'une variante à l'autre.
+Ce code est une maquette : elle sert à valider le design et le contenu avec les associés, pas à être mise en ligne telle quelle
+(formulaire factice, français uniquement, positions des lieux approximatives).
 
-Ce code est un prototype jetable : il sert à choisir une direction, pas à être mis en ligne tel quel.
+- `GLOSSARY.md` : le vocabulaire du projet.
+- `docs/adr/` : les décisions importantes et leurs raisons.
