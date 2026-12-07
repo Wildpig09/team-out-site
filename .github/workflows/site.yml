@@ -48,3 +48,44 @@ jobs:
     steps:
       - id: publication
         uses: actions/deploy-pages@v4
+
+  # Mise en ligne chez OVH. Ne fait rien tant que les accès OVH ne sont pas réglés dans GitHub
+  # (Settings > Secrets and variables > Actions) : voir docs/mise-en-ligne-ovh.md.
+  # Ne tourne qu'après la réussite de toutes les vérifications (needs: verifier).
+  ovh:
+    name: Mettre en ligne chez OVH
+    if: github.ref == 'refs/heads/main' && vars.OVH_HOTE != ''
+    needs: verifier
+    runs-on: ubuntu-latest
+    concurrency: ovh # une seule mise en ligne à la fois
+    environment: ovh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fabriquer le site (version finale, à la racine du domaine)
+        run: npx @11ty/eleventy --quiet && touch _site/.team-out-site
+      - run: sudo apt-get install -y -qq lftp
+      - name: Envoyer chez OVH (FTP sécurisé)
+        env:
+          HOTE: ${{ vars.OVH_HOTE }}
+          UTILISATEUR: ${{ vars.OVH_UTILISATEUR }}
+          DOSSIER: ${{ vars.OVH_DOSSIER }}
+          LFTP_PASSWORD: ${{ secrets.OVH_MOT_DE_PASSE }}
+        run: |
+          set -euo pipefail
+          DOSSIER="${DOSSIER:-/}"
+          REGLAGES="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set net:max-retries 3"
+          connexion() { lftp -c "$REGLAGES; open -u \"$UTILISATEUR\" --env-password \"ftp://$HOTE\"; $1"; }
+          # Sécurité : on n'écrit que dans un dossier vide ou déjà rempli par cette mise en ligne
+          # (repère .team-out-site). Jamais dans le dossier d'un autre site.
+          contenu="$(connexion "cls -1a \"$DOSSIER\"" | grep -v '/\.\.\?/\?$' || true)"
+          if [ -n "$contenu" ] && ! printf '%s\n' "$contenu" | grep -q '\.team-out-site$'; then
+            echo "::error::Le dossier $DOSSIER chez OVH contient déjà des fichiers qui ne viennent pas de ce site. Mise en ligne annulée pour ne rien effacer."
+            exit 1
+          fi
+          connexion "mirror --reverse --delete --no-perms --parallel=4 --exclude-glob .well-known/ _site/ \"$DOSSIER\""
+          echo "Site mis en ligne dans $DOSSIER sur $HOTE."

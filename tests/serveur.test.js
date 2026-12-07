@@ -94,3 +94,20 @@ test('aucune page n\'a besoin de styles ou de scripts écrits dans le HTML (inte
     assert.equal(html.querySelectorAll('[onclick], [onload], [onsubmit]').length, 0, `${page} : action JavaScript dans le HTML`);
   }
 });
+
+test('mise en ligne OVH : seulement après les vérifications, accès uniquement dans les secrets GitHub', async () => {
+  const { load } = await import('js-yaml');
+  const texte = readFileSync('.github/workflows/site.yml', 'utf8');
+  const ovh = load(texte).jobs.ovh;
+  assert.equal(ovh.needs, 'verifier', 'rien ne part chez OVH si une vérification échoue');
+  assert.match(ovh.if, /refs\/heads\/main/);
+  const envoi = ovh.steps.find((s) => s.env && s.env.LFTP_PASSWORD);
+  assert.equal(envoi.env.LFTP_PASSWORD, '${{ secrets.OVH_MOT_DE_PASSE }}');
+  assert.match(envoi.run, /ssl:verify-certificate true/, 'connexion chiffrée et certificat vérifié');
+  assert.match(envoi.run, /\.team-out-site/, 'sécurité contre l\'effacement du dossier d\'un autre site');
+  assert.doesNotMatch(texte, /password\s*[:=]\s*["']?\w|mot_de_passe\s*[:=]\s*["']?\w/i, 'mot de passe écrit en clair');
+});
+
+test("l'adresse de test chez OVH n'est jamais indexée par Google", () => {
+  assert.match(htaccess, /<If "%\{HTTP_HOST\} !~ \/\^\(www\\.\)\?team-out\\.be\$\/i">\nHeader always set X-Robots-Tag "noindex, nofollow"/);
+});
