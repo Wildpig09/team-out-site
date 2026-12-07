@@ -7,14 +7,14 @@
  * Produit spec.pdf à côté du fichier .md. Utilise Google Chrome (déjà installé) pour imprimer en PDF.
  * Aucune dépendance à installer. Le PDF reste à côté du .md (dossier privé .scratch, non publié).
  */
-const fs = require('fs');
-const path = require('path');
-const { execFileSync } = require('child_process');
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const source = process.argv[2];
 if (!source) { console.error('Usage : node outils/spec-en-pdf.js <fichier.md>'); process.exit(1); }
 const md = fs.readFileSync(source, 'utf8').replace(/\r\n/g, '\n');
-const racine = path.resolve(__dirname, '..');
+const racine = path.resolve(import.meta.dirname, '..');
 const sortie = source.replace(/\.md$/i, '.pdf');
 
 /* ---------- Petit lecteur Markdown (titres, listes imbriquées, paragraphes, gras, code, liens) ---------- */
@@ -111,6 +111,15 @@ if (section) corps.push('</section>');
 
 const fichierUrl = (p) => 'file:///' + path.resolve(racine, p).replace(/\\/g, '/');
 const nbBesoins = (md.match(/^\d+\.\s+En tant/gm) || []).length;
+// Un cahier des charges contient des besoins « En tant que… ». Sinon (rapport, audit…), le type vient du titre :
+// « Audit des mots-clés : ce que cherchent… » -> type « Audit des mots-clés », titre « Ce que cherchent… ».
+const estCahier = nbBesoins > 0;
+let typeDocument = 'Cahier des charges';
+if (!estCahier) {
+  const m = titrePrincipal.match(/^(.+?)\s:\s(.+)$/);
+  typeDocument = m ? m[1] : 'Document';
+  if (m) titrePrincipal = m[2].charAt(0).toUpperCase() + m[2].slice(1);
+}
 
 const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${echapper(titre)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -176,15 +185,15 @@ const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>
 
 <section class="couverture">
   <svg class="relief" viewBox="0 0 800 600" aria-hidden="true"><path d="M60 520C160 380 120 220 260 160S520 220 600 120 760 40 780-20"/><path d="M140 600C230 470 210 310 330 250S560 300 650 200 790 110 820 60"/><path d="M220 640C300 540 300 400 400 340S600 380 700 280 820 180 860 140"/></svg>
-  <img src="${fichierUrl('images/logo-negatif.png')}" alt="Team Out">
+  <img src="${fichierUrl('src/images/logo-negatif.png')}" alt="Team Out">
   <div class="bas">
-    <div class="type">Cahier des charges</div>
+    <div class="type">${echapper(typeDocument)}</div>
     <h1>${echapper(titrePrincipal)}</h1>
     ${sousTitre ? `<div class="sous">${echapper(sousTitre)}</div>` : ''}
     <div class="meta">
       <div><b>${new Date().toLocaleDateString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric' })}</b>Date du document</div>
-      <div><b>${nbBesoins}</b>besoins décrits</div>
-      <div><b>${statut === 'ready-for-agent' ? 'Prêt à développer' : echapper(statut || 'Brouillon')}</b>Statut</div>
+      ${estCahier ? `<div><b>${nbBesoins}</b>besoins décrits</div>
+      <div><b>${statut === 'ready-for-agent' ? 'Prêt à développer' : echapper(statut || 'Brouillon')}</b>Statut</div>` : ''}
     </div>
   </div>
   <svg class="balise" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#D45AA6" stroke-width="3"/><circle cx="22" cy="22" r="10" fill="none" stroke="#D45AA6" stroke-width="3"/></svg>

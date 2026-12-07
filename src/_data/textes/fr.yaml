@@ -4,8 +4,8 @@
 # <em>…</em> met un mot en valeur (vert dans le titre), <b>…</b> met en gras.
 
 page:
-  titre: "Team Out – Team building en plein air, fun et intelligent"
-  description: "Challenge d'orientation pour équipes de 20 à 150 personnes, en forêt, en parc ou en ville, partout en Belgique."
+  titre: "Team building outdoor à Bruxelles, Namur, Liège | Team Out"
+  description: "Team building outdoor pour 20 à 150 personnes : un jeu de piste grandeur nature, carte en main, en forêt, en parc ou en ville, partout en Belgique."
   service: "Challenge d'orientation"
 
 menu:
@@ -25,7 +25,7 @@ menu:
 accroche:
   surtitre: "Team building outdoor en Belgique"
   titre: "Un team building en plein air, <em>fun et intelligent.</em>"
-  sous_titre: "Challenge d'orientation pour équipes de 20 à 150 personnes, en forêt, en parc ou en ville, partout en Belgique."
+  sous_titre: "Le Challenge d'orientation : un jeu de piste grandeur nature, carte en main, pour équipes de 20 à 150 personnes, partout en Belgique."
   bouton_devis: "Demander un devis"
   bouton_principe: "Comment ça marche"
   lien_sur_mesure: "Aussi : journées multisports sur mesure →"
@@ -40,7 +40,7 @@ clients:
   titre: "Ils nous ont confié leur team building"
 
 principe:
-  titre: "Une activité où chacun compte, pas seulement les sportifs."
+  titre: "Une activité de team building où chacun compte, pas seulement les sportifs."
   photo_alt: "Une équipe parcourt une ville carte en main"
   tuiles:
     decider: { titre: "Décider vite, ensemble", texte: "Les balises sont fixes, l'itinéraire est libre. Chaque équipe de 4 à 6 choisit sa stratégie et s'adapte aux imprévus." }
@@ -92,8 +92,8 @@ epreuves:
     arrivee: "Arrivée"
 
 lieux:
-  surtitre: "Lieux"
-  titre: "Plus de 30 sites déjà cartographiés."
+  surtitre: "Plus de 30 sites déjà cartographiés"
+  titre: "Votre team building à Bruxelles, Namur, Liège ou dans les Ardennes."
   texte: "Forêts, parcs et villes historiques, à Bruxelles et en Wallonie. Il y en a sûrement un près de chez vous. Et si vous avez un lieu en tête, il existe probablement déjà une carte d'orientation : nous disposons des autorisations d'accès pour chacun de nos sites."
   carte_alt: "Carte des lieux"
 
@@ -124,6 +124,8 @@ sur_mesure:
 faq:
   titre: "Questions fréquentes"
   questions:
+    - q: "Une idée de team building original ?"
+      r: "Le Challenge d'orientation sort de l'ordinaire. Inspiré de la course d'orientation, c'est un jeu de piste en équipe où il faut à la fois lire la carte, choisir sa route et réussir des épreuves de goût, de musique ou d'énigmes. Sportifs ou non, chacun y trouve sa place."
     - q: "Faut-il être sportif ?"
       r: "Non. Il suffit de pouvoir marcher environ une heure. Chaque équipe avance à son rythme : certains courent, d'autres marchent, et les épreuves font appel à bien d'autres talents que les jambes."
     - q: "Combien de temps dure l'activité ?"

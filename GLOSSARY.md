@@ -7,7 +7,7 @@ Vocabulaire du site et du projet. Utiliser ces termes tels quels dans les textes
 **Challenge d'orientation**
 L'offre unique mise en avant par le site. Activité d'une demi-journée : initiation à la carte, briefing, puis jeu en équipes, et enfin débriefing. Les équipes choisissent librement leur itinéraire entre les balises pour marquer un maximum de points dans un temps limité (1 h 30 à 2 h de jeu).
 Traductions validées : **Oriëntatiechallenge** (NL), **Orienteering Challenge** (EN).
-_À éviter_ : « course d'orientation » pour désigner l'offre. La course d'orientation est le sport ; le Challenge d'orientation est le produit Team Out.
+_À éviter_ : « course d'orientation » pour désigner l'offre. La course d'orientation est le sport ; le Challenge d'orientation est le produit Team Out. Autorisé pour **expliquer** l'offre (« inspiré de la course d'orientation »), car le terme est recherché sur Google. Pour le référencement, on décrit aussi l'offre comme un **jeu de piste** grandeur nature (NL : zoektocht, EN : treasure hunt).
 
 **Balise**
 Point de contrôle placé sur le terrain et indiqué sur la carte. Trouver une balise rapporte des points.

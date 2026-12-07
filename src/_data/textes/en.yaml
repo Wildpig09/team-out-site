@@ -4,8 +4,8 @@
 # <em>…</em> highlights words (green in the title), <b>…</b> makes them bold.
 
 page:
-  titre: "Team Out – Outdoor team building, fun and smart"
-  description: "Orienteering Challenge for teams of 20 to 150 people, in forests, parks or cities, anywhere in Belgium."
+  titre: "Outdoor team building in Brussels, Namur, Liège | Team Out"
+  description: "Outdoor team building for 20 to 150 people: a life-size treasure hunt, map in hand, in forests, parks or cities, anywhere in Belgium."
   service: "Orienteering Challenge"
 
 menu:
@@ -25,7 +25,7 @@ menu:
 accroche:
   surtitre: "Outdoor team building in Belgium"
   titre: "Outdoor team building, <em>fun and smart.</em>"
-  sous_titre: "Orienteering Challenge for teams of 20 to 150 people, in forests, parks or cities, anywhere in Belgium."
+  sous_titre: "The Orienteering Challenge: a life-size treasure hunt, map in hand, for teams of 20 to 150 people, anywhere in Belgium."
   bouton_devis: "Request a quote"
   bouton_principe: "How it works"
   lien_sur_mesure: "Also: tailor-made multi-sport days →"
@@ -40,7 +40,7 @@ clients:
   titre: "They trusted us with their team building"
 
 principe:
-  titre: "An activity where everyone counts, not just the athletes."
+  titre: "A team building activity where everyone counts, not just the athletes."
   photo_alt: "A team walking through a town, map in hand"
   tuiles:
     decider: { titre: "Decide fast, together", texte: "The control points are fixed, the route is free. Each team of 4 to 6 picks its strategy and adapts to the unexpected." }
@@ -91,8 +91,8 @@ epreuves:
     arrivee: "Finish"
 
 lieux:
-  surtitre: "Locations"
-  titre: "Over 30 locations already mapped."
+  surtitre: "Over 30 locations already mapped"
+  titre: "Your team building in Brussels, Namur, Liège or the Ardennes."
   texte: "Forests, parks and historic towns, in Brussels and Wallonia. There's bound to be one near you. And if you have a location in mind, there's probably already an orienteering map for it: we hold access permits for all our locations."
   carte_alt: "Map of the locations"
 
@@ -123,6 +123,8 @@ sur_mesure:
 faq:
   titre: "Frequently asked questions"
   questions:
+    - q: "Looking for an original team building idea?"
+      r: "The Orienteering Challenge is anything but ordinary. Inspired by the sport of orienteering, it is a team treasure hunt where you read the map, choose your route and complete tasks on taste, music or riddles. Sporty or not, everyone has a part to play."
     - q: "Do you need to be sporty?"
       r: "No. Being able to walk for about an hour is enough. Each team moves at its own pace: some run, others walk, and the tasks call on many talents other than legs."
     - q: "How long does the activity last?"
