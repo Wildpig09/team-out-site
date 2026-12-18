@@ -26,7 +26,7 @@ menu:
 accroche:
   surtitre: "Team building outdoor en Belgique"
   titre: "Un team building en plein air, <em>fun et intelligent.</em>"
-  sous_titre: "Le Challenge d'orientation : un jeu de piste grandeur nature, carte en main, pour équipes de 20 à 150 personnes, partout en Belgique."
+  sous_titre: "Le Challenge d'orientation : une chasse aux balises en équipe, grandeur nature, carte en main, pour 20 à 150 personnes, partout en Belgique."
   bouton_devis: "Demander un devis"
   bouton_principe: "Comment ça marche"
   lien_sur_mesure: "Aussi : journées multisports sur mesure →"
@@ -44,58 +44,57 @@ principe:
   titre: "Une activité de team building où chacun compte, pas seulement les sportifs."
   photo_alt: "Une équipe parcourt une ville carte en main"
   tuiles:
-    decider: { titre: "Décider vite, ensemble", texte: "Les balises sont fixes, l'itinéraire est libre. Chaque équipe de 4 à 6 choisit sa stratégie et s'adapte aux imprévus." }
+    decider: { titre: "Lire la carte, décider ensemble", texte: "Carte en main, chaque équipe de 4 à 6 choisit ses balises et son itinéraire, et s'adapte aux imprévus. Pas besoin d'expérience : nous vous apprenons à lire la carte au départ." }
     epreuve: { titre: "Chacun a son épreuve", texte: "Goût, musique, culture générale, énigmes : les connaissances de chacun font gagner l'équipe, pas seulement les jambes." }
     sites: { titre: "Des sites d'exception", texte: "Des cartes conçues pour l'orientation et des lieux choisis pour leur cadre, près de chez vous ou au vert." }
-    accessible: { titre: "Accessible à tous", texte: "Pouvoir marcher une heure suffit. On marche, on court, chacun à son rythme." }
-    cle_en_main: { titre: "Clé en main", texte: "Repérages, autorisations, matériel, encadrement par deux spécialistes : vous n'avez qu'à venir." }
+    accessible: { titre: "Accessible à tous", texte: "Pouvoir marcher une bonne heure suffit. On marche, on court, chacun à son rythme." }
+    cle_en_main: { titre: "Clé en main", texte: "Conception des parcours et des épreuves, repérages, autorisations, matériel, encadrement par deux spécialistes : vous n'avez qu'à venir." }
 
 deroulement:
   titre: "Une demi-journée, du départ à l'arrivée."
   intro: "Environ 3 heures, le matin, l'après-midi ou en fin de journée. Le déroulé type :"
   etapes:
     - { titre: "Accueil", texte: "Chacun arrive, se prépare, fait connaissance.", duree: "15 min" }
-    - { titre: "Initiation", texte: "Lire la carte, s'orienter : les bases, puis un petit exercice pratique.", duree: "30 min" }
-    - { titre: "Briefing", texte: "Les règles du challenge, les équipes, la stratégie.", duree: "15 min" }
-    - { titre: "Challenge", texte: "Balises, épreuves, points : chaque équipe trace sa route.", duree: "1h30 à 2h" }
-    - { titre: "Arrivée", texte: "Résultats, débriefing sur la dynamique d'équipe, un verre et des snacks.", duree: "30 min" }
-  note: "Avant le jour J, nous nous occupons de tout : conception des parcours et des épreuves, repérages, autorisations des communes et des propriétaires."
+    - { titre: "Initiation et briefing", texte: "Lire la carte, les règles du jeu, les équipes : tout ce qu'il faut savoir, en pratique.", duree: "20 à 30 min" }
+    - { titre: "Challenge", texte: "Balises, épreuves, points : chaque équipe trace sa route et note ses réponses dans notre application.", duree: "1h30 à 2h" }
+    - { titre: "Arrivée", texte: "Classement immédiat grâce à l'application, débriefing sur la dynamique d'équipe, un verre et des snacks.", duree: "30 min" }
 
 epreuves:
   titre: "À chaque balise, une épreuve."
-  intro: "Trouver la balise n'est que la moitié du défi. Nous disposons de plusieurs dizaines d'épreuves différentes, sur des thèmes très variés : il y en a pour tous les talents. Vous choisissez les thèmes, et nous pouvons créer des épreuves à l'image de votre organisation. Animation et épreuves en français, néerlandais ou anglais."
+  intro: "Trouver la balise n'est que la moitié du défi. Nous disposons de plusieurs dizaines d'épreuves différentes, sur des thèmes très variés : il y en a pour tous les talents. Vous choisissez les thèmes, et nous créons avec vous des épreuves à l'image de votre organisation. Épreuves, application et résultats en français, néerlandais ou anglais ; explications et animation en français ou en anglais."
   # style : s = foncé, v = vert, rien = blanc
   themes:
     - { nom: "Blind test au walkman", style: s }
-    - { nom: "Cinéma et séries" }
-    - { nom: "Énigmes" }
+    - { nom: "Cinéma" }
+    - { nom: "Séries et TV" }
+    - { nom: "Géographie" }
     - { nom: "Dégustation à l'aveugle", style: v }
     - { nom: "Odeurs et épices" }
-    - { nom: "Actualité du jour" }
-    - { nom: "Belgique" }
-    - { nom: "Culture générale" }
+    - { nom: "Énigmes" }
+    - { nom: "Jeux : échecs, Scrabble, poker" }
     - { nom: "Scier la bûche", style: s }
-    - { nom: "Jeux d'adresse" }
     - { nom: "Sport" }
+    - { nom: "Défis contre le maître du jeu" }
     - { nom: "Votre épreuve sur mesure", style: v }
   exemples_titre: "Quelques exemples, parmi des dizaines d'autres :"
   exemples:
     - { theme: "Blind test", question: "Appuyez sur « Play » du vieux walkman : qui chante ces trois extraits ?", points: "1 point par artiste trouvé" }
     - { theme: "Gustatif", question: "Quels sont ces trois « goûts » de chips ?", points: "1 point par goût identifié" }
-    - { theme: "Odorat", question: "Ouvrez les flacons et sentez : quelles épices se cachent à l'intérieur ?", points: "1 point par épice reconnue" }
-    - { theme: "Cinéma", question: "Rejouez trois scènes cultes et filmez-vous : nous devons reconnaître les films.", points: "1 point par film reconnu" }
+    - { theme: "Jeux", question: "Sur cet échiquier, quel coup permet aux blancs de mettre les noirs échec et mat ?", points: "4 points pour le bon coup" }
+    - { theme: "Géographie", question: "Voici la forme de six pays : lesquels reconnaissez-vous ?", points: "1 point par pays reconnu" }
   carte:
     titre: "Une vraie carte de challenge"
-    texte: "Celle de la Citadelle de Namur. Chaque cercle est une balise, avec son code de thème et sa valeur en points. Aux équipes de choisir lesquelles aller chercher dans le temps imparti."
+    texte: "Un extrait de celle de la Citadelle de Namur. Chaque cercle est une balise, avec son code de thème et sa valeur en points. Aux équipes de choisir lesquelles aller chercher dans le temps imparti."
     alt: "Carte du challenge d'orientation à la Citadelle de Namur, avec les balises groupées par thème"
     depart: "Départ"
     balise: "Balise"
     arrivee: "Arrivée"
+    credit: "Carte : © club d'orientation Thor"
 
 lieux:
   surtitre: "Plus de 30 sites déjà cartographiés"
   titre: "Votre team building à Bruxelles, Namur, Liège ou dans les Ardennes."
-  texte: "Forêts, parcs et villes historiques, à Bruxelles et en Wallonie. Il y en a sûrement un près de chez vous. Et si vous avez un lieu en tête, il existe probablement déjà une carte d'orientation : nous disposons des autorisations d'accès pour chacun de nos sites."
+  texte: "Forêts, parcs et villes historiques, à Bruxelles et en Wallonie. Il y en a sûrement un près de chez vous. Vous avez un autre lieu en tête ? Demandez-nous : nous regarderons ce qu'il est possible d'y organiser."
   carte_alt: "Carte des lieux"
 
 references:
@@ -128,17 +127,21 @@ faq:
     - q: "Une idée de team building original ?"
       r: "Le Challenge d'orientation sort de l'ordinaire. Inspiré de la course d'orientation, c'est un jeu de piste en équipe où il faut à la fois lire la carte, choisir sa route et réussir des épreuves de goût, de musique ou d'énigmes. Sportifs ou non, chacun y trouve sa place."
     - q: "Faut-il être sportif ?"
-      r: "Non. Il suffit de pouvoir marcher environ une heure. Chaque équipe avance à son rythme : certains courent, d'autres marchent, et les épreuves font appel à bien d'autres talents que les jambes."
+      r: "Non. Il suffit de pouvoir marcher une bonne heure. Le jeu dure au maximum 1 h 30 à 2 h, mais chaque équipe gère son temps et peut rentrer plus tôt. Certains courent, d'autres marchent, et les épreuves font appel à bien d'autres talents que les jambes."
     - q: "Combien de temps dure l'activité ?"
-      r: "Comptez environ 3 heures : accueil, initiation et briefing (1 h), challenge (1 h 30 à 2 h), puis résultats et débriefing (30 min). Le matin, l'après-midi ou en fin de journée."
+      r: "Comptez environ 3 heures : accueil, initiation et briefing (45 min), challenge (1 h 30 à 2 h), puis résultats et débriefing (30 min). Le matin, l'après-midi ou en fin de journée."
     - q: "Où se déroule le challenge ?"
-      r: "Sur plus de 30 sites à Bruxelles et en Wallonie : forêt, parc ou ville. Vous avez un lieu en tête, près de vos bureaux ou de votre séminaire ? Il existe souvent déjà une carte d'orientation à proximité."
+      r: "Sur plus de 30 sites à Bruxelles et en Wallonie : forêt, parc ou ville. Vous avez un autre lieu en tête, près de vos bureaux ou de votre séminaire ? Demandez-nous : nous regarderons ce qu'il est possible d'y organiser."
     - q: "Combien ça coûte ?"
       r: "Chaque offre dépend du nombre de participants, du lieu et des options (épreuves personnalisées, catering). Envoyez-nous l'essentiel, nous revenons vers vous avec un devis détaillé."
     - q: "Peut-on personnaliser les épreuves ?"
-      r: "Oui. Nous créons des épreuves à l'image de votre organisation : votre métier, vos valeurs, vos projets. Animation et épreuves en français, néerlandais ou anglais."
+      r: "Oui. Nous créons avec vous des épreuves à l'image de votre organisation : votre métier, vos valeurs, vos projets."
+    - q: "Dans quelle langue se déroule l'activité ?"
+      r: "Les épreuves, l'application et les résultats existent en français, en néerlandais et en anglais. Les explications et l'animation se font en français ou en anglais."
+    - q: "Faut-il un smartphone ?"
+      r: "Un seul par équipe, bien chargé. Chaque équipe y note ses balises et ses réponses dans notre application, qui fonctionne même sans réseau en forêt. Le classement tombe dès l'arrivée, et vous recevez ensuite une page de résultats avec les bonnes réponses et des graphiques par thème."
     - q: "Que faut-il prévoir ?"
-      r: "Nous fournissons tout le matériel : cartes, boussoles, épreuves, boissons et snacks. Prévoyez des chaussures confortables et une tenue adaptée à la météo."
+      r: "Nous fournissons tout le matériel : cartes, épreuves, boissons et snacks. Prévoyez des chaussures confortables, une tenue adaptée à la météo et un smartphone chargé par équipe."
     - q: "Et s'il pleut ?"
       r: "Le challenge a lieu par tous les temps : un peu de pluie fait partie de l'aventure. En cas de conditions extrêmes (tempête, neige), nous vous proposons une autre date."
     - q: "Quand confirmer le nombre de participants ?"
@@ -194,7 +197,7 @@ legal:
       - titre: "Hébergement"
         texte: "Le site est hébergé par {hebergeur}."
       - titre: "Propriété intellectuelle"
-        texte: "Les textes, photos, cartes d'orientation et le logo Team Out nous appartiennent : merci de nous demander avant de les réutiliser. Les logos de nos clients appartiennent à leurs propriétaires respectifs. Fond de la carte des lieux : © IGN-NGI."
+        texte: "Les textes, les photos et le logo Team Out nous appartiennent : merci de nous demander avant de les réutiliser. Les cartes d'orientation appartiennent à leurs auteurs (carte de la Citadelle de Namur : club d'orientation Thor). Les logos de nos clients appartiennent à leurs propriétaires respectifs. Fond de la carte des lieux : © IGN-NGI."
   vie_privee:
     titre: "Vie privée"
     sections:

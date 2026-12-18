@@ -6,3 +6,5 @@ node_modules/
 _site/
 .lighthouseci/
 rapports-lighthouse/
+# Fichiers sources fournis par les associés (cartes complètes en haute définition) : jamais publiés
+ressources/

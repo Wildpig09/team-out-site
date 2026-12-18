@@ -95,7 +95,6 @@ nav.menu .langues a.actif{opacity:1;font-weight:700}
 .chrono .duree{font-family:"Space Grotesk";font-size:14px;font-weight:700;color:var(--magenta);white-space:nowrap}
 .chrono li.phare{background:var(--vert);color:var(--encre)}
 .chrono li.phare .duree{color:var(--encre)}
-.deroulement .note{margin-top:14px;font-size:14px;background:rgba(255,255,255,.07);border-radius:12px;padding:14px 16px}
 
 /* ---------- Épreuves ---------- */
 .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -110,7 +109,9 @@ nav.menu .langues a.actif{opacity:1;font-weight:700}
 .fiche p.q{font-family:"Space Grotesk";color:var(--encre);font-size:19px;line-height:1.3;margin:10px 0}
 .fiche small{color:#686A6C}
 .carte-challenge{margin-top:26px;background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:16px;display:grid;gap:16px}
+.carte-challenge figure{margin:0}
 .carte-challenge img{width:100%;border-radius:8px}
+.carte-challenge figcaption{font-size:12px;color:#686A6C;margin-top:6px;text-align:right}
 .carte-challenge h3{font-size:21px;margin-bottom:6px}
 .legende-carte{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px}
 .legende-carte span{display:inline-flex;align-items:center;gap:6px}
@@ -209,12 +210,13 @@ footer.pied a{color:#fff}
   .bento .large{grid-column:span 2}
   .hero-photo{padding-bottom:70px}
   .hero-photo .medaillon{left:-56px;width:48%;border-width:6px}
-  .chrono{grid-template-columns:repeat(5,1fr);gap:12px}
+  .chrono{grid-template-columns:repeat(4,1fr);gap:12px}
   .chrono li{grid-template-columns:1fr;gap:8px;padding:20px}
   .epreuves .grille{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
   .fiches{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;overflow:visible;margin:10px 0 0;padding:10px 0}
   .fiche{max-width:none}
-  .carte-challenge{grid-template-columns:1.4fr 1fr;align-items:center;padding:28px}
+  .carte-challenge{padding:28px}
+  .carte-challenge > div p{max-width:620px}
   .lieux .grille{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
   #carte-lieux{height:520px}
   .lieux .bandeau{padding:240px 0 60px;margin-bottom:24px}

@@ -5,7 +5,7 @@ eleventyExcludeFromCollections: true
 {%- set t = textes.fr -%}
 # Team Out
 
-> {{ t.page.description }} Team building outdoor en Belgique ; animation en français, néerlandais ou anglais.
+> {{ t.page.description }} Team building outdoor en Belgique ; épreuves, application et résultats en français, néerlandais ou anglais, animation en français ou en anglais.
 
 Team Out (exploité par {{ site.societe.nom }}, {{ site.societe.localite }}) organise un seul produit : le **{{ t.page.service }}** (NL : {{ textes.nl.page.service }}, EN : {{ textes.en.page.service }}), une activité de team building en plein air d'environ 3 heures.
 
@@ -17,7 +17,6 @@ Team Out (exploité par {{ site.societe.nom }}, {{ site.societe.localite }}) org
 
 {% for e in t.deroulement.etapes %}- {{ e.titre }} ({{ e.duree }}) : {{ e.texte }}
 {% endfor %}
-{{ t.deroulement.note }}
 
 ## Épreuves
 
