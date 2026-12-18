@@ -1,7 +1,9 @@
 # Lieux où Team Out organise le Challenge d'orientation, par région.
 # Positions approximatives (latitude, longitude) : à remplacer par les coordonnées exactes quand elles seront fournies.
 # Le nom de la région est traduit ; les noms de lieux restent tels quels.
+# titre : titre affiché au-dessus de la liste (avec « team building », pour Google), dans chaque langue.
 - region: { fr: Bruxelles, nl: Brussel, en: Brussels }
+  titre: { fr: "Team building à Bruxelles", nl: "Teambuilding in Brussel", en: "Team building in Brussels" }
   sites:
     - { nom: Bois de la Cambre, lat: 50.809, lng: 4.379 }
     - { nom: Parc de Woluwe, lat: 50.835, lng: 4.435 }
@@ -10,6 +12,7 @@
     - { nom: Centre de Bruxelles, lat: 50.846, lng: 4.352 }
     - { nom: Forêt de Soignes, lat: 50.778, lng: 4.420 }
 - region: { fr: Brabant wallon, nl: Waals-Brabant, en: Walloon Brabant }
+  titre: { fr: "Team building dans le Brabant wallon", nl: "Teambuilding in Waals-Brabant", en: "Team building in Walloon Brabant" }
   sites:
     - { nom: La Hulpe, lat: 50.722, lng: 4.487 }
     - { nom: Genval, lat: 50.722, lng: 4.514 }
@@ -17,6 +20,7 @@
     - { nom: Ittre, lat: 50.641, lng: 4.264 }
     - { nom: Bois des Rêves (Ottignies), lat: 50.687, lng: 4.553 }
 - region: { fr: Namur et Hainaut, nl: Namen en Henegouwen, en: Namur and Hainaut }
+  titre: { fr: "Team building à Namur et dans le Hainaut", nl: "Teambuilding in Namen en Henegouwen", en: "Team building in Namur and Hainaut" }
   sites:
     - { nom: Citadelle de Namur, lat: 50.459, lng: 4.862 }
     - { nom: Malonne, lat: 50.441, lng: 4.793 }
@@ -25,6 +29,7 @@
     - { nom: Loverval, lat: 50.377, lng: 4.476 }
     - { nom: Han-sur-Lesse, lat: 50.125, lng: 5.187 }
 - region: { fr: Liège, nl: Luik, en: Liège }
+  titre: { fr: "Team building à Liège", nl: "Teambuilding in Luik", en: "Team building in Liège" }
   sites:
     - { nom: Sart-Tilman, lat: 50.580, lng: 5.583 }
     - { nom: Esneux, lat: 50.531, lng: 5.572 }
@@ -32,6 +37,7 @@
     - { nom: Limbourg, lat: 50.612, lng: 5.941 }
     - { nom: Eupen, lat: 50.629, lng: 6.034 }
 - region: { fr: Ardenne et Gaume, nl: Ardennen en Gaume, en: Ardennes and Gaume }
+  titre: { fr: "Team building en Ardenne et en Gaume", nl: "Teambuilding in de Ardennen en de Gaume", en: "Team building in the Ardennes and Gaume" }
   sites:
     - { nom: Engreux, lat: 50.132, lng: 5.752 }
     - { nom: Champlon, lat: 50.105, lng: 5.505 }
@@ -42,6 +48,7 @@
     - { nom: Chiny, lat: 49.738, lng: 5.341 }
     - { nom: Saint-Léger, lat: 49.613, lng: 5.655 }
 - region: { fr: "Cantons de l'Est", nl: Oostkantons, en: East Cantons }
+  titre: { fr: "Team building dans les Cantons de l'Est", nl: "Teambuilding in de Oostkantons", en: "Team building in the East Cantons" }
   sites:
     - { nom: Botrange, lat: 50.501, lng: 6.093 }
     - { nom: Saint-Vith, lat: 50.283, lng: 6.127 }
